@@ -1,10 +1,10 @@
-package com.nmj_enterprise.crm_lite.ui.notifications
+package com.nmj_enterprise.crm_lite.ui.customers
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 
-class NotificationsViewModel : ViewModel() {
+class SupportViewModel : ViewModel() {
 
     private val _text = MutableLiveData<String>().apply {
         value = "This is notifications Fragment"
