@@ -7,7 +7,7 @@ import androidx.lifecycle.ViewModel
 class CustomersViewModel : ViewModel() {
 
     private val _text = MutableLiveData<String>().apply {
-        value = "This is notifications Fragment"
+        value = "This is customers Fragment"
     }
     val text: LiveData<String> = _text
 }

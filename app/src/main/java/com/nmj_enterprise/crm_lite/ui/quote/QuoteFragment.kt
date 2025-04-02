@@ -22,14 +22,14 @@ class QuoteFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val dashboardViewModel =
+        val quoteViewModel =
             ViewModelProvider(this).get(QuoteViewModel::class.java)
 
         _binding = FragmentQuoteBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
         val textView: TextView = binding.textQuote
-        dashboardViewModel.text.observe(viewLifecycleOwner) {
+        quoteViewModel.text.observe(viewLifecycleOwner) {
             textView.text = it
         }
         return root

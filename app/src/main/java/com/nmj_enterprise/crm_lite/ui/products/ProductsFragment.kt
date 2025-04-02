@@ -22,14 +22,14 @@ class ProductsFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val supportViewModel =
-            ViewModelProvider(this).get(SupportViewModel::class.java)
+        val productViewModel =
+            ViewModelProvider(this).get(ProductsViewModel::class.java)
 
         _binding = FragmentProductsBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
         val textView: TextView = binding.textProducts
-        supportViewModel.text.observe(viewLifecycleOwner) {
+        productViewModel.text.observe(viewLifecycleOwner) {
             textView.text = it
         }
         return root
