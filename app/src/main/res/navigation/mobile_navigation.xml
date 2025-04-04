@@ -15,11 +15,13 @@
         android:id="@+id/navigation_customers"
         android:name="com.nmj_enterprise.crm_lite.ui.customers.CustomersFragment"
         android:label="@string/title_customers" />
+
     <fragment
         android:id="@+id/navigation_support"
         android:name="com.nmj_enterprise.crm_lite.ui.customers.SupportFragment"
         android:label="@string/title_support"
         tools:layout="@layout/fragment_support" />
+
     <fragment
         android:id="@+id/navigation_quote"
         android:name="com.nmj_enterprise.crm_lite.ui.quote.QuoteFragment"
