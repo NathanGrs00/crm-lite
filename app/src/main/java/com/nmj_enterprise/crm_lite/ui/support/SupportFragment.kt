@@ -1,4 +1,4 @@
-package com.nmj_enterprise.crm_lite.ui.notifications
+package com.nmj_enterprise.crm_lite.ui.customers
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -7,11 +7,11 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.nmj_enterprise.crm_lite.databinding.FragmentNotificationsBinding
+import com.nmj_enterprise.crm_lite.databinding.FragmentSupportBinding
 
-class NotificationsFragment : Fragment() {
+class SupportFragment : Fragment() {
 
-    private var _binding: FragmentNotificationsBinding? = null
+    private var _binding: FragmentSupportBinding? = null
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -22,14 +22,14 @@ class NotificationsFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val notificationsViewModel =
-            ViewModelProvider(this).get(NotificationsViewModel::class.java)
+        val supportViewModel =
+            ViewModelProvider(this).get(SupportViewModel::class.java)
 
-        _binding = FragmentNotificationsBinding.inflate(inflater, container, false)
+        _binding = FragmentSupportBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
-        val textView: TextView = binding.textNotifications
-        notificationsViewModel.text.observe(viewLifecycleOwner) {
+        val textView: TextView = binding.textSupport
+        supportViewModel.text.observe(viewLifecycleOwner) {
             textView.text = it
         }
         return root

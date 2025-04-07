@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">CRM-Lite</string>
     <string name="title_home">Home</string>
-    <string name="title_dashboard">Dashboard</string>
-    <string name="title_notifications">Notifications</string>
+    <string name="title_products">Producten</string>
+    <string name="title_customers">Klanten</string>
+    <string name="title_quote">Offertes</string>
+    <string name="title_support">Help</string>
 </resources>
