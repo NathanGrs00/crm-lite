@@ -9,7 +9,7 @@
         android:id="@+id/nav_view"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@drawable/background_navbar"
+        android:background="@drawable/bg_navbar"
         app:itemIconTint="@color/primary_white"
         app:itemTextColor="@color/primary_white"
         app:layout_constraintBottom_toBottomOf="parent"
