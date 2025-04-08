@@ -8,28 +8,25 @@
     <fragment
         android:id="@+id/navigation_home"
         android:name="com.nmj_enterprise.crm_lite.ui.home.HomeFragment"
-        android:label="@string/title_home"
         tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/navigation_customers"
         android:name="com.nmj_enterprise.crm_lite.ui.customers.CustomersFragment"
-        android:label="@string/title_customers" />
+        tools:layout="@layout/fragment_customers"/>
 
     <fragment
         android:id="@+id/navigation_support"
         android:name="com.nmj_enterprise.crm_lite.ui.customers.SupportFragment"
-        android:label="@string/title_support"
-        tools:layout="@layout/fragment_support" />
+        tools:layout="@layout/fragment_support"/>
 
     <fragment
         android:id="@+id/navigation_quote"
         android:name="com.nmj_enterprise.crm_lite.ui.quote.QuoteFragment"
-        android:label="@string/title_quote"
-        tools:layout="@layout/fragment_customers" />
+        tools:layout="@layout/fragment_quote" />
 
     <fragment
         android:id="@+id/navigation_product"
         android:name="com.nmj_enterprise.crm_lite.ui.customers.ProductsFragment"
-        android:label="@string/title_products" />
+        tools:layout="@layout/fragment_products"/>
 </navigation>
