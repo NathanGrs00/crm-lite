@@ -5,4 +5,8 @@
     <string name="title_customers">Klanten</string>
     <string name="title_quote">Offertes</string>
     <string name="title_support">Help</string>
+    <string name="title_welcome">Welkom</string>
+
+    <string name="description_profile_button">Profile Icon</string>
+    <string name="description_profile_image">Profile Picture</string>
 </resources>
