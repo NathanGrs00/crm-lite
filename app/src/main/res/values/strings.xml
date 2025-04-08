@@ -6,7 +6,11 @@
     <string name="title_quote">Offertes</string>
     <string name="title_support">Help</string>
     <string name="title_welcome">Welkom</string>
+    <string name="title_profile">Profiel</string>
 
     <string name="description_profile_button">Profile Icon</string>
     <string name="description_profile_image">Profile Picture</string>
+
+    <string name="word_unlock">Ontgrendel</string>
+    <string name="license_description">U kunt nog X klanten en X offertes aanmaken.</string>
 </resources>

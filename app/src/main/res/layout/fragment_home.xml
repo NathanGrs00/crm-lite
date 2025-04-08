@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/ll_homepage"
+    android:id="@+id/ll_user_profile"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/primary_white"
@@ -48,7 +48,7 @@
                     app:layout_constraintVertical_bias="0.153" />
 
                 <TextView
-                    android:id="@+id/tv_welcome"
+                    android:id="@+id/tv_profile"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/montserrat_bold"
@@ -103,7 +103,7 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <LinearLayout
-        android:id="@+id/ll_buttons"
+        android:id="@+id/ll_userinfo"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginStart="30dp"
