@@ -11,4 +11,5 @@
     <string name="description_profile_button">Profile Icon</string>
     <string name="description_profile_image">Profile Picture</string>
     <string name="description_loading">De applicatie wordt geladen.</string>
+    <string name="description_logo">Logo</string>
 </resources>
