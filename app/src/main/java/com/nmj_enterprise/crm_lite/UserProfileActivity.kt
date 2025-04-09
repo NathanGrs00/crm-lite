@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.res.ResourcesCompat
 import com.nmj_enterprise.crm_lite.model.User
 
 class UserProfileActivity : AppCompatActivity() {
@@ -11,6 +12,8 @@ class UserProfileActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_user_profile)
 
+        // Setting the page up with user info.
+        // TODO: Replace with actual user data retrieval
         val dummyUser = User("1", "2",  "Bart van Baars", "bart@baarsfinance.nl", "test123", "06-12345678", "www.vanbaarsfinance.nl", "Hoofdstraat", "1", "Amsterdam", "1234AB", "Nederland", "12345678", "NL123456789B01", "NL12BANK0123456789", "Standaard", "https://example.com/logo.png")
         val tvUserName = findViewById<TextView>(R.id.tv_username)
         tvUserName.text = dummyUser.companyName
@@ -46,10 +49,20 @@ class UserProfileActivity : AppCompatActivity() {
         tvUserIban.text = dummyUser.ibanNumber
 
         val ivUserLogo = findViewById<ImageView>(R.id.iv_profile_picture)
-        ivUserLogo.setImageDrawable(resources.getDrawable(R.drawable.test_image_user))
+        ivUserLogo.setImageDrawable(ResourcesCompat.getDrawable(resources, R.drawable.test_image_user, null))
 
         val tvUserLicense = findViewById<TextView>(R.id.tv_license)
         tvUserLicense.text = dummyUser.licenseKey
 
+        // Buttons functionality
+        val btnEdit = findViewById<ImageView>(R.id.iv_edit_button)
+        btnEdit.setOnClickListener{
+            //TODO: Send to the edit user page
+        }
+
+        val btnBack = findViewById<ImageView>(R.id.iv_back_button)
+        btnBack.setOnClickListener{
+            onBackPressedDispatcher.onBackPressed()
+        }
     }
 }

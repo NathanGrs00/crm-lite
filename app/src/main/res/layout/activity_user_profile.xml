@@ -124,10 +124,10 @@
                 android:id="@+id/tv_username"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="20dp"
+                android:layout_margin="10dp"
                 android:fontFamily="@font/montserrat_bold"
                 android:gravity="center"
-                android:text="user_name"
+                android:text="@string/placeholder_username"
                 android:textColor="@color/primary_black"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -139,6 +139,41 @@
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
                 android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/ll_contactinfo_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="30dp"
+                    android:background="@drawable/bg_infobox_label"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/iv_contactinfo"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginRight="5dp"
+                        android:layout_marginBottom="2dp"
+                        android:layout_weight="1"
+                        android:contentDescription="@string/placeholder_phone"
+                        app:srcCompat="@drawable/ic_info_phone" />
+
+                    <TextView
+                        android:id="@+id/tv_contactinfo_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginEnd="5dp"
+                        android:layout_marginBottom="2dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/montserrat_bold"
+                        android:text="@string/description_contactinfo"
+                        android:textColor="@color/primary_white" />
+                </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/ll_contactinfo"
@@ -160,14 +195,15 @@
                             android:id="@+id/iv_email"
                             android:layout_width="30dp"
                             android:layout_height="30dp"
+                            android:contentDescription="Email Icon"
                             android:src="@drawable/ic_info_email" />
 
                         <TextView
                             android:id="@+id/tv_email"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="20dp"
-                            android:text="email"
+                            android:layout_marginStart="10dp"
+                            android:text="@string/placeholder_email"
                             android:textColor="@color/primary_white" />
 
                     </LinearLayout>
@@ -184,14 +220,15 @@
                             android:id="@+id/iv_phone"
                             android:layout_width="30dp"
                             android:layout_height="30dp"
+                            android:contentDescription="Phone Icon"
                             android:src="@drawable/ic_info_phone" />
 
                         <TextView
                             android:id="@+id/tv_phone"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="20dp"
-                            android:text="phone"
+                            android:layout_marginStart="10dp"
+                            android:text="@string/placeholder_phone"
                             android:textColor="@color/primary_white" />
                     </LinearLayout>
 
@@ -208,23 +245,58 @@
                             android:id="@+id/iv_website"
                             android:layout_width="30dp"
                             android:layout_height="30dp"
+                            android:contentDescription="Globe Icon"
                             android:src="@drawable/ic_info_globe" />
 
                         <TextView
                             android:id="@+id/tv_website"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="20dp"
-                            android:text="website"
+                            android:layout_marginStart="10dp"
+                            android:text="@string/placeholder_website"
                             android:textColor="@color/primary_white" />
                     </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/ll_locationbox_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="30dp"
+                    android:background="@drawable/bg_infobox_label"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/iv_locationinfo"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginRight="5dp"
+                        android:layout_marginBottom="2dp"
+                        android:layout_weight="1"
+                        android:contentDescription="Pin Icon"
+                        app:srcCompat="@drawable/ic_info_locationpin" />
+
+                    <TextView
+                        android:id="@+id/tv_locationinfo_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginEnd="5dp"
+                        android:layout_marginBottom="2dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/montserrat_bold"
+                        android:text="@string/description_locationinfo"
+                        android:textColor="@color/primary_white" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/ll_locationinfo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="50dp"
                     android:background="@drawable/bg_infobox"
                     android:orientation="vertical">
 
@@ -241,6 +313,7 @@
                             android:id="@+id/tv_label_address"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/montserrat_bold"
                             android:text="Adres: "
                             android:textColor="@color/primary_white" />
 
@@ -248,7 +321,7 @@
                             android:id="@+id/tv_address"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="address"
+                            android:text="@string/placeholder_address"
                             android:textColor="@color/primary_white" />
                     </LinearLayout>
 
@@ -265,6 +338,7 @@
                             android:id="@+id/tv_label_postalcode"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/montserrat_bold"
                             android:text="Postcode: "
                             android:textColor="@color/primary_white" />
 
@@ -272,8 +346,9 @@
                             android:id="@+id/tv_postalcode"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="postal"
+                            android:text="@string/placeholder_postalcode"
                             android:textColor="@color/primary_white" />
+
                     </LinearLayout>
 
                     <LinearLayout
@@ -289,6 +364,7 @@
                             android:id="@+id/tv_plaatsnaam"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/montserrat_bold"
                             android:text="Plaatsnaam: "
                             android:textColor="@color/primary_white" />
 
@@ -296,7 +372,7 @@
                             android:id="@+id/tv_place"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="place"
+                            android:text="@string/placeholder_place"
                             android:textColor="@color/primary_white" />
                     </LinearLayout>
 
@@ -314,6 +390,7 @@
                             android:id="@+id/tv_label_country"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/montserrat_bold"
                             android:text="Land: "
                             android:textColor="@color/primary_white" />
 
@@ -321,17 +398,51 @@
                             android:id="@+id/tv_country"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="country"
+                            android:text="@string/placeholder_country"
                             android:textColor="@color/primary_white" />
                     </LinearLayout>
 
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/ll_companybox_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="30dp"
+                    android:background="@drawable/bg_infobox_label"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/iv_companyinfo"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginRight="5dp"
+                        android:layout_marginBottom="2dp"
+                        android:layout_weight="1"
+                        android:contentDescription="Envelope Icon"
+                        app:srcCompat="@drawable/ic_navbar_quotes" />
+
+                    <TextView
+                        android:id="@+id/tv_companyinfo_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginEnd="5dp"
+                        android:layout_marginBottom="2dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/montserrat_bold"
+                        android:text="@string/description_companyinfo"
+                        android:textColor="@color/primary_white" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/ll_companyinfo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="50dp"
                     android:background="@drawable/bg_infobox"
                     android:orientation="vertical">
 
@@ -347,6 +458,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
+                            android:fontFamily="@font/montserrat_bold"
                             android:text="KVK-nummer: "
                             android:textColor="@color/primary_white" />
 
@@ -354,7 +466,7 @@
                             android:id="@+id/tv_kvknumber"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="kvknumber"
+                            android:text="@string/placeholder_kvk"
                             android:textColor="@color/primary_white" />
                     </LinearLayout>
 
@@ -370,6 +482,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
+                            android:fontFamily="@font/montserrat_bold"
                             android:text="BTW-nummer: "
                             android:textColor="@color/primary_white" />
 
@@ -377,7 +490,7 @@
                             android:id="@+id/tv_btwnumber"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="btwnumber"
+                            android:text="@string/placeholder_btw"
                             android:textColor="@color/primary_white" />
 
                     </LinearLayout>
@@ -394,6 +507,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
+                            android:fontFamily="@font/montserrat_bold"
                             android:text="IBAN-nummer: "
                             android:textColor="@color/primary_white" />
 
@@ -401,9 +515,44 @@
                             android:id="@+id/tv_ibannumber"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="ibannumber"
+                            android:text="@string/placeholder_iban"
                             android:textColor="@color/primary_white" />
                     </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/ll_licence_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="30dp"
+                    android:background="@drawable/bg_infobox_label"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/iv_licenseinfo"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginRight="5dp"
+                        android:layout_marginBottom="2dp"
+                        android:layout_weight="1"
+                        android:contentDescription="License Icon"
+                        app:srcCompat="@drawable/ic_license_box" />
+
+                    <TextView
+                        android:id="@+id/tv_licenseinfo_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/montserrat_bold"
+                        android:text="@string/description_licenseinfo"
+                        android:textColor="@color/primary_white" />
 
                 </LinearLayout>
 
@@ -411,43 +560,45 @@
                     android:id="@+id/ll_licence"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="50dp"
                     android:layout_marginBottom="50dp"
                     android:background="@drawable/bg_infobox"
                     android:orientation="horizontal"
-                    android:weightSum="8">
+                    android:weightSum="10">
 
                     <LinearLayout
                         android:id="@+id/ll_unlock"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:layout_marginStart="20dp"
                         android:layout_marginTop="10dp"
-                        android:layout_marginEnd="10dp"
                         android:layout_marginBottom="10dp"
+                        android:layout_weight="3"
                         android:orientation="vertical">
 
                         <ImageView
                             android:id="@+id/iv_locked"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Lock Icon"
                             android:src="@drawable/ic_info_license_lock" />
 
                         <TextView
                             android:id="@+id/tv_unlock"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
+                            android:fontFamily="@font/montserrat_bold"
+                            android:gravity="center_horizontal"
                             android:text="@string/word_unlock"
                             android:textColor="@color/primary_white"
-                            android:textSize="10sp" />
+                            android:textSize="11sp" />
                     </LinearLayout>
 
                     <LinearLayout
                         android:id="@+id/ll_licenseinfo"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_margin="10dp"
+                        android:layout_weight="7"
                         android:gravity="center_vertical"
                         android:orientation="vertical">
 
@@ -455,7 +606,8 @@
                             android:id="@+id/tv_license"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="license"
+                            android:fontFamily="@font/montserrat_bold"
+                            android:text="@string/placeholder_license"
                             android:textColor="@color/primary_white" />
 
                         <TextView
@@ -466,6 +618,7 @@
                             android:text="@string/license_description"
                             android:textColor="@color/primary_white" />
                     </LinearLayout>
+
                 </LinearLayout>
 
             </LinearLayout>
