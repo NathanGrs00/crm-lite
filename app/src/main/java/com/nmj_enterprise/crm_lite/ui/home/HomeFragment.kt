@@ -10,49 +10,51 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.nmj_enterprise.crm_lite.R
-import com.nmj_enterprise.crm_lite.UserProfileActivity
+import com.nmj_enterprise.crm_lite.ui.users.UserProfileActivity
 import com.nmj_enterprise.crm_lite.databinding.FragmentHomeBinding
 
-// Displays the home screen of the app. In this fragment, the user can navigate to different main
-// pages of the app.
+// Toont de homepagina van de app. In deze pagina kunnen gebruikers navigeren naar de verschillende
+// pagina's van de app. De pagina bevat ook een profielknop die de gebruiker naar zijn profielpagina
+// leidt.
 class HomeFragment : Fragment() {
 
-    // This holds the reference of the binding, which is initialised in onCreateView and destroyed
-    // in onDestroyView. This is done to avoid memory leaks.
+    // Dit is de binding voor de fragment_home.xml layout. De binding is een object dat de views in
+    // de layout verbindt met de code. Dit is geinitialiseerd in onCreateView en vernietigd in
+    // onDestroyView. Dit is gedaan om memory leaks te voorkomen.
     private var _binding: FragmentHomeBinding? = null
 
-    // Non-nullable reference to the binding. This is used to access the views in the layout.
-    // Accessing the binding is done through this property to avoid null pointer exceptions.
+    // Dit is een niet-nullable referentie naar de binding. Dit wordt gebruikt om toegang te krijgen tot de
+    // views in de layout. Het toegang krijgen tot de binding gebeurt via deze property om null pointer
+    // exceptions te voorkomen.
     private val binding get() = _binding!!
 
-    // This method is called when the fragment is created. It inflates the layout and sets up the
-    // views in the layout.
+    // Dit is de constructor van de klasse. Het is een fragment, dus het heeft geen constructorparameters.
+    // Inflate is een functie die de layout van het fragment laadt.
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        // Inflate the layout for this fragment.
+        // Inflate de layout voor dit fragment met de binding class.
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         val root: View = binding.root
-        // Return the root view of the layout, because this is the view that will be displayed.
+        // Return de root view van de layout, omdat dit de view is die wordt weergegeven.
         return root
     }
 
-    // Called after the view is created. This is where UI logic and listeners go.
+    // Aangeroepen na het maken van de view. Dit is waar de UI-logica en listeners komen.
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Get references to the profile icon and profile picture.
+        // Referenties naar de knoppen in de xml file.
         val ivProfileIcon = binding.ivProfileButton
         val ivProfilePicture = binding.ivProfilePicture
 
-        // Set the profile picture.
-        //TODO: Replace hardcoded image with user profile picture.
+        // Zet de afbeelding van de gebruiker in de imageview.
+        //TODO: Vervang met de echte afbeelding van de gebruiker.
         ivProfilePicture.setImageDrawable(ResourcesCompat.getDrawable(resources, R.drawable.test_image_user, null))
 
-        // Call the function that navigates to the profile page when the user
-        // clicks the icon or image.
+        // Roep de functie aan om te navigeren naar de profielpagina.
         ivProfileIcon.setOnClickListener{
             navigateToProfile()
         }
@@ -60,42 +62,43 @@ class HomeFragment : Fragment() {
             navigateToProfile()
         }
 
-        // --- Navigation buttons ---
-        // Set up the buttons to navigate to different pages of the app.
-        // binding is used to access the views in the layout.
-        // Navigating to the customers page.
+        // --- Navigatie knoppen ---
+        // De knoppen in de layout zijn ingesteld om de gebruiker naar de verschillende pagina's van de app
+        // te navigeren.
+        // binding wordt gebruikt om toegang te krijgen tot de views in de layout.
+        // Navigeren naar de klantenpagina.
         val btnCustomers: Button = binding.btnCustomers
         btnCustomers.setOnClickListener{
             requireActivity().findViewById<BottomNavigationView>(R.id.nav_view).selectedItemId = R.id.navigation_customers
         }
 
-        // Navigating to the quotes page.
+        // Navigeren naar de offertespagina.
         val btnQuotes: Button = binding.btnQuotes
         btnQuotes.setOnClickListener{
             requireActivity().findViewById<BottomNavigationView>(R.id.nav_view).selectedItemId = R.id.navigation_quote
         }
 
-        // Navigating to the products page.
+        // Navigeren naar de productenpagina.
         val btnProducts: Button = binding.btnProducts
         btnProducts.setOnClickListener{
             requireActivity().findViewById<BottomNavigationView>(R.id.nav_view).selectedItemId = R.id.navigation_product
         }
 
-        // Navigating to the support page.
+        // Navigeren naar de supportpagina.
         val btnSupport: Button = binding.btnSupport
         btnSupport.setOnClickListener{
             requireActivity().findViewById<BottomNavigationView>(R.id.nav_view).selectedItemId = R.id.navigation_support
         }
     }
 
-    // Function to navigate to the profile page.
+    // Navigeren naar de profielpagina van de gebruiker.
     private fun navigateToProfile() {
         val sendTo = Intent(context, UserProfileActivity::class.java)
         startActivity(sendTo)
-        //TODO: Navigate to user profile.
     }
 
-    // Called before view is destroyed, cleaning the binding reference to avoid memory leaks.
+    // Aanroepen voordat de view wordt vernietigd.
+    // Dit is waar de binding wordt vernietigd om memory leaks te voorkomen.
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
