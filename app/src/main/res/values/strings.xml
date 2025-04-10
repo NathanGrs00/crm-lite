@@ -7,9 +7,32 @@
     <string name="title_support">Help</string>
     <string name="title_welcome">Welkom</string>
     <string name="loading_welcome">Welkom!</string>
+    <string name="title_profile">Profiel</string>
 
     <string name="description_profile_button">Profile Icon</string>
     <string name="description_profile_image">Profile Picture</string>
     <string name="description_loading">De applicatie wordt geladen.</string>
     <string name="description_logo">Logo</string>
+
+    <string name="word_unlock">Ontgrendel</string>
+    <string name="license_description">U kunt nog X klanten en X offertes aanmaken.</string>
+
+    <string name="description_contactinfo">Contactgegevens</string>
+    <string name="description_locationinfo">Locatiegegevens</string>
+    <string name="description_companyinfo">Bedrijfsgegevens</string>
+    <string name="description_licenseinfo">Licentie</string>
+
+    <string name="placeholder_username">Gebruikersnaam</string>
+    <string name="placeholder_email">Email</string>
+    <string name="placeholder_phone">Telefoonnummer</string>
+    <string name="placeholder_website">Website</string>
+    <string name="placeholder_address">Adres</string>
+    <string name="placeholder_postalcode">Postcode</string>
+    <string name="placeholder_place">Plaats</string>
+    <string name="placeholder_country">Land</string>
+    <string name="placeholder_kvk">KVK</string>
+    <string name="placeholder_iban">IBAN</string>
+    <string name="placeholder_btw">BTW</string>
+    <string name="placeholder_license">LicentieVersie</string>
+
 </resources>

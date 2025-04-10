@@ -1,13 +1,16 @@
 package com.nmj_enterprise.crm_lite.ui.home
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.UserProfileActivity
 import com.nmj_enterprise.crm_lite.databinding.FragmentHomeBinding
 
 // Displays the home screen of the app. In this fragment, the user can navigate to different main
@@ -46,7 +49,7 @@ class HomeFragment : Fragment() {
 
         // Set the profile picture.
         //TODO: Replace hardcoded image with user profile picture.
-        ivProfilePicture.setImageDrawable(resources.getDrawable(R.drawable.test_image_user))
+        ivProfilePicture.setImageDrawable(ResourcesCompat.getDrawable(resources, R.drawable.test_image_user, null))
 
         // Call the function that navigates to the profile page when the user
         // clicks the icon or image.
@@ -87,6 +90,8 @@ class HomeFragment : Fragment() {
 
     // Function to navigate to the profile page.
     private fun navigateToProfile() {
+        val sendTo = Intent(context, UserProfileActivity::class.java)
+        startActivity(sendTo)
         //TODO: Navigate to user profile.
     }
 
