@@ -1,13 +1,16 @@
 <resources>
+    <string name="loading_welcome">Welkom!</string>
     <string name="app_name">CRM-Lite</string>
     <string name="title_home">Home</string>
     <string name="title_products">Producten</string>
     <string name="title_customers">Klanten</string>
+    <string name="title_customer">Klant</string>
     <string name="title_quote">Offertes</string>
     <string name="title_support">Help</string>
     <string name="title_welcome">Welkom</string>
-    <string name="loading_welcome">Welkom!</string>
     <string name="title_profile">Profiel</string>
+    <string name="title_documents">Documenten</string>
+    <string name="title_notes">Notities</string>
 
     <string name="description_profile_button">Profile Icon</string>
     <string name="description_profile_image">Profile Picture</string>
@@ -34,5 +37,6 @@
     <string name="placeholder_iban">IBAN</string>
     <string name="placeholder_btw">BTW</string>
     <string name="placeholder_license">LicentieVersie</string>
+    <string name="placeholder_customer_name">Klantnaam</string>
 
 </resources>
