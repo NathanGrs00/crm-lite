@@ -1,10 +1,11 @@
-package com.nmj_enterprise.crm_lite
+package com.nmj_enterprise.crm_lite.ui.users
 
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
+import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.model.User
 
 class UserProfileActivity : AppCompatActivity() {
@@ -49,7 +50,8 @@ class UserProfileActivity : AppCompatActivity() {
         tvUserIban.text = dummyUser.ibanNumber
 
         val ivUserLogo = findViewById<ImageView>(R.id.iv_profile_picture)
-        ivUserLogo.setImageDrawable(ResourcesCompat.getDrawable(resources, R.drawable.test_image_user, null))
+        ivUserLogo.setImageDrawable(ResourcesCompat.getDrawable(resources,
+            R.drawable.test_image_user, null))
 
         val tvUserLicense = findViewById<TextView>(R.id.tv_license)
         tvUserLicense.text = dummyUser.licenseKey

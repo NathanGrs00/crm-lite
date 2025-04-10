@@ -10,7 +10,7 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.nmj_enterprise.crm_lite.R
-import com.nmj_enterprise.crm_lite.UserProfileActivity
+import com.nmj_enterprise.crm_lite.ui.users.UserProfileActivity
 import com.nmj_enterprise.crm_lite.databinding.FragmentHomeBinding
 
 // Displays the home screen of the app. In this fragment, the user can navigate to different main
