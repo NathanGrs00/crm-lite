@@ -115,7 +115,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:contentDescription="@string/description_profile_image"
-                        tools:src="@tools:sample/avatars" />
+                        tools:src="@drawable/test_image_user" />
                 </androidx.cardview.widget.CardView>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -299,6 +299,15 @@
                             android:layout_height="wrap_content"
                             android:text="@string/placeholder_address"
                             android:textColor="@color/primary_white" />
+
+                        <TextView
+                            android:id="@+id/tv_address_number"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="5dp"
+                            android:layout_weight="1"
+                            android:text="@string/placeholder_number"
+                            android:textColor="@color/primary_white" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -419,6 +428,7 @@
                     android:id="@+id/ll_paymentinfo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="30dp"
                     android:background="@drawable/bg_infobox"
                     android:orientation="vertical">
 
