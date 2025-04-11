@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <ScrollView
+        android:id="@+id/sv_mutate_customer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:id="@+id/ll_mutate_customer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/primary_white"
+            android:orientation="vertical"
+            tools:context=".ui.home.HomeFragment">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:id="@+id/ll_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/header_background"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:background="@color/primary_blue">
+
+                        <ImageView
+                            android:id="@+id/iv_back_button"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:contentDescription="@string/description_profile_button"
+                            android:src="@drawable/ic_back_button"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintHorizontal_bias="0.043"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintVertical_bias="0.157" />
+
+                        <ImageView
+                            android:id="@+id/iv_save_button"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:contentDescription="@string/icon_description_save"
+                            android:src="@drawable/ic_save"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintHorizontal_bias="0.955"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintVertical_bias="0.153" />
+
+                        <TextView
+                            android:id="@+id/tv_mutatecustomer"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/montserrat_bold"
+                            android:text="@string/description_mutatecustomer"
+                            android:textColor="@color/primary_black"
+                            android:textSize="20sp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintVertical_bias="0.131" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <View
+                        android:id="@+id/header_background_bottom"
+                        android:layout_width="match_parent"
+                        android:layout_height="80dp" />
+
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/image_border"
+                    android:layout_width="180dp"
+                    android:layout_height="180dp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="70dp"
+                    android:background="@drawable/bg_image_border"
+                    app:layout_constraintBottom_toBottomOf="@+id/ll_header"
+                    app:layout_constraintEnd_toEndOf="@+id/ll_header"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/ll_header" />
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cv_wrapper_profile_picture"
+                    android:layout_width="150dp"
+                    android:layout_height="150dp"
+                    app:cardCornerRadius="500dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/image_border"
+                    app:layout_constraintEnd_toEndOf="@+id/image_border"
+                    app:layout_constraintStart_toStartOf="@+id/image_border"
+                    app:layout_constraintTop_toTopOf="@+id/image_border">
+
+                    <ImageView
+                        android:id="@+id/iv_profile_picture"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/description_profile_image"
+                        tools:src="@drawable/test_image_user" />
+                </androidx.cardview.widget.CardView>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="5dp"
+                android:layout_marginStart="120dp"
+                android:layout_marginEnd="120dp"
+                android:text="@string/description_changephoto"
+                android:gravity="center"
+                android:fontFamily="@font/montserrat"
+                android:textSize="18sp"
+                android:background="@drawable/bg_infobox"
+                android:textColor="@color/primary_white">
+            </TextView>
+
+            <LinearLayout
+                android:id="@+id/ll_customer_info"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="20dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/customer_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="@string/title_customer"
+                    android:textColor="@color/primary_black"
+                    android:fontFamily="@font/montserrat_bold">
+                </TextView>
+
+                <EditText
+                    android:id="@+id/et_customer_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_inputfield"
+                    android:hint="@string/placeholder_customername"
+                    android:padding="10dp"
+                    android:fontFamily="@font/montserrat"
+                    android:textColor="@color/primary_black"
+                    android:textColorHint="@color/primary_black"
+                    android:layout_marginTop="10dp">
+                </EditText>
+
+                <TextView
+                    android:id="@+id/customer_phone"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/placeholder_phone"
+                    android:textColor="@color/primary_black"
+                    android:fontFamily="@font/montserrat_bold">
+                </TextView>
+
+                <EditText
+                    android:id="@+id/et_customer_phone"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_inputfield"
+                    android:hint="@string/placeholder_phone"
+                    android:padding="10dp"
+                    android:fontFamily="@font/montserrat"
+                    android:textColor="@color/primary_black"
+                    android:textColorHint="@color/primary_black"
+                    android:layout_marginTop="10dp">
+                </EditText>
+
+                <TextView
+                    android:id="@+id/customer_email"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/placeholder_email"
+                    android:textColor="@color/primary_black"
+                    android:fontFamily="@font/montserrat_bold">
+                </TextView>
+
+                <EditText
+                    android:id="@+id/et_customer_email"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_inputfield"
+                    android:hint="@string/placeholder_email"
+                    android:padding="10dp"
+                    android:fontFamily="@font/montserrat"
+                    android:textColor="@color/primary_black"
+                    android:textColorHint="@color/primary_black"
+                    android:layout_marginTop="10dp">
+                </EditText>
+
+                <TextView
+                    android:id="@+id/customer_kvk"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/description_kvk"
+                    android:textColor="@color/primary_black"
+                    android:fontFamily="@font/montserrat_bold">
+                </TextView>
+
+                <EditText
+                    android:id="@+id/et_customer_kvk"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_inputfield"
+                    android:hint="@string/placeholder_kvk"
+                    android:padding="10dp"
+                    android:fontFamily="@font/montserrat"
+                    android:textColor="@color/primary_black"
+                    android:textColorHint="@color/primary_black"
+                    android:layout_marginTop="10dp">
+                </EditText>
+
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="4">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="2.7"
+                        android:layout_marginEnd="20dp"
+                        android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/customer_address"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:text="@string/placeholder_address"
+                            android:textColor="@color/primary_black"
+                            android:fontFamily="@font/montserrat_bold" />
+
+                        <EditText
+                            android:id="@+id/et_customer_address"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_inputfield"
+                            android:hint="@string/placeholder_address"
+                            android:padding="10dp"
+                            android:fontFamily="@font/montserrat"
+                            android:textColor="@color/primary_black"
+                            android:textColorHint="@color/primary_black"
+                            android:layout_marginTop="10dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.3"
+                        android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/customer_house_number"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:text="@string/placeholder_number"
+                            android:textColor="@color/primary_black"
+                            android:fontFamily="@font/montserrat_bold" />
+
+                        <EditText
+                            android:id="@+id/et_customer_house_number"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_inputfield"
+                            android:hint="@string/placeholder_number"
+                            android:padding="10dp"
+                            android:fontFamily="@font/montserrat"
+                            android:textColor="@color/primary_black"
+                            android:textColorHint="@color/primary_black"
+                            android:layout_marginTop="10dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/customer_place"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/placeholder_place"
+                    android:textColor="@color/primary_black"
+                    android:fontFamily="@font/montserrat_bold">
+                </TextView>
+
+                <EditText
+                    android:id="@+id/et_customer_place"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_inputfield"
+                    android:hint="@string/placeholder_place"
+                    android:padding="10dp"
+                    android:fontFamily="@font/montserrat"
+                    android:textColor="@color/primary_black"
+                    android:textColorHint="@color/primary_black"
+                    android:layout_marginTop="10dp">
+                </EditText>
+
+
+                <TextView
+                    android:id="@+id/tv_customerpostal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/placeholder_postalcode"
+                    android:textColor="@color/primary_black"
+                    android:fontFamily="@font/montserrat_bold">
+                </TextView>
+
+                <EditText
+                    android:id="@+id/et_customer_postalcode"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_inputfield"
+                    android:hint="@string/placeholder_postalcode"
+                    android:padding="10dp"
+                    android:fontFamily="@font/montserrat"
+                    android:textColor="@color/primary_black"
+                    android:textColorHint="@color/primary_black"
+                    android:layout_marginTop="10dp">
+                </EditText>
+
+                <TextView
+                    android:id="@+id/customer_country"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/placeholder_country"
+                    android:textColor="@color/primary_black"
+                    android:fontFamily="@font/montserrat_bold">
+                </TextView>
+
+                <EditText
+                    android:id="@+id/et_customer_country"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_inputfield"
+                    android:hint="@string/placeholder_country"
+                    android:padding="10dp"
+                    android:fontFamily="@font/montserrat"
+                    android:textColor="@color/primary_black"
+                    android:textColorHint="@color/primary_black"
+                    android:layout_marginTop="10dp">
+                </EditText>
+
+                <TextView
+                    android:id="@+id/customer_paymentmethod"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/placeholder_paymentmethod"
+                    android:textColor="@color/primary_black"
+                    android:fontFamily="@font/montserrat_bold">
+                </TextView>
+
+                <Spinner
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="20dp"
+                    android:background="@drawable/bg_inputfield"
+                    android:padding="10dp"
+                    android:fontFamily="@font/montserrat"
+                    android:textColor="@color/primary_black"
+                    android:textColorHint="@color/primary_black"
+                    android:spinnerMode="dropdown"
+                    android:entries="@array/payment_methods"
+                    android:hint="@string/placeholder_paymentmethod">
+                </Spinner>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="50dp"
+                    android:gravity="center">
+
+                    <Button
+                        android:layout_width="150dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="20dp"
+                        android:padding="10dp"
+                        android:backgroundTint="@color/secondary_gray"
+                        android:text="@string/icon_description_cancel"
+                        android:textColor="@color/primary_black"
+                        android:textAllCaps="false"
+                        android:fontFamily="@font/montserrat">
+                    </Button>
+
+                    <Button
+                        android:layout_width="150dp"
+                        android:layout_height="match_parent"
+                        android:backgroundTint="@color/primary_blue"
+                        android:text="@string/icon_description_save"
+                        android:textColor="@color/primary_white"
+                        android:textAllCaps="false"
+                        android:fontFamily="@font/montserrat">
+                    </Button>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>
