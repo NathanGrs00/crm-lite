@@ -1,5 +1,6 @@
 package com.nmj_enterprise.crm_lite.ui.customers
 
+import android.net.Uri
 import android.os.Bundle
 import android.text.method.ScrollingMovementMethod
 import android.view.MotionEvent
@@ -7,6 +8,8 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.ListView
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.Timestamp
 import com.nmj_enterprise.crm_lite.R
@@ -26,6 +29,7 @@ class CustomerProfileActivity : AppCompatActivity() {
         ivProfilePicture.setImageDrawable(getDrawable(R.drawable.test_image_user))
 
         // ListView voor documenten
+        // Zorgen dat de listview de juiste data heeft, maakt gebruik van de DocumentAdapter.
         val lvDocuments: ListView = findViewById(R.id.lv_documents)
         val documentsList = listOf(
             //TODO: Wijzig naar dynamische lijst van alle documenten van een klant.
@@ -43,12 +47,14 @@ class CustomerProfileActivity : AppCompatActivity() {
                 "https://mag.wcoomd.org/uploads/2018/05/blank.docx")
         )
 
+        // Zet de adapter van de listview naar de DocumentAdapter.
         val documentAdapter = DocumentAdapter(this, documentsList)
         lvDocuments.adapter = documentAdapter
 
         val btnNewDocument = findViewById<Button>(R.id.btn_document_new)
         btnNewDocument.setOnClickListener{
-            //TODO: Verzend naar scherm om een nieuw document te koppelen.
+            // Gaat naar functie, die "*/*" documenten kan ophalen.
+            pickDocument.launch("*/*")
         }
 
         // --- ListView voor offertes ---
@@ -78,6 +84,7 @@ class CustomerProfileActivity : AppCompatActivity() {
                 "https://mag.wcoomd.org/uploads/2018/05/blank.pdf")
         )
 
+        // Zet de adapter van de listview naar de QuoteAdapter.
         val quoteAdapter = QuoteAdapter(this, quotesList)
         lvQuotes.adapter = quoteAdapter
 
@@ -100,6 +107,20 @@ class CustomerProfileActivity : AppCompatActivity() {
                 v.performClick()
             }
             false
+        }
+    }
+
+    // Deze functie haalt een document op van de telefoon.
+    // registerForActivityResult() registreert een activiteit die een resultaat teruggeeft.
+    // ActivityResultContracts.GetContent() krijgt "*/*" als parameter en kan elk type document ophalen.
+    private val pickDocument = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        // uri is de URI van het geselecteerde document.
+        if(uri != null) {
+            // Toast zorgt ervoor dat de gebruiker een melding krijgt dat het document is toegevoegd.
+            Toast.makeText(this, "Document toegevoegd: $uri", Toast.LENGTH_SHORT).show()
+            // TODO: Voeg document toe aan de klant.
+        } else {
+            Toast.makeText(this, "Geen document geselecteerd", Toast.LENGTH_SHORT).show()
         }
     }
 }
