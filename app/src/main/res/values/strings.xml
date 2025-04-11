@@ -39,4 +39,9 @@
     <string name="placeholder_license">LicentieVersie</string>
     <string name="placeholder_customer_name">Klantnaam</string>
 
+    <string name="buttontext_savenotes">Notities opslaan</string>
+    <string name="buttontext_newquote">Nieuwe offerte maken</string>
+
+    <string name="document_icon">Document Icon</string>
+
 </resources>
