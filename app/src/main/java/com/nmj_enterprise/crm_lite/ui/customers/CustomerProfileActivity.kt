@@ -1,5 +1,6 @@
 package com.nmj_enterprise.crm_lite.ui.customers
 
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.text.method.ScrollingMovementMethod
@@ -11,6 +12,7 @@ import android.widget.ListView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.content.res.AppCompatResources
 import com.google.firebase.Timestamp
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.model.Document
@@ -26,7 +28,13 @@ class CustomerProfileActivity : AppCompatActivity() {
 
         // TODO: Verander foto op basis van de desbetreffende klant.
         val ivProfilePicture = findViewById<ImageView>(R.id.iv_profile_picture)
-        ivProfilePicture.setImageDrawable(getDrawable(R.drawable.test_image_user))
+        ivProfilePicture.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.test_image_user))
+
+        val btnCustomerDetails= findViewById<Button>(R.id.btn_customerdetails)
+        btnCustomerDetails.setOnClickListener {
+            val intent = Intent(this, CustomerDetailsActivity::class.java)
+            startActivity(intent)
+        }
 
         // ListView voor documenten
         // Zorgen dat de listview de juiste data heeft, maakt gebruik van de DocumentAdapter.
