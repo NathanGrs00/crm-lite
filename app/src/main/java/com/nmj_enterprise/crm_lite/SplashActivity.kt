@@ -10,9 +10,9 @@ class SplashActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
 
-        // Delaying for 2 seconds before starting the MainActivity
+        // Vertraging van 2 seconden voordat de gebruiker naar de MainActivity wordt gestuurd.
         Handler().postDelayed({
-            // Sending the user to the MainActivity, via an Intent
+            // Stuur de gebruiker naar de MainActivity.
             val intent: Intent
             intent = Intent(this, MainActivity::class.java)
             startActivity(intent)

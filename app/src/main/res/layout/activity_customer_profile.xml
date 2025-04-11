@@ -128,7 +128,7 @@
                 android:layout_margin="10dp"
                 android:fontFamily="@font/montserrat_bold"
                 android:gravity="center"
-                android:text="@string/placeholder_customer_name"
+                android:text="@string/placeholder_customername"
                 android:textColor="@color/primary_black"
                 android:textSize="20sp"
                 android:textStyle="bold" />

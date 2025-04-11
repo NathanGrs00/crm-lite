@@ -5,6 +5,7 @@
     <string name="title_products">Producten</string>
     <string name="title_customers">Klanten</string>
     <string name="title_customer">Klant</string>
+    <string name="title_customerdetails">Klantendetails</string>
     <string name="title_quote">Offertes</string>
     <string name="title_support">Help</string>
     <string name="title_welcome">Welkom</string>
@@ -24,12 +25,14 @@
     <string name="description_locationinfo">Locatiegegevens</string>
     <string name="description_companyinfo">Bedrijfsgegevens</string>
     <string name="description_licenseinfo">Licentie</string>
+    <string name="description_paymentinfo">Betalingsgegevens</string>
 
     <string name="placeholder_username">Gebruikersnaam</string>
     <string name="placeholder_email">Email</string>
     <string name="placeholder_phone">Telefoonnummer</string>
     <string name="placeholder_website">Website</string>
     <string name="placeholder_address">Adres</string>
+    <string name="placeholder_number">Number</string>
     <string name="placeholder_postalcode">Postcode</string>
     <string name="placeholder_place">Plaats</string>
     <string name="placeholder_country">Land</string>
@@ -37,7 +40,8 @@
     <string name="placeholder_iban">IBAN</string>
     <string name="placeholder_btw">BTW</string>
     <string name="placeholder_license">LicentieVersie</string>
-    <string name="placeholder_customer_name">Klantnaam</string>
+    <string name="placeholder_customername">Klantnaam</string>
+    <string name="placeholder_paymentmethod">Betalingsmanier</string>
     <string name="placeholder_notes">Schrijf hier notities op...</string>
 
     <string name="buttontext_savenotes">Notities opslaan</string>

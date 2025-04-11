@@ -28,8 +28,14 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".UserProfileActivity"
-            android:exported="true">
+        <activity android:name=".ui.users.UserProfileActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
+        </activity>
+
+        <activity android:name=".ui.customers.CustomerDetailsActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
         </activity>
 
         <activity android:name=".ui.customers.CustomerProfileActivity"

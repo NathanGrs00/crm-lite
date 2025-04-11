@@ -1,10 +1,11 @@
-package com.nmj_enterprise.crm_lite
+package com.nmj_enterprise.crm_lite.ui.users
 
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
+import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.model.User
 
 class UserProfileActivity : AppCompatActivity() {
@@ -12,9 +13,25 @@ class UserProfileActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_user_profile)
 
-        // Setting the page up with user info.
-        // TODO: Replace with actual user data retrieval
-        val dummyUser = User("1", "2",  "Bart van Baars", "bart@baarsfinance.nl", "test123", "06-12345678", "www.vanbaarsfinance.nl", "Hoofdstraat", "1", "Amsterdam", "1234AB", "Nederland", "12345678", "NL123456789B01", "NL12BANK0123456789", "Standaard", "https://example.com/logo.png")
+        // De pagina laden met de gegevens van de gebruiker.
+        // TODO: Vervang met de echte data van de gebruiker
+        val dummyUser = User("1",
+            "2",
+            "Bart van Baars",
+            "bart@baarsfinance.nl",
+            "test123",
+            "06-12345678",
+            "www.vanbaarsfinance.nl",
+            "Hoofdstraat",
+            "1",
+            "Amsterdam",
+            "1234 AB",
+            "Nederland",
+            "12345678",
+            "NL123456789B01",
+            "NL12BANK0123456789",
+            "Standaard",
+            "https://example.com/logo.png")
         val tvUserName = findViewById<TextView>(R.id.tv_username)
         tvUserName.text = dummyUser.companyName
 
@@ -29,6 +46,9 @@ class UserProfileActivity : AppCompatActivity() {
 
         val tvUserStreet = findViewById<TextView>(R.id.tv_address)
         tvUserStreet.text = dummyUser.street
+
+        val tvUserHouseNumber = findViewById<TextView>(R.id.tv_user_housenumber)
+        tvUserHouseNumber.text = dummyUser.houseNumber
 
         val tvUserPostal = findViewById<TextView>(R.id.tv_postalcode)
         tvUserPostal.text = dummyUser.postalCode
@@ -49,15 +69,16 @@ class UserProfileActivity : AppCompatActivity() {
         tvUserIban.text = dummyUser.ibanNumber
 
         val ivUserLogo = findViewById<ImageView>(R.id.iv_profile_picture)
-        ivUserLogo.setImageDrawable(ResourcesCompat.getDrawable(resources, R.drawable.test_image_user, null))
+        ivUserLogo.setImageDrawable(ResourcesCompat.getDrawable(resources,
+            R.drawable.test_image_user, null))
 
         val tvUserLicense = findViewById<TextView>(R.id.tv_license)
         tvUserLicense.text = dummyUser.licenseKey
 
-        // Buttons functionality
+        // Knop functionaliteit
         val btnEdit = findViewById<ImageView>(R.id.iv_edit_button)
         btnEdit.setOnClickListener{
-            //TODO: Send to the edit user page
+            //TODO: Verzend naar de pagina om de gebruiker te bewerken
         }
 
         val btnBack = findViewById<ImageView>(R.id.iv_back_button)
