@@ -3,15 +3,59 @@ package com.nmj_enterprise.crm_lite.ui.customers
 import android.os.Bundle
 import android.text.method.ScrollingMovementMethod
 import android.view.MotionEvent
+import android.widget.Button
 import android.widget.EditText
+import android.widget.ListView
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.Timestamp
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.model.Product
+import com.nmj_enterprise.crm_lite.model.Quote
+import com.nmj_enterprise.crm_lite.ui.quote.QuoteAdapter
 
 class CustomerProfileActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_customer_profile)
 
+
+
+        // --- ListView voor offertes ---
+        // Zorgen dat de listview de juiste data heeft, maakt gebruik van de QuoteAdapter.
+        val lvQuotes: ListView = findViewById(R.id.lv_quotes)
+        val quotesList = listOf(
+            //TODO: Wijzig naar dynamische lijst van alle offertes van een klant.
+            Quote("1",
+                "2",
+                "5",
+                "Standaard",
+                Timestamp.now(),
+                Timestamp.now(),
+                listOf(Product("1", "2", "DienstTest")),
+                25.00,
+                50.00,
+                "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"),
+            Quote("1",
+                "2",
+                "5",
+                "Standaard",
+                Timestamp.now(),
+                Timestamp.now(),
+                listOf(Product("1", "2", "DienstTest")),
+                25.00,
+                50.00,
+                "https://mag.wcoomd.org/uploads/2018/05/blank.pdf")
+        )
+
+        val quoteAdapter = QuoteAdapter(this, quotesList)
+        lvQuotes.adapter = quoteAdapter
+
+        val btnNewQuote = findViewById<Button>(R.id.btn_quote_new)
+        btnNewQuote.setOnClickListener{
+            //TODO: Verzend naar scherm om een nieuwe offerte aan te maken.
+        }
+
+        // --- Notitieveld ---
         val notes = findViewById<EditText>(R.id.et_notesfield)
         notes.movementMethod = ScrollingMovementMethod()
 

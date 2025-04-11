@@ -158,7 +158,6 @@
                         android:layout_marginTop="2dp"
                         android:layout_marginEnd="5dp"
                         android:layout_marginBottom="2dp"
-                        android:layout_weight="1"
                         android:fontFamily="@font/montserrat_bold"
                         android:text="@string/title_documents"
                         android:textColor="@color/primary_white" />
@@ -194,7 +193,6 @@
                         android:layout_marginTop="2dp"
                         android:layout_marginEnd="5dp"
                         android:layout_marginBottom="2dp"
-                        android:layout_weight="1"
                         android:fontFamily="@font/montserrat_bold"
                         android:text="@string/title_quote"
                         android:textColor="@color/primary_white" />
@@ -210,7 +208,7 @@
                     <ListView
                         android:id="@+id/lv_quotes"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="200dp"
                         android:layout_marginStart="20dp"
                         android:layout_marginTop="10dp"
                         android:layout_marginEnd="20dp" />
@@ -268,7 +266,9 @@
                         android:layout_marginStart="10dp"
                         android:layout_marginEnd="10dp"
                         android:fadeScrollbars="false"
-                        android:gravity="top|left"
+                        android:fontFamily="@font/montserrat"
+                        android:gravity="start|top"
+                        android:hint="@string/placeholder_notes"
                         android:inputType="textMultiLine"
                         android:lines="8"
                         android:maxLines="10"
@@ -276,7 +276,7 @@
                         android:scrollbarAlwaysDrawVerticalTrack="true"
                         android:scrollbarSize="20dp"
                         android:scrollbars="vertical"
-                        android:textColorHint="@color/primary_white"
+                        android:textColorHint="@color/primary_black"
                         android:textColorLink="@color/primary_blue" />
 
                     <Button
