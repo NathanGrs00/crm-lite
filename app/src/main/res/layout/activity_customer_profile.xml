@@ -170,9 +170,29 @@
                     android:background="@drawable/bg_infobox"
                     android:orientation="vertical">
 
-                    <TextView
+                    <ListView
+                        android:id="@+id/lv_documents"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
+                        android:layout_height="200dp"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginEnd="20dp">
+
+                    </ListView>
+
+                    <Button
+                        android:id="@+id/btn_document_new"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginEnd="20dp"
+                        android:layout_marginBottom="20dp"
+                        android:background="@drawable/ripple_button_purple"
+                        android:fontFamily="@font/montserrat_bold"
+                        android:text="@string/buttontext_newdocument"
+                        android:textAllCaps="false"
+                        android:textColor="@color/primary_white" />
 
                 </LinearLayout>
 
@@ -263,8 +283,9 @@
                         android:id="@+id/et_notesfield"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:layout_marginEnd="10dp"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginEnd="20dp"
                         android:fadeScrollbars="false"
                         android:fontFamily="@font/montserrat"
                         android:gravity="start|top"

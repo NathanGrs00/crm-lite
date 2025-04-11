@@ -5,12 +5,15 @@ import android.text.method.ScrollingMovementMethod
 import android.view.MotionEvent
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.ListView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.Timestamp
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.model.Document
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
+import com.nmj_enterprise.crm_lite.ui.documents.DocumentAdapter
 import com.nmj_enterprise.crm_lite.ui.quote.QuoteAdapter
 
 class CustomerProfileActivity : AppCompatActivity() {
@@ -18,7 +21,35 @@ class CustomerProfileActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_customer_profile)
 
+        // TODO: Verander foto op basis van de desbetreffende klant.
+        val ivProfilePicture = findViewById<ImageView>(R.id.iv_profile_picture)
+        ivProfilePicture.setImageDrawable(getDrawable(R.drawable.test_image_user))
 
+        // ListView voor documenten
+        val lvDocuments: ListView = findViewById(R.id.lv_documents)
+        val documentsList = listOf(
+            //TODO: Wijzig naar dynamische lijst van alle documenten van een klant.
+            Document("1",
+                "2",
+                "5",
+                "pdf",
+                Timestamp.now(),
+                "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"),
+            Document("2",
+                "2",
+                "5",
+                "docx",
+                Timestamp.now(),
+                "https://mag.wcoomd.org/uploads/2018/05/blank.docx")
+        )
+
+        val documentAdapter = DocumentAdapter(this, documentsList)
+        lvDocuments.adapter = documentAdapter
+
+        val btnNewDocument = findViewById<Button>(R.id.btn_document_new)
+        btnNewDocument.setOnClickListener{
+            //TODO: Verzend naar scherm om een nieuw document te koppelen.
+        }
 
         // --- ListView voor offertes ---
         // Zorgen dat de listview de juiste data heeft, maakt gebruik van de QuoteAdapter.

@@ -44,7 +44,7 @@ class QuoteAdapter(
     }
 
     // Functie om de naam van het bestand uit de URL te halen.
-    fun getFileNameFromUrl(url: String): String {
+    private fun getFileNameFromUrl(url: String): String {
         return url.substringAfterLast("/")
     }
 }
