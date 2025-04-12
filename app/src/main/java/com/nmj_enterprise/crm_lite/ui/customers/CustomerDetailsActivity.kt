@@ -1,5 +1,6 @@
 package com.nmj_enterprise.crm_lite.ui.customers
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -58,7 +59,7 @@ class CustomerDetailsActivity : AppCompatActivity() {
         // Verwijder de KVK layout als de klant geen KVK heeft.
         val tvCustomerKvk = findViewById<TextView>(R.id.tv_kvknumber)
         val llCustomerKvk = findViewById<LinearLayout>(R.id.ll_kvknumber)
-        if (tvCustomerKvk.text == "KVK") {
+        if (tvCustomerKvk.text == "KVK-nummer") {
             llCustomerKvk.visibility = LinearLayout.GONE
         } else {
             tvCustomerKvk.text = dummyCustomer.kvkNumber
@@ -83,7 +84,10 @@ class CustomerDetailsActivity : AppCompatActivity() {
         // Knoppen functionaliteit
         val btnEdit = findViewById<ImageView>(R.id.iv_edit_button)
         btnEdit.setOnClickListener{
-            //TODO: Verzend naar de bewerk pagina van de klant
+            val intent = Intent(this, CustomerMutateActivity::class.java)
+            intent.putExtra("editMode", true)
+            intent.putExtra("customerId", dummyCustomer.id)
+            startActivity(intent)
         }
 
         val btnBack = findViewById<ImageView>(R.id.iv_back_button)
