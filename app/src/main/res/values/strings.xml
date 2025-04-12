@@ -1,14 +1,17 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="loading_welcome">Welkom!</string>
     <string name="app_name">CRM-Lite</string>
     <string name="title_home">Home</string>
     <string name="title_products">Producten</string>
     <string name="title_customers">Klanten</string>
+    <string name="title_customer">Klant</string>
     <string name="title_customerdetails">Klantendetails</string>
     <string name="title_quote">Offertes</string>
     <string name="title_support">Help</string>
     <string name="title_welcome">Welkom</string>
-    <string name="loading_welcome">Welkom!</string>
     <string name="title_profile">Profiel</string>
+    <string name="title_documents">Documenten</string>
+    <string name="title_notes">Notities</string>
 
     <string name="description_profile_button">Profile Icon</string>
     <string name="description_profile_image">Profile Picture</string>
@@ -31,7 +34,7 @@
     <string name="placeholder_email">Email</string>
     <string name="placeholder_phone">Telefoonnummer</string>
     <string name="placeholder_website">Website</string>
-    <string name="placeholder_address">Adres</string>
+    <string name="placeholder_address" tools:ignore="Typos">Adres</string>
     <string name="placeholder_number">Nummer</string>
     <string name="placeholder_postalcode">Postcode</string>
     <string name="placeholder_place">Plaats</string>
@@ -42,6 +45,14 @@
     <string name="placeholder_license">LicentieVersie</string>
     <string name="placeholder_customername">Klantnaam</string>
     <string name="placeholder_paymentmethod">Betalingsmanier</string>
+    <string name="placeholder_notes">Schrijf hier notities op…</string>
+
+    <string name="buttontext_savenotes">Notities opslaan</string>
+    <string name="buttontext_newquote">Nieuwe offerte maken</string>
+    <string name="buttontext_newdocument">Nieuw document koppelen</string>
+    <string name="buttontext_to_customerdetails">Contactgegevens</string>
+
+    <string name="document_icon">Document Icon</string>
 
     <string name="icon_description">Icoon</string>
     <string name="icon_description_save">Opslaan</string>
