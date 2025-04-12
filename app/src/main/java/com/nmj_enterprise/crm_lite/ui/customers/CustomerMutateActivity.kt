@@ -9,6 +9,7 @@ import android.widget.ImageView
 import android.widget.Spinner
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.nmj_enterprise.crm_lite.R
@@ -57,6 +58,7 @@ class CustomerMutateActivity : AppCompatActivity(){
         )
         spPaymentMethod.adapter = spAdapter
 
+        // Controleer of de klant in edit mode is en haal de klantgegevens op.
         if (editMode && customerId != null) {
             fetchCustomerData(customerId)
         }
@@ -88,9 +90,14 @@ class CustomerMutateActivity : AppCompatActivity(){
         }
     }
 
+    // Functie om een afbeelding te kiezen uit de galerij.
+    // registerForActivityResult is een functie die een ActivityResultLauncher gebruikt.
     private val pickImageLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        // Controleer of de gebruiker een afbeelding heeft gekozen.
         if (result.resultCode == RESULT_OK) {
+            // Verkrijg de URI van de geselecteerde afbeelding.
             val selectedImageUri = result.data?.data
+            // Controleer of de URI niet null is.
             if (selectedImageUri != null) {
                 // Laad de afbeelding in de ImageView met Glide
                 Glide.with(this)
@@ -100,6 +107,7 @@ class CustomerMutateActivity : AppCompatActivity(){
         }
     }
 
+    // Functie om klantgegevens op te halen.
     private fun fetchCustomerData(customerId: String) {
         // TODO: Haal de klantgegevens op uit de CustomerController
         //val customer = CustomerController.getCustomerById(customerId)
@@ -118,7 +126,25 @@ class CustomerMutateActivity : AppCompatActivity(){
         //}
     }
 
+    // Functie om het scherm te annuleren.
     private fun cancelScreen() {
-        finish()
+        // Bouwt een AlertDialog om de gebruiker te vragen of ze zeker weten dat ze willen annuleren.
+        val builder = AlertDialog.Builder(this)
+        // Stel de titel en het bericht in voor de AlertDialog.
+        builder.setMessage("Weet je zeker dat je de wijzigingen wilt annuleren?")
+            // Kan niet worden geannuleerd door op de achtergrond te klikken.
+            .setCancelable(false)
+            // Stel de positieve en negatieve knoppen in voor de AlertDialog.
+            .setPositiveButton("Ja") { _, _ ->
+                // Als de gebruiker op "Ja" klikt, sluit de activiteit en ga terug naar het vorige scherm.
+                finish()
+            }
+            .setNegativeButton("Nee") { dialog, _ ->
+                // Als de gebruiker op "Nee" klikt, sluit de AlertDialog.
+                dialog.dismiss()
+            }
+        // Maak de AlertDialog aan en toon deze.
+        val alert = builder.create()
+        alert.show()
     }
 }
