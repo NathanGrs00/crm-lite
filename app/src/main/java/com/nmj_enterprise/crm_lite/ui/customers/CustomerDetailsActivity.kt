@@ -76,6 +76,8 @@ class CustomerDetailsActivity : AppCompatActivity() {
                 .placeholder(R.drawable.test_image_user)
                 .error(R.drawable.test_image_user)
                 .into(ivCustomerLogo)
+        } else {
+            ivCustomerLogo.setImageResource(R.drawable.test_image_user)
         }
 
         // Knoppen functionaliteit
