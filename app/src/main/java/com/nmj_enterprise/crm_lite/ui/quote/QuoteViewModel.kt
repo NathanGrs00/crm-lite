@@ -7,7 +7,7 @@ import androidx.lifecycle.ViewModel
 class QuoteViewModel : ViewModel() {
 
     private val _text = MutableLiveData<String>().apply {
-        value = "Hier komen de offertelijst"
+        value = "Offertes"
     }
     val text: LiveData<String> = _text
 }

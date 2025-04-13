@@ -38,6 +38,11 @@ android {
     }
 }
 
+
+
+
+
+
 dependencies {
     implementation(libs.firebase.firestore.ktx)
     implementation(libs.glide)
