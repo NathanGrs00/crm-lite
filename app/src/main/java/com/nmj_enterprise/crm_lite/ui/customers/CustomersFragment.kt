@@ -4,17 +4,12 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import com.nmj_enterprise.crm_lite.databinding.FragmentCustomersBinding
 
 class CustomersFragment : Fragment() {
 
     private var _binding: FragmentCustomersBinding? = null
-
-    // This property is only valid between onCreateView and
-    // onDestroyView.
     private val binding get() = _binding!!
 
     override fun onCreateView(
@@ -22,16 +17,13 @@ class CustomersFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val customerViewModel =
-            ViewModelProvider(this).get(CustomersViewModel::class.java)
-
         _binding = FragmentCustomersBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
-        val textView: TextView = binding.textCustomers
-        customerViewModel.text.observe(viewLifecycleOwner) {
-            textView.text = it
-        }
+        // Vind de ListView en stel de adapter in
+        val customerListView = binding.lvCustomerList
+        customerListView.adapter = CustomerAdapter(requireContext())
+
         return root
     }
 

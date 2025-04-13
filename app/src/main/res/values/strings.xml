@@ -6,6 +6,7 @@
     <string name="title_customers">Klanten</string>
     <string name="title_customer">Klant</string>
     <string name="title_customerdetails">Klantendetails</string>
+    <string name="title_customer_list">Klantenlijst</string>
     <string name="title_quote">Offertes</string>
     <string name="title_support">Help</string>
     <string name="title_welcome">Welkom</string>
@@ -18,6 +19,7 @@
     <string name="description_loading">De applicatie wordt geladen.</string>
     <string name="description_logo">Logo</string>
 
+
     <string name="word_unlock">Ontgrendel</string>
     <string name="license_description">U kunt nog X klanten en X offertes aanmaken.</string>
 
@@ -26,6 +28,7 @@
     <string name="description_companyinfo">Bedrijfsgegevens</string>
     <string name="description_licenseinfo">Licentie</string>
     <string name="description_paymentinfo">Betalingsgegevens</string>
+
 
     <string name="placeholder_username">Gebruikersnaam</string>
     <string name="placeholder_email">Email</string>
