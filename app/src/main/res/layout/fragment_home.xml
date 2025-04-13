@@ -28,7 +28,7 @@
             app:layout_constraintTop_toTopOf="parent">
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/header_background"
+                android:id="@+id/cl_header2"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="3"

@@ -17,6 +17,13 @@
             android:exported="true"
             android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
         </activity>
+
+        <activity android:name=".ui.users.UserListActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar" />
+
+
+
         <activity
             android:name=".SplashActivity"
             android:exported="true"
@@ -35,5 +42,6 @@
             android:exported="true"
             android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
         </activity>
+
     </application>
 </manifest>

@@ -4,6 +4,7 @@
     <string name="title_products">Producten</string>
     <string name="title_customers">Klanten</string>
     <string name="title_customerdetails">Klantendetails</string>
+    <string name="title_users">Gebruikers</string>
     <string name="title_quote">Offertes</string>
     <string name="title_support">Help</string>
     <string name="title_welcome">Welkom</string>
@@ -14,6 +15,7 @@
     <string name="description_profile_image">Profile Picture</string>
     <string name="description_loading">De applicatie wordt geladen.</string>
     <string name="description_logo">Logo</string>
+    <string name="description_search_button">Zoek knop</string>
 
     <string name="word_unlock">Ontgrendel</string>
     <string name="license_description">U kunt nog X klanten en X offertes aanmaken.</string>
@@ -23,6 +25,10 @@
     <string name="description_companyinfo">Bedrijfsgegevens</string>
     <string name="description_licenseinfo">Licentie</string>
     <string name="description_paymentinfo">Betalingsgegevens</string>
+
+
+    <string name="description_user_list">Gebruikers</string>
+
 
     <string name="placeholder_username">Gebruikersnaam</string>
     <string name="placeholder_email">Email</string>
@@ -39,5 +45,6 @@
     <string name="placeholder_license">LicentieVersie</string>
     <string name="placeholder_customername">Klantnaam</string>
     <string name="placeholder_paymentmethod">Betalingsmanier</string>
+    <string name="textview">TextView</string>
 
 </resources>
