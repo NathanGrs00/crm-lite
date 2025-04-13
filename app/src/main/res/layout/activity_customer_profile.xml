@@ -141,7 +141,7 @@
                 android:orientation="vertical">
 
                 <LinearLayout
-                    android:id="@+id/ll_documents_label"
+                    android:id="@+id/ll_product_label"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_marginStart="10dp"
@@ -163,14 +163,14 @@
                 </LinearLayout>
 
                 <LinearLayout
-                    android:id="@+id/ll_documents"
+                    android:id="@+id/ll_products"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_infobox"
                     android:orientation="vertical">
 
                     <ListView
-                        android:id="@+id/lv_documents"
+                        android:id="@+id/lv_products2"
                         android:layout_width="match_parent"
                         android:layout_height="200dp"
                         android:layout_marginStart="20dp"

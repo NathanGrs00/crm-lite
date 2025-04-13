@@ -38,7 +38,7 @@ class CustomerProfileActivity : AppCompatActivity() {
 
         // ListView voor documenten
         // Zorgen dat de listview de juiste data heeft, maakt gebruik van de DocumentAdapter.
-        val lvDocuments: ListView = findViewById(R.id.lv_documents)
+        val lvDocuments: ListView = findViewById(R.id.lv_products2)
         val documentsList = listOf(
             //TODO: Wijzig naar dynamische lijst van alle documenten van een klant.
             Document("1",
