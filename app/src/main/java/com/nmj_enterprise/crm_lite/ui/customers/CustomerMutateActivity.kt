@@ -1,0 +1,150 @@
+package com.nmj_enterprise.crm_lite.ui.customers
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.Spinner
+import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import com.bumptech.glide.Glide
+import com.nmj_enterprise.crm_lite.R
+
+class CustomerMutateActivity : AppCompatActivity(){
+
+    private lateinit var ivProfilePicture: ImageView
+    private lateinit var etName: EditText
+    private lateinit var etPhone: EditText
+    private lateinit var etEmail: EditText
+    private lateinit var etKVK: EditText
+    private lateinit var etAddress: EditText
+    private lateinit var etHouseNumber: EditText
+    private lateinit var etPostalCode: EditText
+    private lateinit var etPlace: EditText
+    private lateinit var etCountry: EditText
+    private lateinit var spPaymentMethod: Spinner
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_customer_mutate)
+
+        // Initialiseer de EditText velden en de Spinner.
+        ivProfilePicture = findViewById(R.id.iv_profile_picture)
+        etName = findViewById(R.id.et_customer_name)
+        etPhone = findViewById(R.id.et_customer_phone)
+        etEmail = findViewById(R.id.et_customer_email)
+        etKVK = findViewById(R.id.et_customer_kvk)
+        etAddress = findViewById(R.id.et_customer_address)
+        etHouseNumber = findViewById(R.id.et_customer_house_number)
+        etPostalCode = findViewById(R.id.et_customer_postalcode)
+        etPlace = findViewById(R.id.et_customer_place)
+        etCountry = findViewById(R.id.et_customer_country)
+        spPaymentMethod = findViewById(R.id.sp_paymentmethod)
+
+        // Boolean om te bepalen of de klant in edit mode is of niet.
+        val editMode : Boolean = intent.getBooleanExtra("editMode", false)
+        // De klant ID ophalen uit de intent.
+        val customerId = intent.getStringExtra("customerId")
+
+        // Voeg de custom layout toe samen met de lijst van betaalmethoden om de spinner te vullen.
+        val spAdapter = ArrayAdapter.createFromResource(
+            this,
+            R.array.payment_methods,
+            R.layout.spinner_item
+        )
+        spPaymentMethod.adapter = spAdapter
+
+        // Controleer of de klant in edit mode is en haal de klantgegevens op.
+        if (editMode && customerId != null) {
+            fetchCustomerData(customerId)
+        }
+
+        // Knoppen functionaliteit.
+        val tvChangePhoto = findViewById<TextView>(R.id.tv_changephoto)
+        tvChangePhoto.setOnClickListener{
+            val intent = Intent(Intent.ACTION_PICK)
+            intent.type = "image/*"
+            pickImageLauncher.launch(intent)
+        }
+
+        val ivSaveButton = findViewById<ImageView>(R.id.iv_save_button)
+        val btnSave = findViewById<Button>(R.id.btn_save)
+        ivSaveButton.setOnClickListener{
+            //TODO: Sla de klantgegevens op in de database.
+        }
+        btnSave.setOnClickListener{
+            //TODO : Sla de klantgegevens op in de database.
+        }
+
+        val ivCancelButton = findViewById<ImageView>(R.id.iv_back_button)
+        val btnBack = findViewById<Button>(R.id.btn_cancel)
+        ivCancelButton.setOnClickListener{
+            cancelScreen()
+        }
+        btnBack.setOnClickListener{
+            cancelScreen()
+        }
+    }
+
+    // Functie om een afbeelding te kiezen uit de galerij.
+    // registerForActivityResult is een functie die een ActivityResultLauncher gebruikt.
+    private val pickImageLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        // Controleer of de gebruiker een afbeelding heeft gekozen.
+        if (result.resultCode == RESULT_OK) {
+            // Verkrijg de URI van de geselecteerde afbeelding.
+            val selectedImageUri = result.data?.data
+            // Controleer of de URI niet null is.
+            if (selectedImageUri != null) {
+                // Laad de afbeelding in de ImageView met Glide
+                Glide.with(this)
+                    .load(selectedImageUri)
+                    .into(ivProfilePicture)
+            }
+        }
+    }
+
+    // Functie om klantgegevens op te halen.
+    private fun fetchCustomerData(customerId: String) {
+        // TODO: Haal de klantgegevens op uit de CustomerController
+        //val customer = CustomerController.getCustomerById(customerId)
+        //if (customer != null) {
+        //    etName.setText(customer.fullName)
+        //    etPhone.setText(customer.phone)
+        //    etEmail.setText(customer.email)}
+        //    etKVK.setText(customer.kvkNumber)
+        //    etAddress.setText(customer.street)
+        //    etHouseNumber.setText(customer.houseNumber)
+        //    etPostalCode.setText(customer.postalCode)
+        //    etPlace.setText(customer.place)
+        //    etCountry.setText(customer.country)
+        //    spPaymentMethod.setSelection(
+        //    resources.getStringArray(R.array.payment_methods).indexOf(customer.paymentMethod))
+        //}
+    }
+
+    // Functie om het scherm te annuleren.
+    private fun cancelScreen() {
+        // Bouwt een AlertDialog om de gebruiker te vragen of ze zeker weten dat ze willen annuleren.
+        val builder = AlertDialog.Builder(this)
+        // Stel de titel en het bericht in voor de AlertDialog.
+        builder.setMessage("Weet je zeker dat je de wijzigingen wilt annuleren?")
+            // Kan niet worden geannuleerd door op de achtergrond te klikken.
+            .setCancelable(false)
+            // Stel de positieve en negatieve knoppen in voor de AlertDialog.
+            .setPositiveButton("Ja") { _, _ ->
+                // Als de gebruiker op "Ja" klikt, sluit de activiteit en ga terug naar het vorige scherm.
+                finish()
+            }
+            .setNegativeButton("Nee") { dialog, _ ->
+                // Als de gebruiker op "Nee" klikt, sluit de AlertDialog.
+                dialog.dismiss()
+            }
+        // Maak de AlertDialog aan en toon deze.
+        val alert = builder.create()
+        alert.show()
+    }
+}
