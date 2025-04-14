@@ -9,6 +9,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.ListView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -31,10 +32,15 @@ class CustomerProfileActivity : AppCompatActivity() {
         // Roept customerController aan om functies te gebruiken.
         val customerController = CustomerController()
         // Haal de klantId op uit de intent.
-        val customerId = intent.getStringExtra("customerId")!!
+        // TODO: Haal commentaar weg als customerId uit de intent is gehaald.
+        // val customerId = intent.getStringExtra("customerId")!!
+        val customerId = "1" // TODO: Haal deze regel weg als customerId uit de intent is gehaald.
         // Haal de klant op uit de database.
         val customerResult = customerController.getCustomerById(customerId)
         val customer = customerResult.getOrNull()
+
+        val tvCustomerName = findViewById<TextView>(R.id.tv_customerprofile_name)
+        tvCustomerName.text = customer?.fullName
 
         // Laadt de profielfoto van de klant in de ImageView.
         val ivProfilePicture = findViewById<ImageView>(R.id.iv_profile_picture)

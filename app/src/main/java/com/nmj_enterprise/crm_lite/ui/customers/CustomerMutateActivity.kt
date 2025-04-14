@@ -8,11 +8,14 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.Spinner
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.controller.CustomerController
+import com.nmj_enterprise.crm_lite.model.Customer
 
 class CustomerMutateActivity : AppCompatActivity(){
 
@@ -27,6 +30,9 @@ class CustomerMutateActivity : AppCompatActivity(){
     private lateinit var etPlace: EditText
     private lateinit var etCountry: EditText
     private lateinit var spPaymentMethod: Spinner
+
+    private var notes: String? = null
+    private var userId: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,10 +80,10 @@ class CustomerMutateActivity : AppCompatActivity(){
         val ivSaveButton = findViewById<ImageView>(R.id.iv_save_button)
         val btnSave = findViewById<Button>(R.id.btn_save)
         ivSaveButton.setOnClickListener{
-            //TODO: Sla de klantgegevens op in de database.
+            saveCustomerData(editMode, customerId)
         }
         btnSave.setOnClickListener{
-            //TODO : Sla de klantgegevens op in de database.
+            saveCustomerData(editMode, customerId)
         }
 
         val ivCancelButton = findViewById<ImageView>(R.id.iv_back_button)
@@ -87,6 +93,81 @@ class CustomerMutateActivity : AppCompatActivity(){
         }
         btnBack.setOnClickListener{
             cancelScreen()
+        }
+    }
+
+    private fun saveCustomerData(editMode: Boolean, customerId: String?) {
+        val customerController = CustomerController()
+
+        // Verkrijg de waarden van de EditText velden.
+        val fullName = etName.text.toString()
+        val email = etEmail.text.toString()
+        val phone = etPhone.text.toString()
+        val street = etAddress.text.toString()
+        val houseNumber = etHouseNumber.text.toString()
+        val place = etPlace.text.toString()
+        val postalCode = etPostalCode.text.toString()
+        val country = etCountry.text.toString()
+        val kvkNumber = etKVK.text.toString()
+        val paymentMethod = spPaymentMethod.selectedItem.toString()
+        val logoUrl = ""
+
+        if (editMode && customerId != null) {
+
+            val customer = Customer(
+                id = customerId,
+                userId = userId ?: "",
+                fullName = fullName,
+                email = email,
+                phone = phone,
+                street = street,
+                houseNumber = houseNumber,
+                place = place,
+                postalCode = postalCode,
+                country = country,
+                kvkNumber = kvkNumber,
+                paymentMethod = paymentMethod,
+                notes = notes ?: "",
+                logoUrl = logoUrl
+            )
+
+            val result = customerController.updateCustomer(customer)
+            if (result.isSuccess) {
+                // Klantgegevens zijn succesvol opgeslagen.
+                Toast.makeText(this, "Klantgegevens zijn succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                finish()
+            } else {
+                // Fout bij het opslaan van klantgegevens.
+                val errorMessage = result.exceptionOrNull()?.message
+                // Toon een foutmelding aan de gebruiker.
+                Toast.makeText(this, "Fout bij het opslaan van klantgegevens: $errorMessage", Toast.LENGTH_SHORT).show()
+            }
+        } else {
+            val result = customerController.addCustomer(
+                userId = userId ?: "",
+                fullName = fullName,
+                email = email,
+                phone = phone,
+                street = street,
+                houseNumber = houseNumber,
+                place = place,
+                postalCode = postalCode,
+                country = country,
+                kvkNumber = kvkNumber,
+                paymentMethod = paymentMethod,
+                notes = notes ?: "",
+                logoUrl = logoUrl
+            )
+            if (result.isSuccess) {
+                // Klantgegevens zijn succesvol opgeslagen.
+                Toast.makeText(this, "Klantgegevens zijn succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                finish()
+            } else {
+                // Fout bij het opslaan van klantgegevens.
+                val errorMessage = result.exceptionOrNull()?.message
+                // Toon een foutmelding aan de gebruiker.
+                Toast.makeText(this, "Fout bij het opslaan van klantgegevens: $errorMessage", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -109,21 +190,30 @@ class CustomerMutateActivity : AppCompatActivity(){
 
     // Functie om klantgegevens op te halen.
     private fun fetchCustomerData(customerId: String) {
-        // TODO: Haal de klantgegevens op uit de CustomerController
-        //val customer = CustomerController.getCustomerById(customerId)
-        //if (customer != null) {
-        //    etName.setText(customer.fullName)
-        //    etPhone.setText(customer.phone)
-        //    etEmail.setText(customer.email)}
-        //    etKVK.setText(customer.kvkNumber)
-        //    etAddress.setText(customer.street)
-        //    etHouseNumber.setText(customer.houseNumber)
-        //    etPostalCode.setText(customer.postalCode)
-        //    etPlace.setText(customer.place)
-        //    etCountry.setText(customer.country)
-        //    spPaymentMethod.setSelection(
-        //    resources.getStringArray(R.array.payment_methods).indexOf(customer.paymentMethod))
-        //}
+        val customerController = CustomerController()
+        val customerResult = customerController.getCustomerById(customerId)
+        val customer = customerResult.getOrNull()
+        if (customer != null) {
+            etName.setText(customer.fullName)
+            etPhone.setText(customer.phone)
+            etEmail.setText(customer.email)
+            etKVK.setText(customer.kvkNumber)
+            etAddress.setText(customer.street)
+            etHouseNumber.setText(customer.houseNumber)
+            etPostalCode.setText(customer.postalCode)
+            etPlace.setText(customer.place)
+            etCountry.setText(customer.country)
+            spPaymentMethod.setSelection(
+            resources.getStringArray(R.array.payment_methods).indexOf(customer.paymentMethod)
+            )
+            // Laad de afbeelding in de ImageView met Glide
+            Glide.with(this)
+                .load(customer.logoUrl)
+                .into(ivProfilePicture)
+
+            userId = customer.userId
+            notes = customer.notes
+        }
     }
 
     // Functie om het scherm te annuleren.
