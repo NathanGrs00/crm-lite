@@ -151,6 +151,7 @@ class CustomerController {
                 country.length <= 50 &&
                 kvkNumber.isNullOrBlank() || kvkNumber!!.matches(Regex("^[0-9]{8}$")) && // KVK-nummer moet een geldig Nederlands KVK-nummer zijn.
                 paymentMethod.isNotBlank() &&
+                notes.length <= 400 && // Notities moeten maximaal 400 tekens zijn.
                 logoUrl.isNotBlank() &&
                 logoUrl.length <= 200 && // URL moet maximaal 200 tekens zijn.
                 logoUrl.matches(Regex("^(http|https)://.*\\.(jpg|jpeg|png|gif)$")) // URL moet een geldig afbeeldingsformaat zijn.
