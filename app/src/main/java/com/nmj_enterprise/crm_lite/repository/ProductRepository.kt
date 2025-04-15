@@ -6,7 +6,7 @@ import com.nmj_enterprise.crm_lite.model.Product
 
 class ProductRepository {
     // Referentie naar de Firestore database instance
-    val fbDatabase = Firebase.firestore
+    private val fbDatabase = Firebase.firestore
 
     // Haal de lijst van producten op uit de database
     fun getProductList(userId: String, callback: (Result<List<Product>>) -> Unit) {
@@ -40,7 +40,9 @@ class ProductRepository {
                 // Geeft het nieuwe product terug
                 callback(Result.success(newProduct))
             }
+            // Als het toevoegen van het product is mislukt
             .addOnFailureListener { exception ->
+                // Geeft een foutmelding terug
                 callback(Result.failure(exception))
             }
     }
@@ -52,9 +54,12 @@ class ProductRepository {
             .set(product)
             // Als het updaten van het product is gelukt
             .addOnSuccessListener {
+                // Geeft true terug als het updaten is gelukt
                 callback(Result.success(true))
             }
+            // Als het updaten van het product is mislukt
             .addOnFailureListener { exception ->
+                // Geeft false terug als het updaten is mislukt
                 callback(Result.failure(exception))
             }
     }
