@@ -1,0 +1,126 @@
+package com.nmj_enterprise.crm_lite.repository
+
+import com.google.firebase.firestore.ktx.firestore
+import com.google.firebase.ktx.Firebase
+import com.nmj_enterprise.crm_lite.model.Product
+
+class ProductRepository {
+    // Referentie naar de Firestore database instance
+    val fbDatabase = Firebase.firestore
+
+    // Haal de lijst van producten op uit de database
+    fun getProductList(userId: String, callback: (Result<List<Product>>) -> Unit) {
+        // Maak een lege lijst aan om de producten op te slaan
+        // Haal de producten op uit de database waar de userId overeenkomt
+        fbDatabase.collection("product")
+            // Vergelijkt de userId met de userId in de database
+            .whereEqualTo("userId", userId)
+            // Haal de producten op
+            .get()
+            // Als het ophalen van de producten is gelukt
+            .addOnSuccessListener { result ->
+                // Maakt een lijst aan en vult deze met de producten
+                val productList = result.map { it.toObject(Product::class.java) }
+                callback(Result.success(productList))
+            }
+            // Als het ophalen van de producten is mislukt
+            .addOnFailureListener { exception ->
+                // Geef een foutmelding weer
+                println("Error getting documents: $exception")
+                callback(Result.failure(exception))
+            }
+    }
+
+    // Voeg een nieuw product toe aan de database
+    fun addProduct(newProduct: Product, callback: (Result<Product>) -> Unit) {
+        // Voeg een nieuw product toe aan de database
+        fbDatabase.collection("product").add(newProduct)
+            // Als het toevoegen van het product is gelukt
+            .addOnSuccessListener {
+                // Geeft het nieuwe product terug
+                callback(Result.success(newProduct))
+            }
+            .addOnFailureListener { exception ->
+                callback(Result.failure(exception))
+            }
+    }
+
+    // Update een bestaand product in de database
+    fun updateProduct(product: Product, callback: (Result<Boolean>) -> Unit) {
+        // Update een bestaand product in de database
+        fbDatabase.collection("product").document(product.id)
+            .set(product)
+            // Als het updaten van het product is gelukt
+            .addOnSuccessListener {
+                callback(Result.success(true))
+            }
+            .addOnFailureListener { exception ->
+                callback(Result.failure(exception))
+            }
+    }
+
+    // Verwijder een product uit de database
+    fun deleteProduct(productId: String, callback: (Result<Boolean>) -> Unit) {
+        // Verwijder een product uit de database
+        fbDatabase.collection("product").document(productId)
+            .delete()
+            // Als het verwijderen van het product is gelukt
+            .addOnSuccessListener {
+                // Geeft true terug als het verwijderen is gelukt
+                callback(Result.success(true))
+            }
+            // Als het verwijderen van het product is mislukt
+            .addOnFailureListener { exception ->
+                // Geeft false terug als het verwijderen is mislukt
+                callback(Result.failure(exception))
+            }
+    }
+
+    // Haal een product op uit de database op basis van het ID
+    fun getProductById(productId: String, callback: (Result<Product>) -> Unit) {
+        // Haal eerst alle producten op uit de database
+        fbDatabase.collection("product").get()
+            // Als het ophalen van de producten is gelukt
+            .addOnSuccessListener { result ->
+                // Loop door de producten en zoek het product met het opgegeven ID
+                for (document in result) {
+                    // Converteer het resultaat naar een Product object
+                    val product = document.toObject(Product::class.java)
+                    // Vergelijk het ID van het product met het opgegeven ID
+                    if (product.id == productId) {
+                        // Als het product is gevonden, geef het terug via de callback
+                        callback(Result.success(product))
+                    }
+                }
+                // Als het product niet is gevonden, geef een foutmelding terug
+                callback(Result.failure(Exception("Product not found")))
+            }.addOnFailureListener { exception ->
+                // Als het ophalen van de producten is mislukt, geef een foutmelding terug
+                callback(Result.failure(exception))
+            }
+    }
+
+    // Haal een product op uit de database op basis van de naam
+    fun getProductByName(productName: String, callback: (Result<Product>) -> Unit) {
+        // Haal eerst alle producten op uit de database
+        fbDatabase.collection("product").get()
+            // Als het ophalen van de producten is gelukt
+            .addOnSuccessListener { result ->
+                // Loop door de producten en zoek het product met de opgegeven naam
+                for (document in result) {
+                    // Converteer het resultaat naar een Product object
+                    val product = document.toObject(Product::class.java)
+                    // Vergelijk de naam van het product met de opgegeven naam
+                    if (product.name == productName) {
+                        // Als het product is gevonden, geef het terug via de callback
+                        callback(Result.success(product))
+                    }
+                }
+                // Als het product niet is gevonden, geef een foutmelding terug
+                callback(Result.failure(Exception("Product not found")))
+            }.addOnFailureListener { exception ->
+                // Als het ophalen van de producten is mislukt, geef een foutmelding terug
+                callback(Result.failure(exception))
+            }
+    }
+}
