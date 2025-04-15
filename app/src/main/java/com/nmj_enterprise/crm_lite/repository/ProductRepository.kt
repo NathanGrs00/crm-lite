@@ -84,45 +84,47 @@ class ProductRepository {
     // Haal een product op uit de database op basis van het ID
     fun getProductById(productId: String, callback: (Result<Product>) -> Unit) {
         // Haal eerst alle producten op uit de database
-        fbDatabase.collection("product").get()
-            // Als het ophalen van de producten is gelukt
+        fbDatabase.collection("product")
+            .document(productId)
+            .get()
+            // Als het ophalen van het product is gelukt
             .addOnSuccessListener { result ->
-                // Loop door de producten en zoek het product met het opgegeven ID
-                for (document in result) {
-                    // Converteer het resultaat naar een Product object
-                    val product = document.toObject(Product::class.java)
-                    // Vergelijk het ID van het product met het opgegeven ID
-                    if (product.id == productId) {
-                        // Als het product is gevonden, geef het terug via de callback
+                if (result.exists()) {
+                   val product = result.toObject(Product::class.java)
+                    if (product != null) {
                         callback(Result.success(product))
+                    } else {
+                        callback(Result.failure(Exception("Failed to convert document to Product")))
                     }
+                } else {
+                    callback(Result.failure(Exception("Product not found")))
                 }
-                // Als het product niet is gevonden, geef een foutmelding terug
-                callback(Result.failure(Exception("Product not found")))
-            }.addOnFailureListener { exception ->
+            }
+            .addOnFailureListener { exception ->
                 // Als het ophalen van de producten is mislukt, geef een foutmelding terug
                 callback(Result.failure(exception))
             }
     }
 
     // Haal een product op uit de database op basis van de naam
-    fun getProductByName(productName: String, callback: (Result<Product>) -> Unit) {
+    fun getProductByName(productName: String, userId: String, callback: (Result<List<Product>>) -> Unit) {
         // Haal eerst alle producten op uit de database
-        fbDatabase.collection("product").get()
+        fbDatabase.collection("product")
+            .whereEqualTo("userId", userId)
+            .whereEqualTo("name", productName)
+            .get()
             // Als het ophalen van de producten is gelukt
             .addOnSuccessListener { result ->
-                // Loop door de producten en zoek het product met de opgegeven naam
-                for (document in result) {
-                    // Converteer het resultaat naar een Product object
-                    val product = document.toObject(Product::class.java)
-                    // Vergelijk de naam van het product met de opgegeven naam
-                    if (product.name == productName) {
-                        // Als het product is gevonden, geef het terug via de callback
-                        callback(Result.success(product))
-                    }
+                // Maak een lijst aan om de producten op te slaan
+                val productList = result.map { it.toObject(Product::class.java) }
+
+                // Als het product is gevonden, geef het terug via de callback
+                if (productList.isNotEmpty()) {
+                    callback(Result.success(productList))
+                } else {
+                    // Als het product niet is gevonden, geef een foutmelding terug
+                    callback(Result.failure(Exception("Product not found")))
                 }
-                // Als het product niet is gevonden, geef een foutmelding terug
-                callback(Result.failure(Exception("Product not found")))
             }.addOnFailureListener { exception ->
                 // Als het ophalen van de producten is mislukt, geef een foutmelding terug
                 callback(Result.failure(exception))
