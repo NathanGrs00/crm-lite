@@ -34,10 +34,12 @@ class ProductRepository {
     // Voeg een nieuw product toe aan de database
     fun addProduct(newProduct: Product, callback: (Result<Product>) -> Unit) {
         // Voeg een nieuw product toe aan de database
-        fbDatabase.collection("product").add(newProduct)
+        fbDatabase.collection("product")
+            .add(newProduct)
             // Als het toevoegen van het product is gelukt
-            .addOnSuccessListener {
+            .addOnSuccessListener { result ->
                 // Geeft het nieuwe product terug
+                newProduct.id = result.id
                 callback(Result.success(newProduct))
             }
             // Als het toevoegen van het product is mislukt
