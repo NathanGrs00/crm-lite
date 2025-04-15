@@ -36,8 +36,9 @@ class CustomerRepository {
             // Hier wordt de klant toegevoegd aan de collectie
             .add(customer)
             // Als het toevoegen succesvol is,
-            .addOnSuccessListener {
+            .addOnSuccessListener { result ->
                 // Dan wordt het resultaat teruggegeven via de callback
+                customer.id = result.id
                 callback(Result.success(customer))
             }
             // Als er een fout optreedt, wordt het resultaat met de fout teruggegeven
@@ -98,11 +99,17 @@ class CustomerRepository {
                 if (document.exists()) {
                     // Als het document bestaat, wordt het omgezet naar een Customer-object
                     val customer = document.toObject(Customer::class.java)
-                    // En wordt het resultaat teruggegeven via de callback
-                    callback(Result.success(customer!!))
+                    // Als het Customer-object niet null is,
+                    if (customer != null) {
+                        // En wordt het resultaat teruggegeven via de callback
+                        callback(Result.success(customer))
+                    } else {
+                        // Als het Customer-object null is, wordt er een fout teruggegeven via de callback
+                        callback(Result.failure(Exception("Klant niet kunnen ophalen")))
+                    }
                 } else {
                     // Als het document niet bestaat, wordt er een fout teruggegeven via de callback
-                    callback(Result.failure(Exception("Customer not found")))
+                    callback(Result.failure(Exception("Klant niet gevonden")))
                 }
             }
             // Als er een fout optreedt,
