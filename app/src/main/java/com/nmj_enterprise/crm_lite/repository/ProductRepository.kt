@@ -10,7 +10,6 @@ class ProductRepository {
 
     // Haal de lijst van producten op uit de database
     fun getProductList(userId: String, callback: (Result<List<Product>>) -> Unit) {
-        // Maak een lege lijst aan om de producten op te slaan
         // Haal de producten op uit de database waar de userId overeenkomt
         fbDatabase.collection("product")
             // Vergelijkt de userId met de userId in de database
