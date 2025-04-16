@@ -12,6 +12,7 @@
     <string name="title_profile">Profiel</string>
     <string name="title_documents">Documenten</string>
     <string name="title_notes">Notities</string>
+    <string name="title_register">Registreren</string>
 
     <string name="description_profile_button">Profile Icon</string>
     <string name="description_profile_image">Profile Picture</string>
@@ -41,11 +42,14 @@
     <string name="placeholder_country">Land</string>
     <string name="placeholder_kvk">KVK-nummer</string>
     <string name="placeholder_iban">IBAN</string>
+    <string name="placeholder_iban_nummer">IBAN-nummer</string>
     <string name="placeholder_btw">BTW</string>
+    <string name="placeholder_btw_nummer">BTW-nummer</string>
     <string name="placeholder_license">LicentieVersie</string>
     <string name="placeholder_customername">Klantnaam</string>
     <string name="placeholder_paymentmethod">Betalingsmanier</string>
     <string name="placeholder_notes">Schrijf hier notities op…</string>
+    <string name="placeholder_companyName">Bedrijfsnaam</string>
 
     <string name="buttontext_savenotes">Notities opslaan</string>
     <string name="buttontext_newquote">Nieuwe offerte maken</string>
