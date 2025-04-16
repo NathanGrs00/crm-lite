@@ -9,12 +9,12 @@ class Quote(val id: String = "", // Unieke identificatie (Firebase maakt een Str
             val template: String = "", // Sjabloonsoort, dit zal voor nu 'Standaard' zijn, maar uitbreiding dus mogelijk.
             val createdDate: Timestamp = Timestamp.now(), // Datum wanneer de offerte is aangemaakt.
             val expirationDate: Timestamp = Timestamp.now(),  // Datum tot wanneer de offerte geldig is.
-            val products: List<Product> = emptyList(), // De lijst van producten die in de offerte zijn opgenomen
+            val lineItems: List<QuoteLine> = emptyList(), // De lijst van productregels die in de offerte zijn opgenomen
             val subtotal: Double = 0.0, // Het subtotaal van de offerte (de prijs zonder belasting)
             val total: Double = 0.0, // Het totaalbedrag van de offerte (inclusief belasting)
             val pdf_url: String = ""){ // De URL naar de PDF-versie van de offerte.
 
     override fun toString(): String {
-        return "Quote(id='$id', userId='$userId', customerId='$customerId', template='$template', createdDate=$createdDate, expirationDate=$expirationDate, products=$products, subtotal=$subtotal, total=$total, pdf_url='$pdf_url')"
+        return "Quote(id='$id', userId='$userId', customerId='$customerId', template='$template', createdDate=$createdDate, expirationDate=$expirationDate, lineItems=$lineItems, subtotal=$subtotal, total=$total, pdf_url='$pdf_url')"
     }
 }
