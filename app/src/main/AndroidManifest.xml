@@ -53,4 +53,5 @@
             android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
         </activity>
     </application>
+    <uses-permission android:name="android.permission.INTERNET" />
 </manifest>
