@@ -1,47 +1,42 @@
 package com.nmj_enterprise.crm_lite.ui.users
 
-import com.bumptech.glide.Glide
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.BaseAdapter
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.model.User
 
-class UserListAdapter(private val users: List<User>) :
-    RecyclerView.Adapter<UserListAdapter.UserViewHolder>() {
+class UserListAdapter(private val context: Context, private val users: List<User>) : BaseAdapter() {
 
-    class UserViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val ivProfile: ImageView = itemView.findViewById(R.id.iv_profile_picture)
-        val tvName: TextView = itemView.findViewById(R.id.tv_username)
-        // Voeg eventueel meer views toe als je meer velden wilt tonen
-    }
+    override fun getCount(): Int = users.size
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): UserViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_user, parent, false)
-        return UserViewHolder(view)
-    }
+    override fun getItem(position: Int): Any = users[position]
 
-    override fun onBindViewHolder(holder: UserViewHolder, position: Int) {
+    override fun getItemId(position: Int): Long = position.toLong()
+
+    override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
+        val view: View = convertView ?: LayoutInflater.from(context).inflate(R.layout.item_user, parent, false)
+
+        val ivProfile: ImageView = view.findViewById(R.id.iv_profile_picture)
+        val tvName: TextView = view.findViewById(R.id.tv_username)
+
         val user = users[position]
-        holder.tvName.text = user.companyName // Gebruik companyName in plaats van name
+        tvName.text = user.companyName
 
-        // Profielfoto laden (gebruik logoUrl als die bestaat)
         if (user.logoUrl.isNotEmpty()) {
-            // Gebruik Glide of Picasso voor netwerkafbeeldingen
-            Glide.with(holder.itemView.context)
+            Glide.with(context)
                 .load(user.logoUrl)
                 .placeholder(R.drawable.test_image_user)
-                .into(holder.ivProfile)
+                .into(ivProfile)
         } else {
-            holder.ivProfile.setImageResource(R.drawable.test_image_user)
+            ivProfile.setImageResource(R.drawable.test_image_user)
         }
+
+        return view
     }
-
-    override fun getItemCount() = users.size
 }
-
-

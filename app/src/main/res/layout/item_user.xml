@@ -1,37 +1,31 @@
-<!-- item_user.xml -->
-<androidx.cardview.widget.CardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
-    android:radius="4dp">
+    android:layout_margin="15dp"
+    android:layout_marginBottom="50dp"
+    android:background="@drawable/bg_infobox_label"
 
-    <LinearLayout
-        android:id="@+id/ll_user"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/bg_infobox_label"
-        android:orientation="horizontal"
-        android:padding="16dp">
+    android:orientation="horizontal"
+    android:padding="16dp">
 
-        <ImageView
-            android:id="@+id/iv_profile_picture"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:scaleType="centerCrop"
-            android:src="@drawable/test_image_user" />
+    <ImageView
+        android:id="@+id/iv_profile_picture"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/test_image_user" />
 
-        <TextView
-            android:id="@+id/tv_company_name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:layout_marginStart="16dp"
-            android:contentDescription="@string/description_profile_image"
-            android:layout_weight="1"
-            android:text="@string/placeholder_username"
-            android:textColor="@color/primary_white"
-            android:textSize="24sp" />
-
-    </LinearLayout>
-</androidx.cardview.widget.CardView>
+    <TextView
+        android:id="@+id/tv_username"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="8dp"
+        android:layout_weight="1"
+        android:contentDescription="@string/description_profile_image"
+        android:padding="8dp"
+        android:text="@string/placeholder_username"
+        android:textColor="@color/primary_white"
+        android:textSize="24sp" />
+</LinearLayout>
