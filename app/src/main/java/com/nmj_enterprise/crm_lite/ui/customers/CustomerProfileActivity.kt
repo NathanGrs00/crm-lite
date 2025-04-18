@@ -21,6 +21,7 @@ import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.model.Document
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
+import com.nmj_enterprise.crm_lite.model.QuoteLine
 import com.nmj_enterprise.crm_lite.ui.documents.DocumentAdapter
 import com.nmj_enterprise.crm_lite.ui.quote.QuoteAdapter
 
@@ -110,7 +111,7 @@ class CustomerProfileActivity : AppCompatActivity() {
                 "Standaard",
                 Timestamp.now(),
                 Timestamp.now(),
-                listOf(Product("1", "2", "DienstTest")),
+                listOf(QuoteLine("1", 2, 30.00, 21.00)),
                 25.00,
                 50.00,
                 "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"),
@@ -120,7 +121,7 @@ class CustomerProfileActivity : AppCompatActivity() {
                 "Standaard",
                 Timestamp.now(),
                 Timestamp.now(),
-                listOf(Product("1", "2", "DienstTest")),
+                listOf(QuoteLine("1", 2, 30.00, 21.00)),
                 25.00,
                 50.00,
                 "https://mag.wcoomd.org/uploads/2018/05/blank.pdf")

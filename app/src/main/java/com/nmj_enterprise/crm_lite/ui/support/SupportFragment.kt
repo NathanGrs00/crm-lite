@@ -25,6 +25,11 @@ class SupportFragment : Fragment() {
         _binding = FragmentSupportBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
+        val iv_back = binding.ivBackButton
+        iv_back.setOnClickListener{
+            requireActivity().onBackPressed()
+        }
+
         return root
     }
 

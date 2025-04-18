@@ -131,6 +131,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
+                        android:fontFamily="@font/montserrat"
                         android:text="@string/description_email"
                         android:textColor="@color/primary_white" />
 
@@ -156,6 +157,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
+                        android:fontFamily="@font/montserrat"
                         android:text="@string/description_phone"
                         android:textColor="@color/primary_white" />
                 </LinearLayout>
@@ -192,10 +194,12 @@
             android:fontFamily="@font/montserrat_bold"
             android:text="@string/buttontext_contact"
             android:textAllCaps="false"
+            android:textColor="@color/primary_white"
             android:textSize="22sp"
             app:cornerRadius="10dp"
             app:icon="@drawable/ic_info_email"
-            app:iconSize="25dp" />
+            app:iconSize="25dp"
+            app:iconTint="@color/primary_white" />
 
     </LinearLayout>
 </LinearLayout>
