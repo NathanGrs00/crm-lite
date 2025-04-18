@@ -34,7 +34,7 @@ class UserMutateActivity : AppCompatActivity() {
 
         // Initialiseer de EditText velden en de Spinner.
         ivProfilePicture = findViewById(R.id.iv_profile_picture)
-        etName = findViewById(R.id.et_email)
+        etName = findViewById(R.id.et_user_name)
         etPhone = findViewById(R.id.et_user_phone)
         etEmail = findViewById(R.id.et_user_email)
         etWebsite = findViewById(R.id.et_user_website)
