@@ -22,16 +22,14 @@ class SupportFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val supportViewModel =
-            ViewModelProvider(this).get(SupportViewModel::class.java)
-
         _binding = FragmentSupportBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
-        val textView: TextView = binding.textSupport
-        supportViewModel.text.observe(viewLifecycleOwner) {
-            textView.text = it
+        val iv_back = binding.ivBackButton
+        iv_back.setOnClickListener{
+            requireActivity().onBackPressed()
         }
+
         return root
     }
 
