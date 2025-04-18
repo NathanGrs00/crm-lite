@@ -7,7 +7,7 @@
     <string name="title_customer">Klant</string>
     <string name="title_customerdetails">Klantendetails</string>
     <string name="title_quote">Offertes</string>
-    <string name="title_support">Help</string>
+    <string name="title_support">Contact</string>
     <string name="title_welcome">Welkom</string>
     <string name="title_profile">Profiel</string>
     <string name="title_documents">Documenten</string>
@@ -30,6 +30,8 @@
     <string name="description_mutatecustomer">Bewerk details</string>
     <string name="description_changephoto">Verander foto</string>
     <string name="description_kvk">KvK-nummer (optioneel)</string>
+    <string name="description_email">info@crmlite.nl</string>
+    <string name="description_phone">0612345678</string>
 
     <string name="placeholder_username">Gebruikersnaam</string>
     <string name="placeholder_email">Email</string>
@@ -55,6 +57,7 @@
     <string name="buttontext_newquote">Nieuwe offerte maken</string>
     <string name="buttontext_newdocument">Nieuw document koppelen</string>
     <string name="buttontext_to_customerdetails">Contactgegevens</string>
+    <string name="buttontext_contact">Neem contact op</string>
 
     <string name="document_icon">Document Icon</string>
 
