@@ -1,13 +1,63 @@
 package com.nmj_enterprise.crm_lite.controller
 
 import android.content.Context
-import android.net.Uri
 import android.widget.Toast
-import com.google.firebase.auth.FirebaseAuth
+import com.nmj_enterprise.crm_lite.model.User
 
 class UserController {
-    private lateinit var auth: FirebaseAuth
 
+    // Functie om een nieuwe gebruiker aan te maken
+    fun createUserFromInput(
+        context: Context,
+        id: String = "",
+        adminId: String = "1",
+        name: String,
+        phone: String,
+        email: String,
+        password: String,
+        website: String,
+        kvk: String,
+        address: String,
+        houseNumber: String,
+        postalCode: String,
+        place: String,
+        country: String,
+        iban: String,
+        btw: String,
+        logoUrl: String
+    ): User? {
+        // Controleer of de invoer geldig is
+        if (!checkUserInput(context, name, phone, email,
+                            website, kvk, address,
+                            houseNumber, postalCode, place,
+                            country, iban, btw)) {
+            // Als de invoer ongeldig is, geef dan null terug
+            return null
+        }
+
+        // Zo niet, dan maak je een nieuwe gebruiker aan, die je teruggeeft
+        return User(
+            id = id,
+            adminId = adminId,
+            companyName = name,
+            email = email,
+            password = password,
+            phone = phone,
+            website = website,
+            street = address,
+            houseNumber = houseNumber,
+            postalCode = postalCode,
+            place = place,
+            country = country,
+            kvkNumber = kvk,
+            btwNumber = btw,
+            ibanNumber = iban,
+            licenseKey = "Standaardlicentie",
+            logoUrl = logoUrl
+        )
+    }
+
+    // Functie om de invoer van de gebruiker te controleren
     fun checkUserInput(context: Context,
                        name: String,
                        phone: String,
@@ -21,6 +71,7 @@ class UserController {
                        country: String,
                        iban: String,
                        btw: String): Boolean {
+        // Wanneer een van de volgende cases waar is, dan is de invoer ongeldig
         return when {
             name.isEmpty() -> {
                 showError(context, "Name is required")
@@ -134,16 +185,13 @@ class UserController {
                 showError(context, "KVK number should only contain digits")
                 false
             }
+            // als alles goed is, dan geef je true terug
             else -> {
                 true
             }
         }
     }
 
-    fun isValidImageFormat(context: Context, imageUri: Uri?): Boolean {
-        val mimeType = context.contentResolver.getType(imageUri!!)
-        return mimeType == "image/jpeg" || mimeType == "image/png"
-    }
 
 
     private fun showError(context: Context, message: String) {

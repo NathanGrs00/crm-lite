@@ -1,5 +1,6 @@
 package com.nmj_enterprise.crm_lite.ui.users
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -10,13 +11,13 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.google.firebase.auth.FirebaseAuth
+import com.nmj_enterprise.crm_lite.MainActivity
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.UserController
-import com.nmj_enterprise.crm_lite.model.User
 import com.nmj_enterprise.crm_lite.repository.UserRepository
 
 class UserMutateActivity : AppCompatActivity() {
-    // UI elementen declareren
+    // UI elementen
     private lateinit var ivProfilePicture: ImageView
     private lateinit var etName: EditText
     private lateinit var etPhone: EditText
@@ -34,9 +35,7 @@ class UserMutateActivity : AppCompatActivity() {
     private lateinit var userController: UserController
 
     private var editMode: Boolean = false
-
-    // TODO: Wijzig de URL naar een echte afbeelding
-    private val DUMMY_IMAGE_URL = "https://example.com/dummy-profile-picture.jpg"
+    private val DUMMY_IMAGE_URL = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -57,37 +56,32 @@ class UserMutateActivity : AppCompatActivity() {
         etCountry = findViewById(R.id.et_user_country)
         etIBAN = findViewById(R.id.et_user_iban)
         etBTW = findViewById(R.id.et_user_btw)
+
         userController = UserController()
 
-        // Controleer of we in de bewerkmodus zitten
+        // Verkrijg de intent en extra's
         val userId = intent.getStringExtra("userId")
         editMode = intent.getBooleanExtra("editMode", false)
+        // Vul de velden in als we in de bewerkmodus zijn
         if (editMode && userId != null) {
             fetchUserInfo(userId)
         }
 
-        // Initialiseer de knoppen
-        val tvChangePhoto = findViewById<TextView>(R.id.tv_changephoto)
-        tvChangePhoto.setOnClickListener {
-            //TODO: Verander deze functie om een echte afbeelding te kiezen
+        // TODO: Voeg hier een functie toe om de profielfoto te wijzigen
+        findViewById<TextView>(R.id.tv_changephoto).setOnClickListener {
             Toast.makeText(this, "Functie ontbreekt nog", Toast.LENGTH_SHORT).show()
         }
 
-        val ivSaveButton = findViewById<ImageView>(R.id.iv_save_button)
-        val btnSave = findViewById<Button>(R.id.btn_save)
-        ivSaveButton.setOnClickListener { onSavePress() }
-        btnSave.setOnClickListener { onSavePress() }
+        // Instellen van de knoppen
+        findViewById<ImageView>(R.id.iv_save_button).setOnClickListener { onSavePress() }
+        findViewById<Button>(R.id.btn_save).setOnClickListener { onSavePress() }
+        findViewById<ImageView>(R.id.iv_back_button).setOnClickListener { cancelScreen() }
+        findViewById<Button>(R.id.btn_cancel).setOnClickListener { cancelScreen() }
 
-        val ivCancelButton = findViewById<ImageView>(R.id.iv_back_button)
-        val btnBack = findViewById<Button>(R.id.btn_cancel)
-        ivCancelButton.setOnClickListener { cancelScreen() }
-        btnBack.setOnClickListener { cancelScreen() }
-
-        // Laad de afbeelding in de ImageView
         Glide.with(this).load(DUMMY_IMAGE_URL).into(ivProfilePicture)
     }
 
-    // Functie om te kiezen of de gebruiker een nieuwe gebruiker wil registreren of een bestaande gebruiker wil bewerken
+    // Bepalen of het een nieuwe gebruiker of een bestaande gebruiker is
     private fun onSavePress() {
         if (editMode) {
             saveExistingUser()
@@ -96,122 +90,104 @@ class UserMutateActivity : AppCompatActivity() {
         }
     }
 
-    // Functie om de gebruiker op te slaan
-    private fun handleUserSave(onUserReady: (String) -> User) {
-        // TODO: Vervang deze functie door een echte afbeelding uploadfunctie
-        val user = onUserReady(DUMMY_IMAGE_URL)
-        val userRepository = UserRepository()
-        // Sla de gebruiker op in de database
-        userRepository.addUser(user) { result ->
-            // Controleer of het opslaan is gelukt
-            result.onSuccess {
-                Toast.makeText(this, "Gebruiker succesvol opgeslagen", Toast.LENGTH_SHORT).show()
-            }.onFailure {
-                Toast.makeText(this, "Opslaan mislukt: ${it.message}", Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
-
-    // Functie om een nieuwe gebruiker te registreren
+    // Nieuwe gebruiker registreren
     private fun registerUser() {
         val email = etEmail.text.toString()
         val password = etPassword.text.toString()
 
-        // Controleer of de ingevoerde gegevens niet geldig zijn
-        if (!userController.checkUserInput(
-                this,
-                etName.text.toString(),
-                etPhone.text.toString(),
-                email,
-                etWebsite.text.toString(),
-                etKVK.text.toString(),
-                etAddress.text.toString(),
-                etHouseNumber.text.toString(),
-                etPostalCode.text.toString(),
-                etPlace.text.toString(),
-                etCountry.text.toString(),
-                etIBAN.text.toString(),
-                etBTW.text.toString()
-            )
-        ) {
-            // Anders de functie verlaten
-            return
-        }
-
-        // Initialiseer Firebase Auth
         val auth = FirebaseAuth.getInstance()
 
-        // Maak een nieuwe gebruiker aan met het opgegeven e-mailadres en wachtwoord
+        // Maakt een nieuwe gebruiker aan met het e-mailadres en wachtwoord in FirebaseAuth
         auth.createUserWithEmailAndPassword(email, password)
-            // Als het aanmaken van de gebruiker is gelukt
             .addOnSuccessListener { authResult ->
-                // Haal de gebruiker op voor de id
-                val firebaseUser = authResult.user
-                if (firebaseUser != null) {
-                    // Sla de gebruiker op in de database
-                    handleUserSave { imageUrl ->
-                        User(
-                            id = firebaseUser.uid,
-                            adminId = "1",
-                            companyName = etName.text.toString(),
-                            email = email,
-                            password = password,
-                            phone = etPhone.text.toString(),
-                            website = etWebsite.text.toString(),
-                            street = etAddress.text.toString(),
-                            houseNumber = etHouseNumber.text.toString(),
-                            postalCode = etPostalCode.text.toString(),
-                            place = etPlace.text.toString(),
-                            country = etCountry.text.toString(),
-                            kvkNumber = etKVK.text.toString(),
-                            btwNumber = etBTW.text.toString(),
-                            ibanNumber = etIBAN.text.toString(),
-                            licenseKey = "Standaardlicentie",
-                            logoUrl = imageUrl
-                        )
+                // Als de registratie is gelukt, haal de userId op. uid is de unieke ID van de gebruiker
+                // ?: voert iets uit als de waarde null is, in dit geval return@addOnSuccessListener
+                // Dit zorgt ervoor dat de code niet verder gaat als de userId null is
+                val userId = authResult.user?.uid ?: return@addOnSuccessListener
+
+                // Maak een nieuwe gebruiker aan met de gegevens uit de invoervelden
+                val user = userController.createUserFromInput(
+                    context = this,
+                    id = userId,
+                    name = etName.text.toString(),
+                    phone = etPhone.text.toString(),
+                    email = email,
+                    password = password,
+                    website = etWebsite.text.toString(),
+                    kvk = etKVK.text.toString(),
+                    address = etAddress.text.toString(),
+                    houseNumber = etHouseNumber.text.toString(),
+                    postalCode = etPostalCode.text.toString(),
+                    place = etPlace.text.toString(),
+                    country = etCountry.text.toString(),
+                    iban = etIBAN.text.toString(),
+                    btw = etBTW.text.toString(),
+                    logoUrl = DUMMY_IMAGE_URL
+                )
+
+                // Sla de gebruiker op in de database
+                if (user != null) {
+                    UserRepository().addUser(user) { result ->
+                        // Toon een succes- of foutmelding
+                        result.onSuccess {
+                            Toast.makeText(this, "Gebruiker succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                            // Ga terug naar het hoofdscherm
+                            val intent = Intent(this, MainActivity::class.java)
+                            startActivity(intent)
+                        }.onFailure {
+                            Toast.makeText(this, "Opslaan mislukt: ${it.message}", Toast.LENGTH_SHORT).show()
+                        }
                     }
                 }
             }
-            // Als het aanmaken van de gebruiker is mislukt, geef een foutmelding weer
-            .addOnFailureListener { exception ->
-                Toast.makeText(this, "Registratie gefaald: ${exception.message}", Toast.LENGTH_SHORT).show()
+            .addOnFailureListener {
+                Toast.makeText(this, "Registratie gefaald: ${it.message}", Toast.LENGTH_SHORT).show()
             }
     }
 
-    // Functie om een bestaande gebruiker op te slaan
+    // Bestaande gebruiker opslaan
     private fun saveExistingUser() {
-        // Sla de gebruiker op in de database
-        handleUserSave { imageUrl ->
-            User(
-                // is is meegegeven tijdens selecteren van de gebruiker
-                id = intent.getStringExtra("userId") ?: "",
-                adminId = "1",
-                companyName = etName.text.toString(),
-                email = etEmail.text.toString(),
-                password = etPassword.text.toString(),
-                phone = etPhone.text.toString(),
-                website = etWebsite.text.toString(),
-                street = etAddress.text.toString(),
-                houseNumber = etHouseNumber.text.toString(),
-                postalCode = etPostalCode.text.toString(),
-                place = etPlace.text.toString(),
-                country = etCountry.text.toString(),
-                kvkNumber = etKVK.text.toString(),
-                btwNumber = etBTW.text.toString(),
-                ibanNumber = etIBAN.text.toString(),
-                licenseKey = "Standaardlicentie",
-                logoUrl = imageUrl
-            )
+        // Verkrijg de userId van de intent
+        val userId = intent.getStringExtra("userId") ?: return
+
+        // Maak een nieuwe gebruiker aan met de gegevens uit de invoervelden
+        val user = userController.createUserFromInput(
+            context = this,
+            id = userId,
+            name = etName.text.toString(),
+            phone = etPhone.text.toString(),
+            email = etEmail.text.toString(),
+            password = etPassword.text.toString(),
+            website = etWebsite.text.toString(),
+            kvk = etKVK.text.toString(),
+            address = etAddress.text.toString(),
+            houseNumber = etHouseNumber.text.toString(),
+            postalCode = etPostalCode.text.toString(),
+            place = etPlace.text.toString(),
+            country = etCountry.text.toString(),
+            iban = etIBAN.text.toString(),
+            btw = etBTW.text.toString(),
+            logoUrl = DUMMY_IMAGE_URL
+        )
+
+        // Als de gebruiker niet null is, sla deze dan op in de database
+        if (user != null) {
+            UserRepository().updateUser(user) { result ->
+                result.onSuccess {
+                    Toast.makeText(this, "Gebruiker succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                }.onFailure {
+                    Toast.makeText(this, "Opslaan mislukt: ${it.message}", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
     }
 
-    // Functie om de gebruikersinformatie op te halen
+    // Haal de gebruikersinformatie op
     private fun fetchUserInfo(userId: String) {
-        val userRepository = UserRepository()
         // Haal de gebruiker op uit de database
-        userRepository.getUserById(userId) { result ->
+        UserRepository().getUserById(userId) { result ->
+            // Als het ophalen van de gebruiker is gelukt, vul de invoervelden in
             result.onSuccess { user ->
-                // Vul de invoervelden met de gebruikersinformatie
                 etName.setText(user.companyName)
                 etPhone.setText(user.phone)
                 etEmail.setText(user.email)
@@ -232,15 +208,15 @@ class UserMutateActivity : AppCompatActivity() {
         }
     }
 
-    // Functie om het scherm te annuleren
+    // Annuleer de wijzigingen en sluit het scherm
     private fun cancelScreen() {
-        // Maak een bevestigingsdialoog
-        val builder = AlertDialog.Builder(this)
-        builder.setMessage("Weet je zeker dat je de wijzigingen wilt annuleren?")
+        // Vraag de gebruiker of hij/zij zeker weet dat hij/zij de wijzigingen wil annuleren
+        AlertDialog.Builder(this)
+            .setMessage("Weet je zeker dat je de wijzigingen wilt annuleren?")
             .setCancelable(false)
             .setPositiveButton("Ja") { _, _ -> finish() }
             .setNegativeButton("Nee") { dialog, _ -> dialog.dismiss() }
-        val alert = builder.create()
-        alert.show()
+            .create()
+            .show()
     }
 }

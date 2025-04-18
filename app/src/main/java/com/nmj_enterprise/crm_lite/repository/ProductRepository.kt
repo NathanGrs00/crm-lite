@@ -25,7 +25,6 @@ class ProductRepository {
             // Als het ophalen van de producten is mislukt
             .addOnFailureListener { exception ->
                 // Geef een foutmelding weer
-                println("Error getting documents: $exception")
                 callback(Result.failure(exception))
             }
     }

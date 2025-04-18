@@ -28,12 +28,12 @@ class UserRepository {
     fun addUser(newUser: User, callback: (Result<User>) -> Unit) {
         // Haal de collectie op uit de database
         fbDatabase.collection("user")
+            .document(newUser.id)
             // Voeg een nieuwe gebruiker toe aan de database
-            .add(newUser)
+            .set(newUser)
             // Als het toevoegen van de gebruiker is gelukt
-            .addOnSuccessListener { result ->
+            .addOnSuccessListener {
                 // Geeft de nieuwe gebruiker terug, met de ID van de toegevoegde gebruiker
-                newUser.id = result.id
                 callback(Result.success(newUser))
             }
             // Als het toevoegen van de gebruiker is mislukt
@@ -85,15 +85,24 @@ class UserRepository {
             .get()
             // Als het ophalen van de gebruiker is gelukt
             .addOnSuccessListener { document ->
-                // Maak een User object aan met de gegevens van de gebruiker
-                val user = document.toObject(User::class.java)
-                // Controleer of de gebruiker niet null is
-                if (user != null) callback(Result.success(user))
-                // Als de gebruiker null is, geef een foutmelding terug
-                else callback(Result.failure(Exception("Gebruiker niet gevonden")))
+                if (document.exists()) {
+                    // Maak een User object aan met de gegevens van de gebruiker
+                    val user = document.toObject(User::class.java)
+                    // Controleer of de gebruiker niet null is
+                    if (user != null) {
+                        user.id = document.id // Set the document ID to the `id` field
+                        callback(Result.success(user))
+                    } else {
+                        // Als de gebruiker null is, geef een foutmelding terug
+                        callback(Result.failure(Exception("Gebruiker data niet gevonden")))
+                    }
+                } else {
+                    callback(Result.failure(Exception("Gebruiker niet gevonden")))
+                }
             }
-            // Als het ophalen van de gebruiker is mislukt, geef een foutmelding terug
-            .addOnFailureListener { exception -> callback(Result.failure(exception)) }
+            .addOnFailureListener { exception ->
+                callback(Result.failure(exception))
+            }
     }
 
     // Haal een gebruiker op uit de database op basis van het e-mailadres
