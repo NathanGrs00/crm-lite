@@ -2,7 +2,6 @@ package com.nmj_enterprise.crm_lite.ui.users
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
@@ -35,7 +34,7 @@ class UserMutateActivity : AppCompatActivity() {
 
         // Initialiseer de EditText velden en de Spinner.
         ivProfilePicture = findViewById(R.id.iv_profile_picture)
-        etName = findViewById(R.id.et_user_name)
+        etName = findViewById(R.id.et_email)
         etPhone = findViewById(R.id.et_user_phone)
         etEmail = findViewById(R.id.et_user_email)
         etWebsite = findViewById(R.id.et_user_website)

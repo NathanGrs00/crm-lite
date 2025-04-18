@@ -13,11 +13,15 @@
     <string name="title_documents">Documenten</string>
     <string name="title_notes">Notities</string>
     <string name="title_register">Registreren</string>
+    <string name="title_login">Login</string>
 
     <string name="description_profile_button">Profile Icon</string>
     <string name="description_profile_image">Profile Picture</string>
     <string name="description_loading">De applicatie wordt geladen.</string>
     <string name="description_logo">Logo</string>
+    <string name="description_login_details">Login met uw e-mail en wachtwoord.</string>
+    <string name="description_login_details_02">Wachtwoord vergeten?</string>
+    <string name="description_login_details_03">Klik hier.</string>
 
     <string name="word_unlock">Ontgrendel</string>
     <string name="license_description">U kunt nog X klanten en X offertes aanmaken.</string>
@@ -50,6 +54,7 @@
     <string name="placeholder_paymentmethod">Betalingsmanier</string>
     <string name="placeholder_notes">Schrijf hier notities op…</string>
     <string name="placeholder_companyName">Bedrijfsnaam</string>
+    <string name="placeholder_password">Wachtwoord</string>
 
     <string name="buttontext_savenotes">Notities opslaan</string>
     <string name="buttontext_newquote">Nieuwe offerte maken</string>
