@@ -9,7 +9,7 @@ class UserRepository {
     private val fbDatabase = Firebase.firestore
 
     // Haal de lijst van gebruikers op uit de database
-    fun getUserList(adminId: String, callback: (Result<List<User>>) -> Unit) {
+    fun getUserListByAdminId(adminId: String, callback: (Result<List<User>>) -> Unit) {
         fbDatabase.collection("user")
             .whereEqualTo("adminId", adminId)
             .get()
@@ -20,7 +20,6 @@ class UserRepository {
             }
             .addOnFailureListener { exception ->
                 // Geeft een foutmelding weer
-                println("Error getting documents: $exception")
                 callback(Result.failure(exception))
             }
     }
@@ -86,28 +85,15 @@ class UserRepository {
             .get()
             // Als het ophalen van de gebruiker is gelukt
             .addOnSuccessListener { document ->
-                // Controleer of er een gebruiker is gevonden
-                if (document != null) {
-                    // Zet de gebruiker om naar een User object
-                    val user = document.toObject(User::class.java)
-                    // Controleer of de gebruiker niet null is
-                    if (user != null) {
-                        // Geef de gebruiker terug
-                        callback(Result.success(user))
-                    } else {
-                        // Als de gebruiker null is, geef een foutmelding terug
-                        callback(Result.failure(Exception("Gebruiker niet gevonden")))
-                    }
-                } else {
-                    // Als er geen gebruiker is gevonden, geef een foutmelding terug
-                    callback(Result.failure(Exception("Gebruiker niet gevonden")))
-                }
+                // Maak een User object aan met de gegevens van de gebruiker
+                val user = document.toObject(User::class.java)
+                // Controleer of de gebruiker niet null is
+                if (user != null) callback(Result.success(user))
+                // Als de gebruiker null is, geef een foutmelding terug
+                else callback(Result.failure(Exception("Gebruiker niet gevonden")))
             }
-            // Als het ophalen van de gebruiker is mislukt
-            .addOnFailureListener { exception ->
-                // Geef een foutmelding terug
-                callback(Result.failure(exception))
-            }
+            // Als het ophalen van de gebruiker is mislukt, geef een foutmelding terug
+            .addOnFailureListener { exception -> callback(Result.failure(exception)) }
     }
 
     // Haal een gebruiker op uit de database op basis van het e-mailadres
