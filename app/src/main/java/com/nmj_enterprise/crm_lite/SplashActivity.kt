@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import androidx.appcompat.app.AppCompatActivity
+import com.nmj_enterprise.crm_lite.ui.login.LoginChoiceActivity
 
 class SplashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -14,7 +15,7 @@ class SplashActivity : AppCompatActivity() {
         Handler().postDelayed({
             // Stuur de gebruiker naar de MainActivity.
             val intent: Intent
-            intent = Intent(this, MainActivity::class.java)
+            intent = Intent(this, LoginChoiceActivity::class.java)
             startActivity(intent)
         }, 2000)
     }

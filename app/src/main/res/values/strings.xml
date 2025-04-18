@@ -19,6 +19,7 @@
     <string name="description_profile_image">Profile Picture</string>
     <string name="description_loading">De applicatie wordt geladen.</string>
     <string name="description_logo">Logo</string>
+    <string name="description_login_choice">Gemakkelijk offertes genereren voor uw bedrijf.</string>
     <string name="description_login_details">Login met uw e-mail en wachtwoord.</string>
     <string name="description_login_details_02">Wachtwoord vergeten?</string>
     <string name="description_login_details_03">Klik hier.</string>
@@ -62,6 +63,7 @@
     <string name="buttontext_newquote">Nieuwe offerte maken</string>
     <string name="buttontext_newdocument">Nieuw document koppelen</string>
     <string name="buttontext_to_customerdetails">Contactgegevens</string>
+    <string name="buttontext_login">Login</string>
     <string name="buttontext_contact">Neem contact op</string>
 
     <string name="document_icon">Document Icon</string>
