@@ -16,15 +16,15 @@
     <string name="title_description">Omschrijving</string>
 
     <string name="description_profile_button">Profile Icon</string>
-    <string name="description_save_button">Save Icon</string>
     <string name="description_search_button">Search icon</string>
     <string name="description_profile_image">Profile Picture</string>
     <string name="description_loading">De applicatie wordt geladen.</string>
     <string name="description_logo">Logo</string>
-    <string name="description_product_name_advice">Adviesgesprek</string>
     <string name="description_product_price">Prijs per stuk</string>
-    <string name="description_description_info">Adviesgespek betreft werkzaamheden</string>
 
+    <string name="hint_product_add_price"> Prijs product</string>
+    <string name="hint_product_add_name"> Naam product</string>
+    <string name="hint_product_add_description"> Omschrijving product</string>
 
     <string name="word_unlock">Ontgrendel</string>
     <string name="license_description">U kunt nog X klanten en X offertes aanmaken.</string>
@@ -54,7 +54,8 @@
     <string name="placeholder_customername">Klantnaam</string>
     <string name="placeholder_paymentmethod">Betalingsmanier</string>
     <string name="placeholder_notes">Schrijf hier notities op…</string>
-    <string name="placeholder_price">49,99</string>
+    <string name="placeholder_euro_sign">€</string>
+    <string name="description_save_button">Save button</string>
 
 
     <string name="placeholder_name">Naam</string>
