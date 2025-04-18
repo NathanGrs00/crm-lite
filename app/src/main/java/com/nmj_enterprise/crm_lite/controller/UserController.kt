@@ -9,6 +9,7 @@ class UserController {
     // Functie om een nieuwe gebruiker aan te maken
     fun createUserFromInput(
         context: Context,
+        editMode: Boolean,
         id: String = "",
         adminId: String = "1",
         name: String,
@@ -24,10 +25,13 @@ class UserController {
         country: String,
         iban: String,
         btw: String,
-        logoUrl: String
+        logoUrl: String?
     ): User? {
+        // Als de logoUrl null is, geef dan een lege string terug
+        val safelogoUrl = logoUrl ?: ""
+
         // Controleer of de invoer geldig is
-        if (!checkUserInput(context, name, phone, email,
+        if (!checkUserInput(context, editMode, name, phone, email, password,
                             website, kvk, address,
                             houseNumber, postalCode, place,
                             country, iban, btw)) {
@@ -53,15 +57,17 @@ class UserController {
             btwNumber = btw,
             ibanNumber = iban,
             licenseKey = "Standaardlicentie",
-            logoUrl = logoUrl
+            logoUrl = safelogoUrl
         )
     }
 
     // Functie om de invoer van de gebruiker te controleren
     fun checkUserInput(context: Context,
+                       editMode: Boolean,
                        name: String,
                        phone: String,
                        email: String,
+                       password: String,
                        website: String,
                        kvk: String,
                        address: String,
@@ -74,118 +80,125 @@ class UserController {
         // Wanneer een van de volgende cases waar is, dan is de invoer ongeldig
         return when {
             name.isEmpty() -> {
-                showError(context, "Name is required")
+                showError(context, "Naam is verplicht")
                 false
             }
             name.length > 30 -> {
-                showError(context, "Name is too long")
+                showError(context, "Naam is te lang")
                 false
             }
             phone.isEmpty() -> {
-                showError(context, "Phone number is required")
+                showError(context, "Telefoonnummer is verplicht")
                 false
             }
             phone.length > 15 -> {
-                showError(context, "Phone number is too long")
+                showError(context, "Telefoonnummer is te lang")
                 false
             }
             !phone.all { it.isDigit() } -> {
-                showError(context, "Phone number should only contain digits")
+                showError(context, "Telefoonnummer mag alleen cijfers bevatten")
                 false
             }
             email.isEmpty() -> {
-                showError(context, "Email is required")
+                showError(context, "E-mailadres is verplicht")
                 false
             }
             email.length > 50 -> {
-                showError(context, "Email is too long")
+                showError(context, "E-mailadres is te lang")
+                false
+            }
+            (!editMode && password.isEmpty()) -> {
+                showError(context, "Wachtwoord is verplicht")
+                false
+            }
+            (password.isNotEmpty() && password.length < 6) -> {
+                showError(context, "Wachtwoord moet minimaal 6 tekens lang zijn")
                 false
             }
             !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches() -> {
-                showError(context, "Invalid email format")
+                showError(context, "Ongeldig e-mailadresformaat")
                 false
             }
             !android.util.Patterns.WEB_URL.matcher(website).matches() -> {
-                showError(context, "Invalid phone number format")
+                showError(context, "Ongeldig telefoonnummerformaat")
                 false
             }
             address.isEmpty() -> {
-                showError(context, "Address is required")
+                showError(context, "Adres is verplicht")
                 false
             }
             address.length > 50 -> {
-                showError(context, "Address is too long")
+                showError(context, "Adres is te lang")
                 false
             }
             houseNumber.isEmpty() -> {
-                showError(context, "House number is required")
+                showError(context, "Huisnummer is verplicht")
                 false
             }
             houseNumber.length > 6 -> {
-                showError(context, "House number is too long")
+                showError(context, "Huisnummer is te lang")
                 false
             }
             postalCode.isEmpty() -> {
-                showError(context, "Postal code is required")
+                showError(context, "Postcode is verplicht")
                 false
             }
             postalCode.length > 8 -> {
-                showError(context, "Postal code is too long")
+                showError(context, "Postcode is te lang")
                 false
             }
             !postalCode.matches(Regex("^[0-9]{4}[A-Z]{2}\$")) -> {
-                showError(context, "Invalid postal code format")
+                showError(context, "Ongeldig postcodeformaat")
                 false
             }
             place.isEmpty() -> {
-                showError(context, "Place is required")
+                showError(context, "Plaats is verplicht")
                 false
             }
             place.length > 30 -> {
-                showError(context, "Place is too long")
+                showError(context, "Plaats is te lang")
                 false
             }
             country.isEmpty() -> {
-                showError(context, "Country is required")
+                showError(context, "Land is verplicht")
                 false
             }
             country.length > 30 -> {
-                showError(context, "Country is too long")
+                showError(context, "Land is te lang")
                 false
             }
             !country.all { it.isLetter() || it.isWhitespace() } -> {
-                showError(context, "Country should only contain letters")
+                showError(context, "Land mag alleen letters bevatten")
                 false
             }
             iban.isEmpty() -> {
-                showError(context, "IBAN is required")
+                showError(context, "IBAN is verplicht")
                 false
             }
             iban.length > 34 -> {
-                showError(context, "IBAN is too long")
+                showError(context, "IBAN is te lang")
                 false
             }
             !iban.matches(Regex("^[A-Z]{2}[0-9]{2}[A-Z0-9]{1,30}\$")) -> {
-                showError(context, "Invalid IBAN format")
+                showError(context, "Ongeldig IBAN-formaat")
                 false
             }
             btw.isEmpty() -> {
-                showError(context, "BTW number is required")
+                showError(context, "BTW-nummer is verplicht")
                 false
             }
             btw.length > 15 -> {
-                showError(context, "BTW number is too long")
+                showError(context, "BTW-nummer is te lang")
                 false
             }
-            btw.any {it.isLetter()} -> {
-                showError(context, "BTW number should not contain letters")
+            btw.any { it.isLetter() } -> {
+                showError(context, "BTW-nummer mag geen letters bevatten")
                 false
             }
             !kvk.all { it.isDigit() } -> {
-                showError(context, "KVK number should only contain digits")
+                showError(context, "KVK-nummer mag alleen cijfers bevatten")
                 false
             }
-            // als alles goed is, dan geef je true terug
             else -> {
                 true
             }

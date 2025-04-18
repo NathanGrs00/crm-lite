@@ -1,5 +1,6 @@
 package com.nmj_enterprise.crm_lite.ui.users
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.ImageView
@@ -41,7 +42,7 @@ class UserProfileActivity : AppCompatActivity() {
                 findViewById<TextView>(R.id.tv_btwnumber).text = user.btwNumber
                 findViewById<TextView>(R.id.tv_ibannumber).text = user.ibanNumber
                 findViewById<TextView>(R.id.tv_license).text = user.licenseKey
-                if (user.logoUrl == null) {
+                if (user.logoUrl.isEmpty()) {
                     val ivUserLogo = findViewById<ImageView>(R.id.iv_profile_picture)
                     ivUserLogo.setImageDrawable(ResourcesCompat.getDrawable(resources,
                         R.drawable.test_image_user, null))
@@ -55,7 +56,10 @@ class UserProfileActivity : AppCompatActivity() {
         // Knop functionaliteit
         val btnEdit = findViewById<ImageView>(R.id.iv_edit_button)
         btnEdit.setOnClickListener{
-            //TODO: Verzend naar de pagina om de gebruiker te bewerken
+            val intent = Intent(this, UserMutateActivity::class.java)
+            intent.putExtra("userId", userId)
+            intent.putExtra("editMode", true)
+            startActivity(intent)
         }
 
         val btnBack = findViewById<ImageView>(R.id.iv_back_button)

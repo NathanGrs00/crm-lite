@@ -9,12 +9,14 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.res.ResourcesCompat
 import com.bumptech.glide.Glide
 import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.MainActivity
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.UserController
 import com.nmj_enterprise.crm_lite.repository.UserRepository
+import kotlin.math.log
 
 class UserMutateActivity : AppCompatActivity() {
     // UI elementen
@@ -35,7 +37,6 @@ class UserMutateActivity : AppCompatActivity() {
     private lateinit var userController: UserController
 
     private var editMode: Boolean = false
-    private val DUMMY_IMAGE_URL = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -77,8 +78,6 @@ class UserMutateActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btn_save).setOnClickListener { onSavePress() }
         findViewById<ImageView>(R.id.iv_back_button).setOnClickListener { cancelScreen() }
         findViewById<Button>(R.id.btn_cancel).setOnClickListener { cancelScreen() }
-
-        Glide.with(this).load(DUMMY_IMAGE_URL).into(ivProfilePicture)
     }
 
     // Bepalen of het een nieuwe gebruiker of een bestaande gebruiker is
@@ -105,9 +104,12 @@ class UserMutateActivity : AppCompatActivity() {
                 // Dit zorgt ervoor dat de code niet verder gaat als de userId null is
                 val userId = authResult.user?.uid ?: return@addOnSuccessListener
 
+                val logoUrl = ivProfilePicture.tag?.toString() ?: ""
+
                 // Maak een nieuwe gebruiker aan met de gegevens uit de invoervelden
                 val user = userController.createUserFromInput(
                     context = this,
+                    editMode = editMode,
                     id = userId,
                     name = etName.text.toString(),
                     phone = etPhone.text.toString(),
@@ -122,7 +124,7 @@ class UserMutateActivity : AppCompatActivity() {
                     country = etCountry.text.toString(),
                     iban = etIBAN.text.toString(),
                     btw = etBTW.text.toString(),
-                    logoUrl = DUMMY_IMAGE_URL
+                    logoUrl = logoUrl
                 )
 
                 // Sla de gebruiker op in de database
@@ -149,10 +151,12 @@ class UserMutateActivity : AppCompatActivity() {
     private fun saveExistingUser() {
         // Verkrijg de userId van de intent
         val userId = intent.getStringExtra("userId") ?: return
+        val logoUrl = ivProfilePicture.tag?.toString() ?: ""
 
         // Maak een nieuwe gebruiker aan met de gegevens uit de invoervelden
         val user = userController.createUserFromInput(
             context = this,
+            editMode = editMode,
             id = userId,
             name = etName.text.toString(),
             phone = etPhone.text.toString(),
@@ -167,7 +171,7 @@ class UserMutateActivity : AppCompatActivity() {
             country = etCountry.text.toString(),
             iban = etIBAN.text.toString(),
             btw = etBTW.text.toString(),
-            logoUrl = DUMMY_IMAGE_URL
+            logoUrl = logoUrl
         )
 
         // Als de gebruiker niet null is, sla deze dan op in de database
@@ -175,6 +179,8 @@ class UserMutateActivity : AppCompatActivity() {
             UserRepository().updateUser(user) { result ->
                 result.onSuccess {
                     Toast.makeText(this, "Gebruiker succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(this, MainActivity::class.java)
+                    startActivity(intent)
                 }.onFailure {
                     Toast.makeText(this, "Opslaan mislukt: ${it.message}", Toast.LENGTH_SHORT).show()
                 }
@@ -192,6 +198,7 @@ class UserMutateActivity : AppCompatActivity() {
                 etPhone.setText(user.phone)
                 etEmail.setText(user.email)
                 etWebsite.setText(user.website)
+                etPassword.setHint("Vul je wachtwoord opnieuw in")
                 etAddress.setText(user.street)
                 etHouseNumber.setText(user.houseNumber)
                 etPostalCode.setText(user.postalCode)
@@ -201,7 +208,13 @@ class UserMutateActivity : AppCompatActivity() {
                 etIBAN.setText(user.ibanNumber)
                 etBTW.setText(user.btwNumber)
 
-                Glide.with(this).load(user.logoUrl).into(ivProfilePicture)
+                if (user.logoUrl.isEmpty()) {
+                    ivProfilePicture.setImageDrawable(
+                        ResourcesCompat.getDrawable(resources, R.drawable.test_image_user, null)
+                    )
+                } else {
+                    Glide.with(this).load(user.logoUrl).into(ivProfilePicture)
+                }
             }.onFailure {
                 Toast.makeText(this, "Niet gelukt om gebruiker op te halen.", Toast.LENGTH_SHORT).show()
             }
