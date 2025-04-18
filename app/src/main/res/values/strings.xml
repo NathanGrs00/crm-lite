@@ -7,18 +7,22 @@
     <string name="title_customer">Klant</string>
     <string name="title_customerdetails">Klantendetails</string>
     <string name="title_quote">Offertes</string>
-    <string name="title_support">Help</string>
+    <string name="title_support">Contact</string>
     <string name="title_welcome">Welkom</string>
     <string name="title_profile">Profiel</string>
     <string name="title_documents">Documenten</string>
     <string name="title_notes">Notities</string>
     <string name="title_register">Registreren</string>
+    <string name="title_login">Login</string>
 
     <string name="description_profile_button">Profile Icon</string>
     <string name="description_profile_image">Profile Picture</string>
     <string name="description_loading">De applicatie wordt geladen.</string>
     <string name="description_logo">Logo</string>
     <string name="description_login_choice">Gemakkelijk offertes genereren voor uw bedrijf.</string>
+    <string name="description_login_details">Login met uw e-mail en wachtwoord.</string>
+    <string name="description_login_details_02">Wachtwoord vergeten?</string>
+    <string name="description_login_details_03">Klik hier.</string>
 
     <string name="word_unlock">Ontgrendel</string>
     <string name="license_description">U kunt nog X klanten en X offertes aanmaken.</string>
@@ -31,6 +35,8 @@
     <string name="description_mutatecustomer">Bewerk details</string>
     <string name="description_changephoto">Verander foto</string>
     <string name="description_kvk">KvK-nummer (optioneel)</string>
+    <string name="description_email">info@crmlite.nl</string>
+    <string name="description_phone">0612345678</string>
 
     <string name="placeholder_username">Gebruikersnaam</string>
     <string name="placeholder_email">Email</string>
@@ -51,12 +57,14 @@
     <string name="placeholder_paymentmethod">Betalingsmanier</string>
     <string name="placeholder_notes">Schrijf hier notities op…</string>
     <string name="placeholder_companyName">Bedrijfsnaam</string>
+    <string name="placeholder_password">Wachtwoord</string>
 
     <string name="buttontext_savenotes">Notities opslaan</string>
     <string name="buttontext_newquote">Nieuwe offerte maken</string>
     <string name="buttontext_newdocument">Nieuw document koppelen</string>
     <string name="buttontext_to_customerdetails">Contactgegevens</string>
     <string name="buttontext_login">Login</string>
+    <string name="buttontext_contact">Neem contact op</string>
 
     <string name="document_icon">Document Icon</string>
 
