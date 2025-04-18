@@ -1,5 +1,6 @@
 package com.nmj_enterprise.crm_lite.repository
 
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
 import com.nmj_enterprise.crm_lite.model.User
@@ -43,20 +44,54 @@ class UserRepository {
             }
     }
 
+    // Update een gebruiker in de database
     fun updateUser(user: User, callback: (Result<Boolean>) -> Unit) {
-        // Update een bestaande gebruiker in de database
-        fbDatabase.collection("user").document(user.id)
-            .set(user)
-            // Als het updaten van de gebruiker is gelukt
-            .addOnSuccessListener {
-                // Geeft true terug als het updaten is gelukt
-                callback(Result.success(true))
-            }
-            // Als het updaten van de gebruiker is mislukt
-            .addOnFailureListener { exception ->
-                // Geeft een error terug als het updaten is mislukt
-                callback(Result.failure(exception))
-            }
+        // Haal de huidige gebruiker op
+        val currentUser = FirebaseAuth.getInstance().currentUser
+
+        // Als de huidige gebruiker niet null is
+        if (currentUser != null) {
+            // Verander het e-mailadres van de huidige gebruiker
+            currentUser.verifyBeforeUpdateEmail(user.email)
+                // Als het veranderen van het e-mailadres is gelukt
+                .addOnSuccessListener {
+                    // Update het wachtwoord van de huidige gebruiker als het niet leeg is
+                    if (user.password.isNotEmpty()) {
+                        currentUser.updatePassword(user.password)
+                            // Als het veranderen van het wachtwoord is gelukt
+                            .addOnSuccessListener {
+                                // Sla de rest van de gegevens op in de database
+                                fbDatabase.collection("user").document(user.id)
+                                    .set(user)
+                                    .addOnSuccessListener {
+                                        callback(Result.success(true))
+                                    }
+                                    .addOnFailureListener { exception ->
+                                        callback(Result.failure(exception))
+                                    }
+                            }
+                            .addOnFailureListener { exception ->
+                                callback(Result.failure(exception))
+                            }
+                        // Als het wachtwoord leeg is, sla dan alleen de rest van de gegevens op
+                    } else {
+                        // Sla de rest van de gegevens op in de database
+                        fbDatabase.collection("user").document(user.id)
+                            .set(user)
+                            .addOnSuccessListener {
+                                callback(Result.success(true))
+                            }
+                            .addOnFailureListener { exception ->
+                                callback(Result.failure(exception))
+                            }
+                    }
+                }
+                .addOnFailureListener { exception ->
+                    callback(Result.failure(exception))
+                }
+        } else {
+            callback(Result.failure(Exception("No authenticated user found")))
+        }
     }
 
     fun deleteUser(userId: String, callback: (Result<Boolean>) -> Unit) {
