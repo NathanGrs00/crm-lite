@@ -1,60 +1,95 @@
 package com.nmj_enterprise.crm_lite.ui.customers
 
 import ProductAdapter
-import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.nmj_enterprise.crm_lite.databinding.FragmentProductsBinding
 import com.nmj_enterprise.crm_lite.model.Product
+import com.nmj_enterprise.crm_lite.repository.ProductRepository
+import androidx.appcompat.widget.SearchView
+
 
 class ProductsFragment : Fragment() {
-
     private var _binding: FragmentProductsBinding? = null
     private val binding get() = _binding!!
+    private val productRepository = ProductRepository()
+    private lateinit var adapter: ProductAdapter
+    private var productList = mutableListOf<Product>()
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        _binding = FragmentProductsBinding.inflate(inflater, container, false)
-        val root: View = binding.root
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
 
-        // Dummy lijst met Producten
-        val products = listOf(
-            Product(id = "1", userId = "u1", name = "Laptop", description = "14 inch, 16GB RAM", price = 899.99),
-            Product(id = "2", userId = "u1", name = "Smartphone", description = "128GB opslag", price = 699.49),
-            Product(id = "3", userId = "u2", name = "Toetsenbord", description = "Mechanisch, RGB", price = 89.90)
-        )
-
-        // Adapter gebruiken om de producten te tonen
-        val adapter = ProductAdapter(requireContext(), products)
+        adapter = ProductAdapter(requireContext(), emptyList())
         binding.lvProducts.adapter = adapter
+        loadProducts() // Laad alle producten initieel
 
-        binding.lvProducts.setOnItemClickListener { _, _, position, _ ->
-            adapter.setSelectedPosition(position)
+        // **Zoekknop klikhandler**
+        binding.ivSearch.setOnClickListener {
+            toggleSearchView() // Toon/verberg SearchView bij klik
         }
 
-        binding.btnNewProduct.setOnClickListener {
-            // TODO: open lege editpagina of nieuw product flow
-        }
+        // SearchView-logica
+        binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String): Boolean {
+                searchProducts(query)
+                return true
+            }
 
-        binding.btnEdit.setOnClickListener {
-            val selectedProduct = adapter.getSelectedProduct()
-            if (selectedProduct != null) {
-                val intent = Intent(requireContext(), ProductEditActivity::class.java)
-                intent.putExtra("product_id", selectedProduct.id)
-                startActivity(intent)
-            } else {
-                Toast.makeText(context, "Selecteer eerst een product", Toast.LENGTH_SHORT).show()
+            override fun onQueryTextChange(newText: String): Boolean {
+                if (newText.isEmpty()) {
+                    loadProducts() // Herlaad alle producten bij lege zoekopdracht
+                }
+                return false
+            }
+        })
+
+        binding.btnNewProduct.setOnClickListener {  }
+        binding.btnEdit.setOnClickListener {  }
+    }
+
+    private fun toggleSearchView() {
+        if (binding.searchView.visibility == View.VISIBLE) {
+            binding.searchView.visibility = View.GONE
+            binding.searchView.setQuery("", false) // Reset zoekopdracht
+            loadProducts() // Herlaad volledige lijst
+        } else {
+            binding.searchView.visibility = View.VISIBLE
+            binding.searchView.requestFocus() // Focus op de SearchView
+        }
+    }
+
+    private fun searchProducts(query: String) {
+        val userId = "current_user_id" // Vervang door echte user-ID
+        productRepository.getProductByName(query, userId) { result ->
+            result.onSuccess { products ->
+                if (products.isNotEmpty()) {
+                    adapter.clear()
+                    adapter.addAll(products)
+                    adapter.notifyDataSetChanged()
+                } else {
+                    Toast.makeText(context, "Geen producten gevonden", Toast.LENGTH_SHORT).show()
+                }
+            }.onFailure { exception ->
+                Toast.makeText(context, "Fout bij zoeken: ${exception.message}", Toast.LENGTH_SHORT).show()
             }
         }
+    }
 
-        return root
+    private fun loadProducts() {
+        val userId = "current_user_id" // Vervang door echte user-ID
+        productRepository.getProductList(userId) { result ->
+            result.onSuccess { products ->
+                productList.clear()
+                productList.addAll(products)
+                adapter.clear()
+                adapter.addAll(productList)
+                adapter.notifyDataSetChanged()
+            }.onFailure { exception ->
+                Toast.makeText(context, "Fout bij laden: ${exception.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     override fun onDestroyView() {

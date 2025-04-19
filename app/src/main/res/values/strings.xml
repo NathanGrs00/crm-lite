@@ -12,11 +12,23 @@
     <string name="title_profile">Profiel</string>
     <string name="title_documents">Documenten</string>
     <string name="title_notes">Notities</string>
+    <string name="title_products_list">Productenlijst</string>
+    <string name="title_product">Product</string>
+    <string name="title_description">Omschrijving</string>
+
+
+
 
     <string name="description_profile_button">Profile Icon</string>
     <string name="description_profile_image">Profile Picture</string>
     <string name="description_loading">De applicatie wordt geladen.</string>
     <string name="description_logo">Logo</string>
+
+    <string name="description_search_button">Search button</string>
+    <string name="description_save_button">Save button</string>
+    <string name="description_product_price">Prijs per stuk</string>
+
+
 
     <string name="word_unlock">Ontgrendel</string>
     <string name="license_description">U kunt nog X klanten en X offertes aanmaken.</string>
@@ -43,11 +55,23 @@
     <string name="placeholder_customername">Klantnaam</string>
     <string name="placeholder_paymentmethod">Betalingsmanier</string>
     <string name="placeholder_notes">Schrijf hier notities op…</string>
+    <string name="placeholder_name">Naam</string>
+
+    <string name="hint_product_name">Naam van het product</string>
+    <string name="hint_product_price">Prijs van het product</string>
+    <string name="hint_product_description">Omschrijving van het product</string>
+
+
 
     <string name="buttontext_savenotes">Notities opslaan</string>
     <string name="buttontext_newquote">Nieuwe offerte maken</string>
     <string name="buttontext_newdocument">Nieuw document koppelen</string>
     <string name="buttontext_to_customerdetails">Contactgegevens</string>
+    <string name="buttontext_edit_product">Bewerken</string>
+    <string name="buttontext_new_product">Nieuw product</string>
+    <string name="buttontext_delete_product">Verwijderen</string>
+
+
 
     <string name="document_icon">Document Icon</string>
 

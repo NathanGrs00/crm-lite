@@ -4,6 +4,8 @@ import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
 import com.nmj_enterprise.crm_lite.model.Product
 
+
+
 class ProductRepository {
     // Referentie naar de Firestore database instance
     private val fbDatabase = Firebase.firestore

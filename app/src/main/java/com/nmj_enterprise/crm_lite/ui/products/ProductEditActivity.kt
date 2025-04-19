@@ -1,16 +1,17 @@
 package com.nmj_enterprise.crm_lite.ui.customers
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.nmj_enterprise.crm_lite.databinding.ActivityProductEditBinding
 import com.nmj_enterprise.crm_lite.model.Product
+import com.nmj_enterprise.crm_lite.repository.ProductRepository
+
 
 class ProductEditActivity : AppCompatActivity() {
-
     private lateinit var binding: ActivityProductEditBinding
     private var currentProduct: Product? = null
+    private val productRepository = ProductRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,20 +20,12 @@ class ProductEditActivity : AppCompatActivity() {
 
         val productId = intent.getStringExtra("product_id")
 
-        if (productId == null) {
-            Toast.makeText(this, "Geen product geselecteerd", Toast.LENGTH_SHORT).show()
-            finish()
-            return
-        }
-
-        // Simuleer ophalen van product (vervang dit later met echte database/logica)
-        currentProduct = getDummyProductById(productId)
-
-        if (currentProduct != null) {
-            // Vul de velden met de huidige gegevens
-            binding.etProductName.setText(currentProduct!!.name)
-            binding.etProductPrice.setText(currentProduct!!.price.toString())
-            binding.tvDescriptionInfo.setText(currentProduct!!.description)
+        if (productId != null) {
+            // Editing existing product
+            loadProduct(productId)
+        } else {
+            // Creating new product
+            currentProduct = Product()
         }
 
         binding.ivBackButton.setOnClickListener {
@@ -40,44 +33,77 @@ class ProductEditActivity : AppCompatActivity() {
         }
 
         binding.ivSave.setOnClickListener {
-            // Verwerk de wijzigingen
-            val updatedName = binding.etProductName.text.toString()
-            val updatedPrice = binding.etProductPrice.text.toString().toDoubleOrNull() ?: 0.0
-            val updatedDescription = binding.tvDescriptionInfo.text.toString()
-
-            if (updatedName.isNotEmpty()) {
-                // Update de productgegevens
-                currentProduct?.name = updatedName
-                currentProduct?.price = updatedPrice
-                currentProduct?.description = updatedDescription
-
-                // Geef de gewijzigde productgegevens door naar het fragment
-                val resultIntent = Intent().apply {
-                    putExtra("updated_product", currentProduct)
-                }
-                setResult(RESULT_OK, resultIntent)
-                finish()
-                println("product bijgewerkt")
-            } else {
-                Toast.makeText(this, "Naam van het product kan niet leeg zijn", Toast.LENGTH_SHORT).show()
-            }
+            saveProduct()
         }
 
         binding.btnDelete.setOnClickListener {
-            val resultIntent = Intent()
-            resultIntent.putExtra("deleted_product_id", currentProduct?.id)
-            setResult(RESULT_OK, resultIntent)
-            finish()
-            println("product verwijderd")
+            if (productId != null) {
+                deleteProduct(productId)
+            }
         }
     }
 
-    private fun getDummyProductById(id: String): Product? {
-        val dummyProducts = listOf(
-            Product("1", "u1", "Laptop", "14 inch, 16GB RAM", 899.99),
-            Product("2", "u1", "Smartphone", "128GB opslag", 699.49),
-            Product("3", "u2", "Toetsenbord", "Mechanisch, RGB", 89.90)
-        )
-        return dummyProducts.firstOrNull { it.id == id }
+    private fun loadProduct(productId: String) {
+        productRepository.getProductById(productId) { result ->
+            result.onSuccess { product ->
+                currentProduct = product
+                binding.etProductName.setText(product.name)
+                binding.etProductPrice.setText(product.price.toString())
+                binding.tvDescriptionInfo.setText(product.description)
+            }.onFailure { exception ->
+                Toast.makeText(this, "Error loading product: ${exception.message}", Toast.LENGTH_SHORT).show()
+                finish()
+            }
+        }
+    }
+
+    private fun saveProduct() {
+        val name = binding.etProductName.text.toString()
+        val price = binding.etProductPrice.text.toString().toDoubleOrNull() ?: 0.0
+        val description = binding.tvDescriptionInfo.text.toString()
+
+        if (name.isEmpty()) {
+            Toast.makeText(this, "Naam van het product kan niet leeg zijn", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        currentProduct?.let { product ->
+            product.name = name
+            product.price = price
+            product.description = description
+
+            if (product.id.isEmpty()) {
+                // New product
+                productRepository.addProduct(product) { result ->
+                    result.onSuccess {
+                        Toast.makeText(this, "Product toegevoegd", Toast.LENGTH_SHORT).show()
+                        finish()
+                    }.onFailure { exception ->
+                        Toast.makeText(this, "Error adding product: ${exception.message}", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            } else {
+                // Existing product
+                productRepository.updateProduct(product) { result ->
+                    result.onSuccess {
+                        Toast.makeText(this, "Product bijgewerkt", Toast.LENGTH_SHORT).show()
+                        finish()
+                    }.onFailure { exception ->
+                        Toast.makeText(this, "Error updating product: ${exception.message}", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        }
+    }
+
+    private fun deleteProduct(productId: String) {
+        productRepository.deleteProduct(productId) { result ->
+            result.onSuccess {
+                Toast.makeText(this, "Product verwijderd", Toast.LENGTH_SHORT).show()
+                finish()
+            }.onFailure { exception ->
+                Toast.makeText(this, "Error deleting product: ${exception.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 }
