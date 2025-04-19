@@ -1,13 +1,13 @@
 package com.nmj_enterprise.crm_lite.ui.customers
 
-
+import ProductAdapter
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
-import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.databinding.FragmentProductsBinding
 import com.nmj_enterprise.crm_lite.model.Product
 
@@ -31,19 +31,27 @@ class ProductsFragment : Fragment() {
             Product(id = "3", userId = "u2", name = "Toetsenbord", description = "Mechanisch, RGB", price = 89.90)
         )
 
-
-        // Adapter gebruiken om alleen de naam van elk product te tonen
+        // Adapter gebruiken om de producten te tonen
         val adapter = ProductAdapter(requireContext(), products)
+        binding.lvProducts.adapter = adapter
 
-        binding.lvProducts2.adapter = adapter
-
+        binding.lvProducts.setOnItemClickListener { _, _, position, _ ->
+            adapter.setSelectedPosition(position)
+        }
 
         binding.btnNewProduct.setOnClickListener {
-            // TODO: om nieuw product toe te voegen
+            // TODO: open lege editpagina of nieuw product flow
         }
 
         binding.btnEdit.setOnClickListener {
-            findNavController().navigate(R.id.action_productsFragment_to_productEditFragment)
+            val selectedProduct = adapter.getSelectedProduct()
+            if (selectedProduct != null) {
+                val intent = Intent(requireContext(), ProductEditActivity::class.java)
+                intent.putExtra("product_id", selectedProduct.id)
+                startActivity(intent)
+            } else {
+                Toast.makeText(context, "Selecteer eerst een product", Toast.LENGTH_SHORT).show()
+            }
         }
 
         return root

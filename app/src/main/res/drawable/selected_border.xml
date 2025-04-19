@@ -1,0 +1,11 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Gebruik de dark paarse kleur als achtergrond -->
+    <solid android:color="@color/secondary_purple_dark" />
+    <!-- Bepaal de randkleur en breedte -->
+    <stroke
+        android:width="2dp"
+        android:color="@android:color/black" />
+    <!-- Ronde hoeken -->
+    <corners android:radius="6dp" />
+</shape>

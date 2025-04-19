@@ -29,15 +29,9 @@
         android:id="@+id/navigation_product"
         android:name="com.nmj_enterprise.crm_lite.ui.customers.ProductsFragment"
         tools:layout="@layout/fragment_products">
-        <action
-            android:id="@+id/action_productsFragment_to_productEditFragment"
-            app:destination="@id/productEditFragment" />
     </fragment>
 
-    <fragment
-        android:id="@+id/productEditFragment"
-        android:name="com.nmj_enterprise.crm_lite.ui.customers.ProductEditFragment"
-        android:label="ProductEditFragment" />
+
 
 
 </navigation>

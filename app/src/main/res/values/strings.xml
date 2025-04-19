@@ -14,6 +14,7 @@
     <string name="title_documents">Documenten</string>
     <string name="title_notes">Notities</string>
     <string name="title_description">Omschrijving</string>
+    <string name="title_products_list">Productenlijst</string>
 
     <string name="description_profile_button">Profile Icon</string>
     <string name="description_search_button">Search icon</string>
