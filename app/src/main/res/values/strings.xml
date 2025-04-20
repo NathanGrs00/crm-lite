@@ -15,10 +15,10 @@
     <string name="title_notes">Notities</string>
 
     <string name="description_profile_button">Profile Icon</string>
+    <string name="description_search_button">Search button</string>
     <string name="description_profile_image">Profile Picture</string>
     <string name="description_loading">De applicatie wordt geladen.</string>
     <string name="description_logo">Logo</string>
-
 
     <string name="word_unlock">Ontgrendel</string>
     <string name="license_description">U kunt nog X klanten en X offertes aanmaken.</string>
@@ -28,7 +28,6 @@
     <string name="description_companyinfo">Bedrijfsgegevens</string>
     <string name="description_licenseinfo">Licentie</string>
     <string name="description_paymentinfo">Betalingsgegevens</string>
-
 
     <string name="placeholder_username">Gebruikersnaam</string>
     <string name="placeholder_email">Email</string>
@@ -51,6 +50,8 @@
     <string name="buttontext_newquote">Nieuwe offerte maken</string>
     <string name="buttontext_newdocument">Nieuw document koppelen</string>
     <string name="buttontext_to_customerdetails">Contactgegevens</string>
+    <string name="buttontext_add_product">Nieuw product</string>
+    <string name="buttontext_edit_product">Bewerken</string>
 
     <string name="document_icon">Document Icon</string>
 

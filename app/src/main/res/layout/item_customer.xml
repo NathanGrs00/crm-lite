@@ -3,7 +3,7 @@
     android:layout_width="350dp"
     android:layout_height="70dp"
     android:layout_margin="20dp"
-    android:background="@color/purple_200"
+    android:background="@color/secondary_purple_light"
     android:orientation="horizontal"
     android:padding="16dp">
 
