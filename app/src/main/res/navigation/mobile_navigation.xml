@@ -24,29 +24,11 @@
         android:id="@+id/navigation_quote"
         android:name="com.nmj_enterprise.crm_lite.ui.quote.QuoteFragment"
         tools:layout="@layout/fragment_quote">
-
-        <action
-            android:id="@+id/action_quoteFragment_to_createQuoteFragment"
-            app:destination="@id/createQuoteFragment" />
     </fragment>
 
     <fragment
         android:id="@+id/navigation_product"
         android:name="com.nmj_enterprise.crm_lite.ui.customers.ProductsFragment"
         tools:layout="@layout/fragment_products"/>
-
-    <fragment
-        android:id="@+id/createQuoteFragment"
-        android:name="com.nmj_enterprise.crm_lite.ui.quote.CreateQuoteFragment"
-        android:label="Create Quote"
-        tools:layout="@layout/fragment_quote_create" />
-
-    <fragment
-        android:id="@+id/quoteCreateFragment"
-        android:name="com.nmj_enterprise.crm_lite.ui.quote.CreateQuoteFragment"
-        android:label="Offerte aanmaken"
-        tools:layout="@layout/fragment_quote_create" />
-
-
 
 </navigation>

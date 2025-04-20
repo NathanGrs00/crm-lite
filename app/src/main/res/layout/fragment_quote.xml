@@ -4,13 +4,15 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/primary_white"
     android:orientation="vertical"
+    android:weightSum="10"
     tools:context=".ui.quote.QuoteFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_header_background"
         android:layout_width="match_parent"
-        android:layout_height="180dp"
+        android:layout_height="100dp"
         android:background="@color/primary_blue">
 
         <ImageView
@@ -23,21 +25,19 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.043"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.157" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <ImageView
             android:id="@+id/iv_search_button"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:contentDescription="@string/description_search"
-            android:src="@android:drawable/ic_menu_search"
+            android:src="@drawable/ic_search_button"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.955"
+            app:layout_constraintHorizontal_bias="0.956"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.153" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/tv_quotes"
@@ -46,12 +46,13 @@
             android:fontFamily="@font/montserrat_bold"
             android:text="@string/title_quote"
             android:textColor="@color/primary_black"
-            android:textSize="20sp"
+            android:textSize="24sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.498"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.131" />
+            app:layout_constraintVertical_bias="0.741" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <LinearLayout
@@ -59,7 +60,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginStart="30dp"
-        android:layout_weight="1"
+        android:layout_marginEnd="30dp"
+        android:layout_weight="3"
         android:orientation="vertical">
 
         <LinearLayout
@@ -86,57 +88,56 @@
 
         <LinearLayout
             android:id="@+id/ll_quotes"
-            android:layout_width="350dp"
-            android:layout_height="480dp"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="11"
             android:background="@drawable/bg_infobox"
             android:orientation="vertical">
 
             <ListView
                 android:id="@+id/lv_quotes"
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
+                android:layout_height="match_parent"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="10dp"
-                android:layout_marginEnd="20dp" />
+                android:layout_marginEnd="20dp"
+                android:dividerHeight="8dp" />
 
         </LinearLayout>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/cl_buttons"
-            android:layout_width="match_parent"
-            android:layout_height="129dp"
-            android:layout_weight="1">
+    </LinearLayout>
 
-            <Button
-                android:id="@+id/btn_quote_create"
-                android:layout_width="160dp"
-                android:layout_height="70dp"
-                android:text="@string/buttontext_newquote"
-                android:textSize="14sp"
-                app:cardCornerRadius="500dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.0"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.337" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginEnd="30dp"
+        android:layout_weight="7"
+        android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/btn_quote_open"
-                android:layout_width="160dp"
-                android:layout_height="70dp"
-                android:text="@string/buttontext_open_quote"
-                android:textSize="20sp"
-                app:cardCornerRadius="500dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.867"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.337" />
+        <Button
+            android:id="@+id/btn_quote_create"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="30dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_purple"
+            android:padding="15dp"
+            android:text="@string/buttontext_newquote"
+            android:textSize="14sp"
+            app:cardCornerRadius="500dp" />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
+        <Button
+            android:id="@+id/btn_quote_open"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_purple"
+            android:padding="15dp"
+            android:text="@string/buttontext_open_quote"
+            android:textSize="16sp"
+            app:cardCornerRadius="500dp" />
     </LinearLayout>
 
 

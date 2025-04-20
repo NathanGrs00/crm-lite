@@ -35,13 +35,9 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        dataBinding = true
     }
 }
-
-
-
-
-
 
 dependencies {
     implementation(libs.firebase.firestore.ktx)

@@ -18,9 +18,13 @@
     <string name="description_profile_image">Profile Picture</string>
     <string name="description_loading">De applicatie wordt geladen.</string>
     <string name="description_logo">Logo</string>
-    <string name="description_save_button">opslaan Icon</string>
+    <string name="description_save_button">Opslaan Icon</string>
     <string name="description_search">Search icon</string>
     <string name="description_back_button">Back icon</string>
+    <string name="description_document_icon">Pdf icon</string>
+    <string name="description_document_name">Pdf name</string>
+    <string name="description_dropdown_button">Dropdown knop</string>
+
 
 
     <string name="title_customer_select">Klant selecteren</string>
@@ -35,6 +39,8 @@
     <string name="description_paymentinfo">Betalingsgegevens</string>
     <string name="description_quote_template">Sjabloon</string>
     <string name="description_add_products">Producten toevoegen</string>
+    <string name="description_delete_product">Producten verwijderen</string>
+
 
     <string name="description_template">Standaardsjabloon</string>h
 
@@ -57,10 +63,11 @@
     <string name="placeholder_notes">Schrijf hier notities op…</string>
 
     <string name="buttontext_savenotes">Notities opslaan</string>
-    <string name="buttontext_newquote">Nieuwe offerte maken</string>
+    <string name="buttontext_newquote">Nieuwe offerte</string>
     <string name="buttontext_open_quote">Openen</string>
     <string name="buttontext_newdocument">Nieuw document koppelen</string>
     <string name="buttontext_to_customerdetails">Contactgegevens</string>
+
 
 
     <string name="document_icon">Document Icon</string>
