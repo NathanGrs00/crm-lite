@@ -67,7 +67,7 @@ class PrivacyService(private val activity: Activity) {
         // Als de gebruiker niet akkoord gaat, wordt de dialoog gesloten en een melding weergegeven.
         btnDecline.setOnClickListener {
             dialog.dismiss()
-            Toast.makeText(activity, "Je moet akkoord gaan met het privacybeleid om verder te gaan.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, "U moet akkoord gaan met het privacybeleid om verder te gaan.", Toast.LENGTH_SHORT).show()
         }
 
         dialog.show()
