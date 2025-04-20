@@ -1,0 +1,29 @@
+package com.nmj_enterprise.crm_lite.ui.login
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
+import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.ui.users.UserMutateActivity
+
+class LoginChoiceActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_login_choice)
+
+        val btnLogin = findViewById<Button>(R.id.btn_login)
+        val btnRegister = findViewById<Button>(R.id.btn_register)
+
+        btnLogin.setOnClickListener {
+            // TODO: Start de LoginActivity
+        }
+
+        btnRegister.setOnClickListener {
+            // Start de RegisterActivity
+            val intent = Intent(this, UserMutateActivity::class.java)
+            intent.putExtra("editMode", false)
+            startActivity(intent)
+        }
+    }
+}

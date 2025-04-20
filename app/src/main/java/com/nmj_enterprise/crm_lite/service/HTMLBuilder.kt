@@ -1,0 +1,128 @@
+package com.nmj_enterprise.crm_lite.service
+
+import com.nmj_enterprise.crm_lite.model.Customer
+import com.nmj_enterprise.crm_lite.model.Product
+import com.nmj_enterprise.crm_lite.model.Quote
+import com.nmj_enterprise.crm_lite.model.User
+
+// Klasse om HTML-template te vullen voor offertes
+class HTMLBuilder {
+    // Vraagt customer, user en quote modellen voor informatie, productMap voor productinformatie
+    fun buildQuoteHTML(
+        customer: Customer,
+        user: User,
+        quote: Quote,
+        // De string zal de productId's bevatten, de waarde is een Product object
+        productMap: Map<String, Product>
+        // Hij geeft een string terug, die de HTML code bevat
+    ): String {
+        // Rows zijn alle productregels in de offerte, die worden samengevoegd tot een enkele string
+        val rows = quote.lineItems.joinToString("") { item ->
+            // Voor elke productregel in de offerte, wordt het product opgehaald uit de productMap
+            val product = productMap[item.productId]
+            // De benodigde informatie wordt berekend.
+            val lineNet = item.unitPrice * item.quantity
+            val lineTax = lineNet * item.taxPercent
+            val lineGross = lineNet + lineTax
+            // De HTML code voor de productregel wordt gemaakt
+            """
+            <tr>
+                <td>${product?.name}</td>
+                <td>${product?.description}</td>
+                <td>${item.quantity}</td>
+                <td>${product?.price}</td>
+                <td>$lineTax</td>
+                <td>$lineGross</td>
+            </tr>
+            """
+        }
+
+        // Hier worden de subtotalen en totaalbedragen berekend
+        val subtotal = quote.lineItems.sumOf { it.unitPrice * it.quantity }
+        val totalTax = quote.lineItems.sumOf { it.unitPrice * it.quantity * it.taxPercent }
+        val total = subtotal + totalTax
+
+        // Hier wordt de HTML code voor de offerte gemaakt, de variabelen worden ingevuld met de gegevens van de offerte, klant en gebruiker
+        return """
+            <html>
+                <head>
+                    <style>
+                        body {
+                            font-family: Montserrat;
+                            padding: 20px;
+                        }
+                        h1 {
+                            text-align: center;
+                        }
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 20px;
+                        }
+                        th, td {
+                            border: 1px solid #ccc;
+                            padding: 8px;
+                            text-align: left;
+                        }
+                        th {
+                            background-color: #f0f0f0;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>Offerte</h1>
+                    <div style="display: flex; justify-content: space-between;">
+                        <div>
+                            <strong>${customer.fullName}</strong><br>
+                            ${customer.street} ${customer.houseNumber}<br>
+                            ${customer.postalCode} ${customer.place}<br>
+                            ${customer.country}<br>
+                        </div>
+                        
+                        <div style="text-align: right;">
+                            <strong>${user.companyName}</strong><br>
+                            ${user.street} ${user.houseNumber}<br>
+                            ${user.postalCode} ${user.place}<br>
+                            ${user.country}<br><br>
+                            Telefoon: ${user.phone}<br>
+                            E-mail: ${user.email}<br>
+                            Website: ${user.website}<br><br>
+                            KVK: ${user.kvkNumber}<br>
+                            BTW: ${user.btwNumber}<br>
+                            IBAN: ${user.ibanNumber}
+                        </div>    
+                    </div>
+                    <p>
+                        Klantnummer: ${customer.id} <br>
+                        Offertenummer: ${quote.id} <br>
+                        Offertedatum: ${quote.createdDate}
+                    </p><br><br>
+                    <p>
+                        <strong>Geachte heer / mevrouw</strong><br><br>
+                        Naar aanleiding van uw verzoek, stuur ik u hierbij graag een zakelijk voorstel.
+                    </p> <br>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Omschrijving</th>
+                                <th>Aantal</th>
+                                <th>Prijs p.p.</th>
+                                <th>BTW</th>
+                                <th>Totaal</th>
+                            </tr>    
+                        </thead>
+                        <tbody>
+                            $rows
+                        </tbody>    
+                    </table>
+                    <p style="text-align:right;">
+                        Subtotaal: ${"%.2f".format(subtotal)}<br>
+                        BTW: ${"%.2f".format(totalTax)}<br>
+                        <strong>Total: ${"%.2f".format(total)}</strong>    
+                    </p>    
+                </body>
+            </html>
+        """.trimIndent()
+    } // trimIndent() zorgt ervoor dat de HTML code netjes is ingesprongen.
+}
