@@ -89,7 +89,7 @@
                     android:padding="30dp">
 
                     <ImageView
-                        android:id="@+id/iv_dropdown1"
+                        android:id="@+id/iv_dropdown_template"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:contentDescription="@string/description_dropdown_button"
@@ -146,7 +146,7 @@
                     android:padding="30dp">
 
                     <ImageView
-                        android:id="@+id/iv_dropdown2"
+                        android:id="@+id/iv_dropdown_customers"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:contentDescription="@string/description_dropdown_button"
@@ -171,6 +171,19 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintVertical_bias="0.538" />
+
+                    <TextView
+                        android:id="@+id/tv_dropdown"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="70dp"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.945"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintVertical_bias="0.491" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </LinearLayout>
 
