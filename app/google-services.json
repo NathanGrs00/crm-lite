@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "507552833105",
+    "project_id": "projectgroep-1",
+    "storage_bucket": "projectgroep-1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:507552833105:android:52b1ffcbf384848531e270",
+        "android_client_info": {
+          "package_name": "com.nmj_enterprise.crm_lite"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBH29XN8g0mOfE7fmgBM2ceZN11uJOd-MY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
