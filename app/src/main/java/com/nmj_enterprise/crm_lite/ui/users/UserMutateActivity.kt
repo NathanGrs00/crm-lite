@@ -6,18 +6,25 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.activity.result.contract.ActivityResultContracts
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.res.ResourcesCompat
 import com.bumptech.glide.Glide
+import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.MainActivity
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.controller.UserController
+import com.nmj_enterprise.crm_lite.repository.UserRepository
+import kotlin.math.log
 
 class UserMutateActivity : AppCompatActivity() {
+    // UI elementen
     private lateinit var ivProfilePicture: ImageView
     private lateinit var etName: EditText
     private lateinit var etPhone: EditText
     private lateinit var etEmail: EditText
+    private lateinit var etPassword: EditText
     private lateinit var etWebsite: EditText
     private lateinit var etKVK: EditText
     private lateinit var etAddress: EditText
@@ -27,16 +34,20 @@ class UserMutateActivity : AppCompatActivity() {
     private lateinit var etCountry: EditText
     private lateinit var etIBAN: EditText
     private lateinit var etBTW: EditText
+    private lateinit var userController: UserController
+
+    private var editMode: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_user_mutate)
 
-        // Initialiseer de EditText velden en de Spinner.
+        // Initialiseer de UI elementen
         ivProfilePicture = findViewById(R.id.iv_profile_picture)
         etName = findViewById(R.id.et_user_name)
         etPhone = findViewById(R.id.et_user_phone)
         etEmail = findViewById(R.id.et_user_email)
+        etPassword = findViewById(R.id.et_password)
         etWebsite = findViewById(R.id.et_user_website)
         etKVK = findViewById(R.id.et_user_kvk)
         etAddress = findViewById(R.id.et_user_address)
@@ -47,110 +58,178 @@ class UserMutateActivity : AppCompatActivity() {
         etIBAN = findViewById(R.id.et_user_iban)
         etBTW = findViewById(R.id.et_user_btw)
 
-        // Boolean om te bepalen of de gebruiker in edit mode is of niet.
-        val editMode : Boolean = intent.getBooleanExtra("editMode", false)
-        // De gebruiker ID ophalen uit de intent.
-        val userId = intent.getStringExtra("userId")
+        userController = UserController()
 
-        // Controleer of de gebruiker in edit mode is en haal de gebruikersgegevens op.
+        // Verkrijg de intent en extra's
+        val userId = intent.getStringExtra("userId")
+        editMode = intent.getBooleanExtra("editMode", false)
+        // Vul de velden in als we in de bewerkmodus zijn
         if (editMode && userId != null) {
             fetchUserInfo(userId)
         }
 
-        // Knoppen functionaliteit.
-        val tvChangePhoto = findViewById<TextView>(R.id.tv_changephoto)
-        tvChangePhoto.setOnClickListener{
-            val intent = Intent(Intent.ACTION_PICK)
-            intent.type = "image/*"
-            pickImageLauncher.launch(intent)
+        // TODO: Voeg hier een functie toe om de profielfoto te wijzigen
+        findViewById<TextView>(R.id.tv_changephoto).setOnClickListener {
+            Toast.makeText(this, "Functie ontbreekt nog", Toast.LENGTH_SHORT).show()
         }
 
-        val ivSaveButton = findViewById<ImageView>(R.id.iv_save_button)
-        val btnSave = findViewById<Button>(R.id.btn_save)
-        ivSaveButton.setOnClickListener{
-            //TODO: Sla de gebruikersgegevens op in de database. Eerst laten controleren.
-            // Als alles goed is ingevuld:
-            sendToMainActivity()
-        }
-        btnSave.setOnClickListener{
-            //TODO : Sla de gebruikersgegevens op in de database.
-            // Eerst laten controleren door een controller.
-            // Als alles goed is ingevuld:
-            sendToMainActivity()
-        }
+        // Instellen van de knoppen
+        findViewById<ImageView>(R.id.iv_save_button).setOnClickListener { onSavePress() }
+        findViewById<Button>(R.id.btn_save).setOnClickListener { onSavePress() }
+        findViewById<ImageView>(R.id.iv_back_button).setOnClickListener { cancelScreen() }
+        findViewById<Button>(R.id.btn_cancel).setOnClickListener { cancelScreen() }
+    }
 
-        val ivCancelButton = findViewById<ImageView>(R.id.iv_back_button)
-        val btnBack = findViewById<Button>(R.id.btn_cancel)
-        ivCancelButton.setOnClickListener{
-            cancelScreen()
-        }
-        btnBack.setOnClickListener{
-            cancelScreen()
+    // Bepalen of het een nieuwe gebruiker of een bestaande gebruiker is
+    private fun onSavePress() {
+        if (editMode) {
+            saveExistingUser()
+        } else {
+            registerUser()
         }
     }
 
+    // Nieuwe gebruiker registreren
+    private fun registerUser() {
+        val email = etEmail.text.toString()
+        val password = etPassword.text.toString()
 
-    // Functie om een afbeelding te kiezen uit de galerij.
-    // registerForActivityResult is een functie die een ActivityResultLauncher gebruikt.
-    private val pickImageLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        // Controleer of de gebruiker een afbeelding heeft gekozen.
-        if (result.resultCode == RESULT_OK) {
-            // Verkrijg de URI van de geselecteerde afbeelding.
-            val selectedImageUri = result.data?.data
-            // Controleer of de URI niet null is.
-            if (selectedImageUri != null) {
-                // Laad de afbeelding in de ImageView met Glide
-                Glide.with(this)
-                    .load(selectedImageUri)
-                    .into(ivProfilePicture)
+        val auth = FirebaseAuth.getInstance()
+
+        // Maakt een nieuwe gebruiker aan met het e-mailadres en wachtwoord in FirebaseAuth
+        auth.createUserWithEmailAndPassword(email, password)
+            .addOnSuccessListener { authResult ->
+                // Als de registratie is gelukt, haal de userId op. uid is de unieke ID van de gebruiker
+                // ?: voert iets uit als de waarde null is, in dit geval return@addOnSuccessListener
+                // Dit zorgt ervoor dat de code niet verder gaat als de userId null is
+                val userId = authResult.user?.uid ?: return@addOnSuccessListener
+
+                val logoUrl = ivProfilePicture.tag?.toString() ?: ""
+
+                // Maak een nieuwe gebruiker aan met de gegevens uit de invoervelden
+                val user = userController.createUserFromInput(
+                    context = this,
+                    editMode = editMode,
+                    id = userId,
+                    name = etName.text.toString(),
+                    phone = etPhone.text.toString(),
+                    email = email,
+                    password = password,
+                    website = etWebsite.text.toString(),
+                    kvk = etKVK.text.toString(),
+                    address = etAddress.text.toString(),
+                    houseNumber = etHouseNumber.text.toString(),
+                    postalCode = etPostalCode.text.toString(),
+                    place = etPlace.text.toString(),
+                    country = etCountry.text.toString(),
+                    iban = etIBAN.text.toString(),
+                    btw = etBTW.text.toString(),
+                    logoUrl = logoUrl
+                )
+
+                // Sla de gebruiker op in de database
+                if (user != null) {
+                    UserRepository().addUser(user) { result ->
+                        // Toon een succes- of foutmelding
+                        result.onSuccess {
+                            Toast.makeText(this, "Gebruiker succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                            // Ga terug naar het hoofdscherm
+                            val intent = Intent(this, MainActivity::class.java)
+                            startActivity(intent)
+                        }.onFailure {
+                            Toast.makeText(this, "Opslaan mislukt: ${it.message}", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+            }
+            .addOnFailureListener {
+                Toast.makeText(this, "Registratie gefaald: ${it.message}", Toast.LENGTH_SHORT).show()
+            }
+    }
+
+    // Bestaande gebruiker opslaan
+    private fun saveExistingUser() {
+        // Verkrijg de userId van de intent
+        val userId = intent.getStringExtra("userId") ?: return
+        val logoUrl = ivProfilePicture.tag?.toString() ?: ""
+
+        // Maak een nieuwe gebruiker aan met de gegevens uit de invoervelden
+        val user = userController.createUserFromInput(
+            context = this,
+            editMode = editMode,
+            id = userId,
+            name = etName.text.toString(),
+            phone = etPhone.text.toString(),
+            email = etEmail.text.toString(),
+            password = etPassword.text.toString(),
+            website = etWebsite.text.toString(),
+            kvk = etKVK.text.toString(),
+            address = etAddress.text.toString(),
+            houseNumber = etHouseNumber.text.toString(),
+            postalCode = etPostalCode.text.toString(),
+            place = etPlace.text.toString(),
+            country = etCountry.text.toString(),
+            iban = etIBAN.text.toString(),
+            btw = etBTW.text.toString(),
+            logoUrl = logoUrl
+        )
+
+        // Als de gebruiker niet null is, sla deze dan op in de database
+        if (user != null) {
+            UserRepository().updateUser(user) { result ->
+                result.onSuccess {
+                    Toast.makeText(this, "Gebruiker succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(this, MainActivity::class.java)
+                    startActivity(intent)
+                }.onFailure {
+                    Toast.makeText(this, "Opslaan mislukt: ${it.message}", Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
 
-    // Functie om gebruikersgegevens op te halen.
+    // Haal de gebruikersinformatie op
     private fun fetchUserInfo(userId: String) {
-        // TODO: Haal de gebruikersgegevens op uit de CustomerController
-        //val user = UserController.getUserById(userId)
-        //if (user != null) {
-        //    etName.setText(user.fullName)
-        //    etPhone.setText(user.phone)
-        //    etEmail.setText(user.email)
-        //    etWebsite.setText(user.website)
-        //    etAddress.setText(user.street)
-        //    etHouseNumber.setText(user.houseNumber)
-        //    etPostalCode.setText(user.postalCode)
-        //    etPlace.setText(user.place)
-        //    etCountry.setText(user.country)
-        //    etKVK.setText(user.kvkNumber)
-        //    etIBAN.setText(user.iban)
-        //    etBTW.setText(user.btw)
-        //}
+        // Haal de gebruiker op uit de database
+        UserRepository().getUserById(userId) { result ->
+            // Als het ophalen van de gebruiker is gelukt, vul de invoervelden in
+            result.onSuccess { user ->
+                etName.setText(user.companyName)
+                etPhone.setText(user.phone)
+                etEmail.setText(user.email)
+                etWebsite.setText(user.website)
+                etPassword.setHint("Vul je wachtwoord opnieuw in")
+                etAddress.setText(user.street)
+                etHouseNumber.setText(user.houseNumber)
+                etPostalCode.setText(user.postalCode)
+                etPlace.setText(user.place)
+                etCountry.setText(user.country)
+                etKVK.setText(user.kvkNumber)
+                etIBAN.setText(user.ibanNumber)
+                etBTW.setText(user.btwNumber)
+
+                if (user.logoUrl.isEmpty()) {
+                    ivProfilePicture.setImageDrawable(
+                        ResourcesCompat.getDrawable(resources, R.drawable.test_image_user, null)
+                    )
+                } else {
+                    Glide.with(this).load(user.logoUrl).into(ivProfilePicture)
+                }
+            }.onFailure {
+                Toast.makeText(this, "Niet gelukt om gebruiker op te halen.", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
-    // Functie om het scherm te annuleren.
+    // Annuleer de wijzigingen en sluit het scherm
     private fun cancelScreen() {
-        // Bouwt een AlertDialog om de gebruiker te vragen of ze zeker weten dat ze willen annuleren.
-        val builder = AlertDialog.Builder(this)
-        // Stel de titel en het bericht in voor de AlertDialog.
-        builder.setMessage("Weet je zeker dat je de wijzigingen wilt annuleren?")
-            // Kan niet worden geannuleerd door op de achtergrond te klikken.
+        // Vraag de gebruiker of hij/zij zeker weet dat hij/zij de wijzigingen wil annuleren
+        AlertDialog.Builder(this)
+            .setMessage("Weet je zeker dat je de wijzigingen wilt annuleren?")
             .setCancelable(false)
-            // Stel de positieve en negatieve knoppen in voor de AlertDialog.
-            .setPositiveButton("Ja") { _, _ ->
-                // Als de gebruiker op "Ja" klikt, sluit de activiteit en ga terug naar het vorige scherm.
-                finish()
-            }
-            .setNegativeButton("Nee") { dialog, _ ->
-                // Als de gebruiker op "Nee" klikt, sluit de AlertDialog.
-                dialog.dismiss()
-            }
-        // Maak de AlertDialog aan en toon deze.
-        val alert = builder.create()
-        alert.show()
-    }
-
-    private fun sendToMainActivity() {
-        val intent = Intent(this, MainActivity::class.java)
-        startActivity(intent)
+            .setPositiveButton("Ja") { _, _ -> finish() }
+            .setNegativeButton("Nee") { dialog, _ -> dialog.dismiss() }
+            .create()
+            .show()
     }
 }

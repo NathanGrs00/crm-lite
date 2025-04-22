@@ -17,7 +17,8 @@ class LoginChoiceActivity : AppCompatActivity() {
         val btnRegister = findViewById<Button>(R.id.btn_register)
 
         btnLogin.setOnClickListener {
-            // TODO: Start de LoginActivity
+            val intent = Intent(this, LoginActivity::class.java)
+            startActivity(intent)
         }
 
         btnRegister.setOnClickListener {
