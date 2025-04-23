@@ -12,9 +12,6 @@ class Quote(var id: String = "", // Unieke identificatie (Firebase maakt een Str
             var lineItems: List<QuoteLine> = emptyList(), // De lijst van productregels die in de offerte zijn opgenomen
             var subtotal: Double = 0.0, // Het subtotaal van de offerte (de prijs zonder belasting)
             var total: Double = 0.0, // Het totaalbedrag van de offerte (inclusief belasting)
-            var pdf_url: String = ""){ // De URL naar de PDF-versie van de offerte.
+            var pdfUrl: String = ""){ // De URL naar de PDF-versie van de offerte.
 
-    override fun toString(): String {
-        return "Quote(id='$id', userId='$userId', customerId='$customerId', template='$template', createdDate=$createdDate, expirationDate=$expirationDate, lineItems=$lineItems, subtotal=$subtotal, total=$total, pdf_url='$pdf_url')"
-    }
 }
