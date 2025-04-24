@@ -1,6 +1,7 @@
 package com.nmj_enterprise.crm_lite.ui.quote
 
 import android.app.AlertDialog
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -44,6 +45,18 @@ class QuoteCreateActivity : AppCompatActivity() {
 
         binding.btnAddProducts.setOnClickListener {
             showProductsPopup()
+        }
+
+        binding.ivBackButton.setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
+        binding.btnSaveQuote.setOnClickListener {
+            val fakePdfUrl = "https://example.com/quote_${System.currentTimeMillis()}.pdf"
+            val resultIntent = Intent()
+            resultIntent.putExtra("pdf_url", fakePdfUrl)
+            setResult(RESULT_OK, resultIntent)
+            finish()
         }
     }
 

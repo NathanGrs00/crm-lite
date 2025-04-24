@@ -1,10 +1,13 @@
 package com.nmj_enterprise.crm_lite.ui.quote
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.google.firebase.Timestamp
@@ -17,6 +20,9 @@ class QuoteFragment : Fragment() {
 
     private var _binding: FragmentQuoteBinding? = null
     private val binding get() = _binding ?: throw IllegalStateException("Binding cannot be null")
+    private var selectedQuote: Quote? = null
+    private val quoteList = mutableListOf<Quote>()
+    private lateinit var adapter: QuoteAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -30,8 +36,9 @@ class QuoteFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+
         initViews()
-        loadDummyQuotes() // Laad de dummy quotes
+        loadDummyQuotes()
     }
 
     private fun initViews() {
@@ -43,10 +50,17 @@ class QuoteFragment : Fragment() {
             val intent = Intent(requireContext(), QuoteCreateActivity::class.java)
             startActivity(intent)
         }
+
+        binding.btnQuoteOpen.setOnClickListener {
+            selectedQuote?.let { quote ->
+                openPdf(quote.pdf_url)
+            } ?: run {
+                Toast.makeText(requireContext(), "Selecteer eerst een offerte", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun loadDummyQuotes() {
-        // Maak een lijst van dummy Quote objecten
         val dummyQuotes = listOf(
             Quote(
                 id = "1",
@@ -54,7 +68,7 @@ class QuoteFragment : Fragment() {
                 customerId = "customerA",
                 template = "Standaard",
                 createdDate = Timestamp(Date()),
-                expirationDate = Timestamp(Date(System.currentTimeMillis() + (7 * 24 * 60 * 60 * 1000))), // Over 7 dagen
+                expirationDate = Timestamp(Date(System.currentTimeMillis() + (7 * 24 * 60 * 60 * 1000))),
                 products = listOf(
                     Product(name = "Product X", price = 19.99),
                     Product(name = "Service Y", price = 49.50)
@@ -68,8 +82,8 @@ class QuoteFragment : Fragment() {
                 userId = "user2",
                 customerId = "customerB",
                 template = "Uitgebreid",
-                createdDate = Timestamp(Date(System.currentTimeMillis() - (2 * 24 * 60 * 60 * 1000))), // 2 dagen geleden
-                expirationDate = Timestamp(Date(System.currentTimeMillis() + (14 * 24 * 60 * 60 * 1000))), // Over 14 dagen
+                createdDate = Timestamp(Date(System.currentTimeMillis() - (2 * 24 * 60 * 60 * 1000))),
+                expirationDate = Timestamp(Date(System.currentTimeMillis() + (14 * 24 * 60 * 60 * 1000))),
                 products = listOf(
                     Product(name = "Item A", price = 99.00)
                 ),
@@ -83,7 +97,7 @@ class QuoteFragment : Fragment() {
                 customerId = "customerC",
                 template = "Basis",
                 createdDate = Timestamp(Date()),
-                expirationDate = Timestamp(Date(System.currentTimeMillis() + (3 * 24 * 60 * 60 * 1000))), // Over 3 dagen
+                expirationDate = Timestamp(Date(System.currentTimeMillis() + (3 * 24 * 60 * 60 * 1000))),
                 products = listOf(
                     Product(name = "Package Z", price = 125.00),
                     Product(name = "Extra Option W", price = 25.00)
@@ -92,12 +106,28 @@ class QuoteFragment : Fragment() {
                 total = 181.50,
                 pdf_url = "https://example.com/quote3.pdf"
             )
-            // Voeg hier meer dummy quotes toe indien nodig
         )
 
-        // Maak een adapter voor de ListView met de dummy data
-        val adapter = QuoteAdapter(requireContext(), dummyQuotes)
+        // Bewaar de dummyQuotes in quoteList
+        quoteList.clear()
+        quoteList.addAll(dummyQuotes)
+
+        // Maak de adapter met quoteList
+        adapter = QuoteAdapter(requireContext(), quoteList) { quote ->
+            selectedQuote = quote
+        }
         binding.lvQuotes.adapter = adapter
+    }
+    private fun openPdf(pdfUrl: String) {
+        val intent = Intent(Intent.ACTION_VIEW)
+        intent.setDataAndType(Uri.parse(pdfUrl), "application/pdf")
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+        try {
+            startActivity(intent)
+        } catch (e: Exception) {
+            Toast.makeText(requireContext(), "Kan PDF niet openen", Toast.LENGTH_SHORT).show()
+            e.printStackTrace()
+        }
     }
 
     override fun onDestroyView() {
