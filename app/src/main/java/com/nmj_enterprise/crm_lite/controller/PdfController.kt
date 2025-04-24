@@ -5,8 +5,10 @@ import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.model.User
+import com.nmj_enterprise.crm_lite.service.EmailSender
 import com.nmj_enterprise.crm_lite.service.HTMLBuilder
 import com.nmj_enterprise.crm_lite.service.PDFGenerator
+import java.io.File
 
 class PdfController {
 
@@ -33,5 +35,13 @@ class PdfController {
 
         // Roep de PDFGenerator aan om de PDF te genereren vanuit de HTML-inhoud
         pdfGenerator.generatePdfFromHtml(context, htmlContent, outputFilePath)
+
+        val pdfFile = File(outputFilePath)
+        val emailSender = EmailSender(context)
+        emailSender.sendQuoteTo(
+            customer = customer,
+            user = user,
+            pdfFile = pdfFile
+        )
     }
 }
