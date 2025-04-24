@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<paths>
-    <!-- Dit is nodig om de bestanden te kunnen delen met andere apps -->
-    <external-files-path
-        name="pdfs"
-        path="." />
-</paths>

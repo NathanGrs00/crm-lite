@@ -64,15 +64,9 @@
             android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
         </activity>
 
-        <!-- De provider wordt gebruikt om bestanden te delen tussen apps -->
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths" />
-        </provider>
+        <activity android:name=".DummyActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
+        </activity>
     </application>
 </manifest>
