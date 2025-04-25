@@ -9,41 +9,71 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.ListView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
+import com.bumptech.glide.Glide
 import com.google.firebase.Timestamp
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.model.Document
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
+import com.nmj_enterprise.crm_lite.model.QuoteLine
 import com.nmj_enterprise.crm_lite.ui.documents.DocumentAdapter
 import com.nmj_enterprise.crm_lite.ui.quote.QuoteAdapter
 
 class CustomerProfileActivity : AppCompatActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun onCreate( savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_customer_profile)
 
-        // TODO: Verander foto op basis van de desbetreffende klant.
+        // Roept customerController aan om functies te gebruiken.
+        val customerController = CustomerController()
+        // Haal de klantId op uit de intent.
+        // TODO: Haal commentaar weg als customerId uit de intent is gehaald.
+        // val customerId = intent.getStringExtra("customerId")!!
+        val customerId = "1" // TODO: Haal deze regel weg als customerId uit de intent is gehaald.
+        // Haal de klant op uit de database.
+        val customerResult = customerController.getCustomerById(customerId)
+        val customer = customerResult.getOrNull()
+
+        val tvCustomerName = findViewById<TextView>(R.id.tv_customerprofile_name)
+        tvCustomerName.text = customer?.fullName
+
+        // Laadt de profielfoto van de klant in de ImageView.
         val ivProfilePicture = findViewById<ImageView>(R.id.iv_profile_picture)
-        ivProfilePicture.setImageDrawable(
-            AppCompatResources.getDrawable(
-                this,
-                R.drawable.test_image_user
-            )
-        )
+
+        if (customer != null) {
+            if (customer.logoUrl.isNotBlank()){
+                Glide.with(this)
+                    .load(customer.logoUrl)
+                    .placeholder(R.drawable.test_image_user)
+                    .error(R.drawable.test_image_user)
+                    .into(ivProfilePicture)
+            } else {
+                ivProfilePicture.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.test_image_user))
+            }
+        } else {
+            Toast.makeText(this, "Customer not found", Toast.LENGTH_SHORT).show()
+            finish()
+        }
+
 
         val btnCustomerDetails = findViewById<Button>(R.id.btn_customerdetails)
         btnCustomerDetails.setOnClickListener {
             val intent = Intent(this, CustomerDetailsActivity::class.java)
+            intent.putExtra("customerId", customerId)
             startActivity(intent)
         }
 
         // ListView voor documenten
         // Zorgen dat de listview de juiste data heeft, maakt gebruik van de DocumentAdapter.
         val lvDocuments: ListView = findViewById(R.id.lv_documents)
+        //TODO: Haal commentaar weg als documentController is geïmplementeerd
+        //documentController.getDocumentList(customerId)
         val documentsList = listOf(
             //TODO: Wijzig naar dynamische lijst van alle documenten van een klant.
             Document(
@@ -77,6 +107,8 @@ class CustomerProfileActivity : AppCompatActivity() {
         // --- ListView voor offertes ---
         // Zorgen dat de listview de juiste data heeft, maakt gebruik van de QuoteAdapter.
         val lvQuotes: ListView = findViewById(R.id.lv_quotes)
+        // TODO: Haal commentaar weg als quoteController is geïmplementeerd
+        // quoteController.getQuoteList(customerId)
         val quotesList = listOf(
             //TODO: Wijzig naar dynamische lijst van alle offertes van een klant.
             Quote(
@@ -86,7 +118,7 @@ class CustomerProfileActivity : AppCompatActivity() {
                 "Standaard",
                 Timestamp.now(),
                 Timestamp.now(),
-                listOf(Product("1", "2", "DienstTest")),
+                listOf(QuoteLine("1", 2, 30.00, 21.00)),
                 25.00,
                 50.00,
                 "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"
@@ -98,7 +130,7 @@ class CustomerProfileActivity : AppCompatActivity() {
                 "Standaard",
                 Timestamp.now(),
                 Timestamp.now(),
-                listOf(Product("1", "2", "DienstTest")),
+                listOf(QuoteLine("1", 2, 30.00, 21.00)),
                 25.00,
                 50.00,
                 "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"
@@ -120,6 +152,9 @@ class CustomerProfileActivity : AppCompatActivity() {
 
         // --- Notitieveld ---
         val notes = findViewById<EditText>(R.id.et_notesfield)
+        if (customer != null) {
+            notes.setText(customer.notes)
+        }
         notes.movementMethod = ScrollingMovementMethod()
 
         // Listener om te voorkomen dat de scroll van de EditText wordt geblokkeerd.
@@ -143,7 +178,7 @@ class CustomerProfileActivity : AppCompatActivity() {
         if(uri != null) {
             // Toast zorgt ervoor dat de gebruiker een melding krijgt dat het document is toegevoegd.
             Toast.makeText(this, "Document toegevoegd: $uri", Toast.LENGTH_SHORT).show()
-            // TODO: Voeg document toe aan de klant.
+            // TODO: Voeg document toe aan de klant. Met DocumentController.
         } else {
             Toast.makeText(this, "Geen document geselecteerd", Toast.LENGTH_SHORT).show()
         }
