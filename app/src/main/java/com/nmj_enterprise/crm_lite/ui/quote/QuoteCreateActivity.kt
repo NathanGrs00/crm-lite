@@ -110,7 +110,7 @@ class QuoteCreateActivity : AppCompatActivity() {
     private fun updateSelectedProducts() {
         // Update de quote met geselecteerde producten
         currentQuote = currentQuote.copy(
-            products = availableProducts.filterIndexed { index, _ ->
+            productList = availableProducts.filterIndexed { index, _ ->
                 selectedProducts[index]
             }
         )
@@ -124,7 +124,7 @@ class QuoteCreateActivity : AppCompatActivity() {
 
     private fun updateProductsListView() {
         productsAdapter.clear()
-        currentQuote.products.forEach { product ->
+        currentQuote.productList.forEach { product ->
             productsAdapter.add("${product.name} - €${"%.2f".format(product.price)}")
         }
         productsAdapter.notifyDataSetChanged()
@@ -132,14 +132,14 @@ class QuoteCreateActivity : AppCompatActivity() {
 
     private fun calculateAndShowTotals() {
         currentQuote = currentQuote.copy(
-            subtotal = currentQuote.products.sumOf { it.price },
-            total = currentQuote.products.sumOf { it.price } * 1.21
+            subtotal = currentQuote.productList.sumOf { it.price },
+            total = currentQuote.productList.sumOf { it.price } * 1.21
         )
 
-        if (currentQuote.products.isNotEmpty()) {
+        if (currentQuote.productList.isNotEmpty()) {
             val message = buildString {
                 append("Geselecteerde producten:\n")
-                currentQuote.products.forEach {
+                currentQuote.productList.forEach {
                     append("- ${it.name}: €${"%.2f".format(it.price)}\n")
                 }
                 append("\nSubtotal: €${"%.2f".format(currentQuote.subtotal)}")

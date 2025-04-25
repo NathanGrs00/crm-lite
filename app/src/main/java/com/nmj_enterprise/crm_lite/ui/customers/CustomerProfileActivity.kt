@@ -112,28 +112,28 @@ class CustomerProfileActivity : AppCompatActivity() {
         val quotesList = listOf(
             //TODO: Wijzig naar dynamische lijst van alle offertes van een klant.
             Quote(
-                "1",
-                "2",
-                "5",
-                "Standaard",
-                Timestamp.now(),
-                Timestamp.now(),
-                listOf(QuoteLine("1", 2, 30.00, 21.00)),
-                25.00,
-                50.00,
-                "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"
+                id = "1",
+                userId = "2",
+                customerId = "5",
+                template = "Standaard",
+                createdDate = Timestamp.now(),
+                expirationDate = Timestamp.now(),
+                lineItems = listOf(QuoteLine("1", 2, 30.00, 21.00)),
+                subtotal = 25.00,
+                total = 50.00,
+                pdfUrl = "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"
             ),
             Quote(
-                "1",
-                "2",
-                "5",
-                "Standaard",
-                Timestamp.now(),
-                Timestamp.now(),
-                listOf(QuoteLine("1", 2, 30.00, 21.00)),
-                25.00,
-                50.00,
-                "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"
+                id = "2",
+                userId = "2",
+                customerId = "5",
+                template = "Standaard",
+                createdDate = Timestamp.now(),
+                expirationDate = Timestamp.now(),
+                lineItems = listOf(QuoteLine("1", 2, 30.00, 21.00)),
+                subtotal = 25.00,
+                total = 50.00,
+                pdfUrl = "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"
             )
         )
 

@@ -11,6 +11,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.google.firebase.Timestamp
+import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.databinding.FragmentQuoteBinding
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
@@ -36,9 +37,8 @@ class QuoteFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-
         initViews()
-        loadDummyQuotes()
+        loadQuotes()
     }
 
     private fun initViews() {
@@ -53,64 +53,30 @@ class QuoteFragment : Fragment() {
 
         binding.btnQuoteOpen.setOnClickListener {
             selectedQuote?.let { quote ->
-                openPdf(quote.pdf_url)
+                openPdf(quote.pdfUrl)
             } ?: run {
                 Toast.makeText(requireContext(), "Selecteer eerst een offerte", Toast.LENGTH_SHORT).show()
             }
         }
     }
 
-    private fun loadDummyQuotes() {
-        val dummyQuotes = listOf(
-            Quote(
-                id = "1",
-                userId = "user1",
-                customerId = "customerA",
-                template = "Standaard",
-                createdDate = Timestamp(Date()),
-                expirationDate = Timestamp(Date(System.currentTimeMillis() + (7 * 24 * 60 * 60 * 1000))),
-                products = listOf(
-                    Product(name = "Product X", price = 19.99),
-                    Product(name = "Service Y", price = 49.50)
-                ),
-                subtotal = 69.49,
-                total = 84.08,
-                pdf_url = "https://example.com/quote1.pdf"
-            ),
-            Quote(
-                id = "2",
-                userId = "user2",
-                customerId = "customerB",
-                template = "Uitgebreid",
-                createdDate = Timestamp(Date(System.currentTimeMillis() - (2 * 24 * 60 * 60 * 1000))),
-                expirationDate = Timestamp(Date(System.currentTimeMillis() + (14 * 24 * 60 * 60 * 1000))),
-                products = listOf(
-                    Product(name = "Item A", price = 99.00)
-                ),
-                subtotal = 99.00,
-                total = 119.79,
-                pdf_url = "https://example.com/quote2.pdf"
-            ),
-            Quote(
-                id = "3",
-                userId = "user1",
-                customerId = "customerC",
-                template = "Basis",
-                createdDate = Timestamp(Date()),
-                expirationDate = Timestamp(Date(System.currentTimeMillis() + (3 * 24 * 60 * 60 * 1000))),
-                products = listOf(
-                    Product(name = "Package Z", price = 125.00),
-                    Product(name = "Extra Option W", price = 25.00)
-                ),
-                subtotal = 150.00,
-                total = 181.50,
-                pdf_url = "https://example.com/quote3.pdf"
-            )
-        )
-
-        // Bewaar de dummyQuotes in quoteList
-        quoteList.clear()
-        quoteList.addAll(dummyQuotes)
+    private fun loadQuotes() {
+        //TODO: Vervang met userId.
+        val userId = "1"
+        val quoteController = QuoteController()
+        quoteController.getQuoteList(userId) { result ->
+            result.onSuccess { quotes ->
+                quoteList.clear()
+                quoteList.addAll(quotes)
+                adapter.notifyDataSetChanged()
+            }.onFailure { exception ->
+                Toast.makeText(
+                    requireContext(),
+                    "Fout bij het ophalen van offertes: ${exception.message}",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
 
         // Maak de adapter met quoteList
         adapter = QuoteAdapter(requireContext(), quoteList) { quote ->
