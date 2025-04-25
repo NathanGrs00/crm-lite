@@ -23,10 +23,12 @@
     <fragment
         android:id="@+id/navigation_quote"
         android:name="com.nmj_enterprise.crm_lite.ui.quote.QuoteFragment"
-        tools:layout="@layout/fragment_quote" />
+        tools:layout="@layout/fragment_quote">
+    </fragment>
 
     <fragment
         android:id="@+id/navigation_product"
         android:name="com.nmj_enterprise.crm_lite.ui.customers.ProductsFragment"
         tools:layout="@layout/fragment_products"/>
+
 </navigation>

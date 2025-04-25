@@ -12,6 +12,8 @@
     <string name="title_profile">Profiel</string>
     <string name="title_documents">Documenten</string>
     <string name="title_notes">Notities</string>
+
+    <string name="title_quote_number">Quote nummer</string>
     <string name="title_register">Registreren</string>
     <string name="title_login">Login</string>
 
@@ -19,10 +21,20 @@
     <string name="description_profile_image">Profile Picture</string>
     <string name="description_loading">De applicatie wordt geladen.</string>
     <string name="description_logo">Logo</string>
+
+    <string name="description_save_button">Opslaan Icon</string>
+    <string name="description_search">Search icon</string>
+    <string name="description_back_button">Back icon</string>
+    <string name="description_document_icon">Pdf icon</string>
+    <string name="description_document_name">Pdf name</string>
+    <string name="description_dropdown_button">Dropdown knop</string>
+    <string name="title_customer_select">Klant selecteren</string>
+
     <string name="description_login_choice">Gemakkelijk offertes genereren voor uw bedrijf.</string>
     <string name="description_login_details">Login met uw e-mail en wachtwoord.</string>
     <string name="description_login_details_02">Wachtwoord vergeten?</string>
     <string name="description_login_details_03">Klik hier.</string>
+
 
     <string name="word_unlock">Ontgrendel</string>
     <string name="license_description">U kunt nog X klanten en X offertes aanmaken.</string>
@@ -32,6 +44,12 @@
     <string name="description_companyinfo">Bedrijfsgegevens</string>
     <string name="description_licenseinfo">Licentie</string>
     <string name="description_paymentinfo">Betalingsgegevens</string>
+
+    <string name="description_quote_template">Sjabloon</string>
+    <string name="description_add_products">Producten toevoegen</string>
+    <string name="description_delete_product">Producten verwijderen</string>
+    <string name="description_template">Standaardsjabloon</string>h
+
     <string name="description_mutatecustomer">Bewerk details</string>
     <string name="description_changephoto">Verander foto</string>
     <string name="description_kvk">KvK-nummer (optioneel)</string>
@@ -60,7 +78,8 @@
     <string name="placeholder_password">Wachtwoord</string>
 
     <string name="buttontext_savenotes">Notities opslaan</string>
-    <string name="buttontext_newquote">Nieuwe offerte maken</string>
+    <string name="buttontext_newquote">Nieuwe offerte</string>
+    <string name="buttontext_open_quote">Openen</string>
     <string name="buttontext_newdocument">Nieuw document koppelen</string>
     <string name="buttontext_to_customerdetails">Contactgegevens</string>
     <string name="buttontext_login">Login</string>
@@ -84,5 +103,6 @@
         <item>Factuur</item>
         <item>Automatische incasso</item>
     </string-array>
+
 
 </resources>

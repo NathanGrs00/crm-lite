@@ -54,6 +54,10 @@
             android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
         </activity>
 
+        <activity android:name=".ui.quote.QuoteCreateActivity"
+            />
+
+
         <activity android:name=".ui.login.LoginChoiceActivity"
             android:exported="true"
             android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
@@ -79,5 +83,6 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
     </application>
 </manifest>

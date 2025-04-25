@@ -45,6 +45,7 @@ class CustomerProfileActivity : AppCompatActivity() {
 
         // Laadt de profielfoto van de klant in de ImageView.
         val ivProfilePicture = findViewById<ImageView>(R.id.iv_profile_picture)
+
         if (customer != null) {
             if (customer.logoUrl.isNotBlank()){
                 Glide.with(this)
@@ -60,7 +61,8 @@ class CustomerProfileActivity : AppCompatActivity() {
             finish()
         }
 
-        val btnCustomerDetails= findViewById<Button>(R.id.btn_customerdetails)
+
+        val btnCustomerDetails = findViewById<Button>(R.id.btn_customerdetails)
         btnCustomerDetails.setOnClickListener {
             val intent = Intent(this, CustomerDetailsActivity::class.java)
             intent.putExtra("customerId", customerId)
@@ -74,18 +76,22 @@ class CustomerProfileActivity : AppCompatActivity() {
         //documentController.getDocumentList(customerId)
         val documentsList = listOf(
             //TODO: Wijzig naar dynamische lijst van alle documenten van een klant.
-            Document("1",
+            Document(
+                "1",
                 "2",
                 "5",
                 "pdf",
                 Timestamp.now(),
-                "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"),
-            Document("2",
+                "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"
+            ),
+            Document(
+                "2",
                 "2",
                 "5",
                 "docx",
                 Timestamp.now(),
-                "https://mag.wcoomd.org/uploads/2018/05/blank.docx")
+                "https://mag.wcoomd.org/uploads/2018/05/blank.docx"
+            )
         )
 
         // Zet de adapter van de listview naar de DocumentAdapter.
@@ -93,7 +99,7 @@ class CustomerProfileActivity : AppCompatActivity() {
         lvDocuments.adapter = documentAdapter
 
         val btnNewDocument = findViewById<Button>(R.id.btn_document_new)
-        btnNewDocument.setOnClickListener{
+        btnNewDocument.setOnClickListener {
             // Gaat naar functie, die "*/*" documenten kan ophalen.
             pickDocument.launch("*/*")
         }
@@ -105,7 +111,8 @@ class CustomerProfileActivity : AppCompatActivity() {
         // quoteController.getQuoteList(customerId)
         val quotesList = listOf(
             //TODO: Wijzig naar dynamische lijst van alle offertes van een klant.
-            Quote("1",
+            Quote(
+                "1",
                 "2",
                 "5",
                 "Standaard",
@@ -114,8 +121,10 @@ class CustomerProfileActivity : AppCompatActivity() {
                 listOf(QuoteLine("1", 2, 30.00, 21.00)),
                 25.00,
                 50.00,
-                "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"),
-            Quote("1",
+                "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"
+            ),
+            Quote(
+                "1",
                 "2",
                 "5",
                 "Standaard",
@@ -124,15 +133,20 @@ class CustomerProfileActivity : AppCompatActivity() {
                 listOf(QuoteLine("1", 2, 30.00, 21.00)),
                 25.00,
                 50.00,
-                "https://mag.wcoomd.org/uploads/2018/05/blank.pdf")
+                "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"
+            )
         )
 
         // Zet de adapter van de listview naar de QuoteAdapter.
-        val quoteAdapter = QuoteAdapter(this, quotesList)
+        val quoteAdapter = QuoteAdapter(this, quotesList) { quote ->
+            if (quote != null) {
+                println("Quote selected: ${quote.id}")
+            }
+        }
         lvQuotes.adapter = quoteAdapter
 
         val btnNewQuote = findViewById<Button>(R.id.btn_quote_new)
-        btnNewQuote.setOnClickListener{
+        btnNewQuote.setOnClickListener {
             //TODO: Verzend naar scherm om een nieuwe offerte aan te maken.
         }
 
