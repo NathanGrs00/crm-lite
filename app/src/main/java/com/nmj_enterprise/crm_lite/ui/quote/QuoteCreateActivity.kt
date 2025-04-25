@@ -10,7 +10,11 @@ import android.widget.ArrayAdapter
 import android.widget.ListView
 import android.widget.PopupWindow
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.Timestamp
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.controller.PdfController
+import com.nmj_enterprise.crm_lite.controller.ProductController
+import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.databinding.ActivityQuoteCreateBinding
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
@@ -21,12 +25,10 @@ class QuoteCreateActivity : AppCompatActivity() {
     private lateinit var binding: ActivityQuoteCreateBinding
     private var currentQuote: Quote = Quote()
     private lateinit var productsAdapter: ArrayAdapter<String> // Adapter voor de ListView
+    private val productController = ProductController()
 
-    private val availableProducts = listOf(
-        Product(name = "Adviesgesprek", price = 49.99),
-        Product(name = "Rapport", price = 249.99),
-        Product(name = "Financiele audit", price = 329.99)
-    )
+    //TODO: Verkrijg de userId van de ingelogde gebruiker, met sharedPreferences
+    private val availableProducts = productController.getProductList("1")
 
     private val selectedProducts = BooleanArray(availableProducts.size)
 
@@ -52,11 +54,27 @@ class QuoteCreateActivity : AppCompatActivity() {
         }
 
         binding.btnSaveQuote.setOnClickListener {
-            val fakePdfUrl = "https://example.com/quote_${System.currentTimeMillis()}.pdf"
-            val resultIntent = Intent()
-            resultIntent.putExtra("pdf_url", fakePdfUrl)
-            setResult(RESULT_OK, resultIntent)
-            finish()
+            val quoteController = QuoteController()
+            //TODO: Vervang userId, customerId en productList met dynamische waarden.
+            quoteController.addQuote("1", "2", "Standaard", Timestamp.now(), emptyList()) { result ->
+                if(result.isSuccess && result.getOrNull() != null) {
+                    AlertDialog.Builder(this)
+                        .setTitle("Success")
+                        .setMessage("Offerte succesvol opgeslagen!")
+                        .setPositiveButton("OK", null)
+                        .show()
+                } else {
+                    AlertDialog.Builder(this)
+                        .setTitle("Error")
+                        .setMessage("Offerte kon niet worden opgeslagen.")
+                        .setPositiveButton("OK", null)
+                        .show()
+                }
+            }
+            //TODO: Vervang met een echte PDF-generatie functie.
+            val pdfController = PdfController()
+            //pdfController.generateAndSendQuote(
+            //)
         }
     }
 

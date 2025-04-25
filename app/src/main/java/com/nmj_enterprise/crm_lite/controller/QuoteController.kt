@@ -26,7 +26,7 @@ class QuoteController {
                  template: String,
                  createdDate: Timestamp,
                  productsList: List<QuoteLine>,
-                 callback: (Result<Quote>) -> Unit) {
+                 callback: (Result<Boolean>) -> Unit) {
 
         val subtotal = productsList.sumOf { product ->
             product.quantity * product.unitPrice
