@@ -4,7 +4,7 @@ import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.repository.ProductRepository
 
 class ProductController {
-    val productRepository = ProductRepository()
+    private val productRepository = ProductRepository()
 
     // Functie om de lijst van producten van een klant op te halen.
     fun getProductList(userId: String, callback: (Result<List<Product>>) -> Unit) {

@@ -87,6 +87,9 @@ class CustomerRepository {
     }
 
     fun getCustomerById(customerId: String, callback: (Result<Customer>) -> Unit) {
+        if (customerId.isBlank()) {
+            throw IllegalArgumentException("Customer ID mag niet leeg zijn")
+        }
         // Hier wordt de collectie "customer" opgevraagd
         fbDatabase.collection("customer")
             // Hier wordt de klant opgehaald uit de collectie
