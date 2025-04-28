@@ -8,9 +8,11 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.ListView
 import android.widget.PopupWindow
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.Timestamp
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.controller.ProductController
 import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.databinding.ActivityQuoteCreateBinding
@@ -93,20 +95,32 @@ class QuoteCreateActivity : AppCompatActivity() {
         val popupView = LayoutInflater.from(this).inflate(R.layout.popup_customer_list, null)
         val listView = popupView.findViewById<ListView>(R.id.customer_list_popup)
 
-        val customers = loadDummyCustomers()
-        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, customers.map { it.fullName })
-        listView.adapter = adapter
+        val userId = "1"
+        val customerController = CustomerController()
+        customerController.getCustomerList(userId) { result ->
+            result.onSuccess { customerList ->
+                if (customerList.isNotEmpty()) {
+                    val customerNames = customerList.map { it.fullName }
+                    val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, customerNames)
+                    listView.adapter = adapter
 
-        val popupWindow = PopupWindow(popupView, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true)
+                    val popupWindow = PopupWindow(popupView, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true)
 
-        listView.setOnItemClickListener { _, _, position, _ ->
-            currentCustomer = customers[position]
-            binding.tvCustomer2.text = currentCustomer?.fullName
-            popupWindow.dismiss()
+                    listView.setOnItemClickListener { _, _, position, _ ->
+                        currentCustomer = customerList[position]
+                        binding.tvCustomer2.text = currentCustomer?.fullName
+                        popupWindow.dismiss()
+                    }
+
+                    popupWindow.elevation = 10f
+                    popupWindow.showAsDropDown(anchor)
+                } else {
+                    Toast.makeText(this, "Geen klanten gevonden.", Toast.LENGTH_SHORT).show()
+                }
+            }.onFailure {
+                Toast.makeText(this, "Er is iets fout gegaan bij het laden van de klanten.", Toast.LENGTH_SHORT).show()
+            }
         }
-
-        popupWindow.elevation = 10f
-        popupWindow.showAsDropDown(anchor)
     }
 
     private fun updateSelectedProducts() {
@@ -116,9 +130,9 @@ class QuoteCreateActivity : AppCompatActivity() {
                 selectedQuoteLines.add(
                     QuoteLine(
                         productId = product.id,
-                        quantity = 1, // Default quantity
+                        quantity = 1,
                         unitPrice = product.price,
-                        taxPercent = 21.0 // Default tax
+                        taxPercent = product.tax
                     )
                 )
             }
@@ -138,7 +152,7 @@ class QuoteCreateActivity : AppCompatActivity() {
     }
 
     private fun saveQuote() {
-        val userId = "1" // Replace with dynamic user ID
+        val userId = "1"
         val customerId = currentCustomer?.id ?: run {
             AlertDialog.Builder(this)
                 .setTitle("Oeps!")
@@ -173,42 +187,5 @@ class QuoteCreateActivity : AppCompatActivity() {
                     .show()
             }
         }
-    }
-
-    private fun loadDummyCustomers(): List<Customer> {
-        return listOf(
-            Customer(
-                id = "customerA",
-                userId = "user1",
-                fullName = "Jan Jansen",
-                email = "jan.jansen@example.com",
-                phone = "+31612345678",
-                street = "Hoofdstraat",
-                houseNumber = "10A",
-                place = "Amsterdam",
-                postalCode = "1011AB",
-                country = "Nederland",
-                kvkNumber = "12345678",
-                paymentMethod = "Factuur",
-                notes = "Bel altijd voor 17:00.",
-                logoUrl = "https://example.com/logo_jan.png"
-            ),
-            Customer(
-                id = "customerB",
-                userId = "user2",
-                fullName = "Petra Pietersen",
-                email = "petra.p@example.com",
-                phone = "+31687654321",
-                street = "Lindelaan",
-                houseNumber = "22",
-                place = "Rotterdam",
-                postalCode = "3012CD",
-                country = "Nederland",
-                kvkNumber = null,
-                paymentMethod = "Contant",
-                notes = "Heeft voorkeur voor contante betaling.",
-                logoUrl = "https://example.com/logo_petra.png"
-            )
-        )
     }
 }

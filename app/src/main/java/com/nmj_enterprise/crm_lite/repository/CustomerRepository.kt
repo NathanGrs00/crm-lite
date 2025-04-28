@@ -30,7 +30,7 @@ class CustomerRepository {
             }
     }
 
-    fun addCustomer(customer: Customer, callback: (Result<Customer>) -> Unit) {
+    fun addCustomer(customer: Customer, callback: (Result<Boolean>) -> Unit) {
         // Hier wordt de collectie "customer" opgevraagd
         fbDatabase.collection("customer")
             // Hier wordt de klant toegevoegd aan de collectie
@@ -39,7 +39,7 @@ class CustomerRepository {
             .addOnSuccessListener { result ->
                 // Dan wordt het resultaat teruggegeven via de callback
                 customer.id = result.id
-                callback(Result.success(customer))
+                callback(Result.success(true))
             }
             // Als er een fout optreedt, wordt het resultaat met de fout teruggegeven
             .addOnFailureListener { exception ->
