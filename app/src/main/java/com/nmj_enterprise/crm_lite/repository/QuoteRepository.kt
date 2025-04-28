@@ -56,7 +56,7 @@ class QuoteRepository {
     }
 
     // Voeg een nieuwe offerte toe aan de database
-    fun addQuote(newQuote: Quote, callback: (Result<Boolean>) -> Unit) {
+    fun addQuote(newQuote: Quote, callback: (Result<Quote>) -> Unit) {
         // Voeg een nieuwe offerte toe aan de database
         fbDatabase.collection("quote")
             .add(newQuote)
@@ -64,7 +64,7 @@ class QuoteRepository {
             .addOnSuccessListener { result ->
                 // Geeft de nieuwe offerte terug
                 newQuote.id = result.id
-                callback(Result.success(true))
+                callback(Result.success(newQuote))
             }
             // Als het toevoegen van de offerte is mislukt
             .addOnFailureListener { exception ->

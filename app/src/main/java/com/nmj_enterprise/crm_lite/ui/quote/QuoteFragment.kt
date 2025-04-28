@@ -7,15 +7,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.activity.result.ActivityResultLauncher
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
+import com.nmj_enterprise.crm_lite.controller.CustomerController
+import com.nmj_enterprise.crm_lite.controller.PdfController
 import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.databinding.FragmentQuoteBinding
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
+import com.nmj_enterprise.crm_lite.repository.UserRepository
 import java.util.Date
 
 class QuoteFragment : Fragment() {
@@ -54,15 +55,66 @@ class QuoteFragment : Fragment() {
 
         binding.btnQuoteOpen.setOnClickListener {
             selectedQuote?.let { quote ->
-                openPdf(quote.pdfUrl)
+                val userId = FirebaseAuth.getInstance().currentUser?.uid
+                if (userId == null) {
+                    Toast.makeText(requireContext(), "Geen gebruiker gevonden", Toast.LENGTH_SHORT)
+                        .show()
+                    return@let
+                }
+
+                val userRepository = UserRepository()
+                val customerController = CustomerController()
+
+                // Fetch the user
+                userRepository.getUserById(userId) { userResult ->
+                    userResult.onSuccess { user ->
+                        // Fetch the customer
+                        customerController.getCustomerById(quote.customerId) { customerResult ->
+                            customerResult.onSuccess { customer ->
+                                if (customer == null) {
+                                    Toast.makeText(
+                                        requireContext(),
+                                        "Geen klant gevonden",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                    return@onSuccess
+                                }
+
+                                // Generate and send the quote
+                                val pdfController = PdfController()
+                                val productMap =
+                                    mutableMapOf<String, Product>() // Populate this as needed
+                                pdfController.generateAndSendQuote(
+                                    requireContext(),
+                                    customer,
+                                    user,
+                                    quote,
+                                    productMap
+                                )
+                            }.onFailure { exception ->
+                                Toast.makeText(
+                                    requireContext(),
+                                    "Fout bij het ophalen van de klant: ${exception.message}",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        }
+                    }.onFailure { exception ->
+                        Toast.makeText(
+                            requireContext(),
+                            "Fout bij het ophalen van de gebruiker: ${exception.message}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
             } ?: run {
-                Toast.makeText(requireContext(), "Selecteer eerst een offerte", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Selecteer eerst een offerte", Toast.LENGTH_SHORT)
+                    .show()
             }
         }
     }
 
     private fun loadQuotes() {
-        //TODO: Vervang met userId.
         val userId = FirebaseAuth.getInstance().currentUser?.uid
         if (userId == null) {
             Toast.makeText(requireContext(), "Geen gebruiker gevonden", Toast.LENGTH_SHORT).show()
@@ -90,6 +142,7 @@ class QuoteFragment : Fragment() {
         }
         binding.lvQuotes.adapter = adapter
     }
+
     private fun openPdf(pdfUrl: String) {
         val intent = Intent(Intent.ACTION_VIEW)
         intent.setDataAndType(Uri.parse(pdfUrl), "application/pdf")
