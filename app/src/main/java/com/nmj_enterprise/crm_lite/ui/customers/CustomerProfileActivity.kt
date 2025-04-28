@@ -25,6 +25,7 @@ import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.model.QuoteLine
 import com.nmj_enterprise.crm_lite.ui.documents.DocumentAdapter
 import com.nmj_enterprise.crm_lite.ui.quote.QuoteAdapter
+import com.nmj_enterprise.crm_lite.ui.quote.QuoteCreateActivity
 
 class CustomerProfileActivity : AppCompatActivity() {
     private var customer: Customer? = null
@@ -115,7 +116,9 @@ class CustomerProfileActivity : AppCompatActivity() {
 
         val btnNewQuote = findViewById<Button>(R.id.btn_quote_new)
         btnNewQuote.setOnClickListener {
-            //TODO: Verzend naar scherm om een nieuwe offerte aan te maken.
+            val intent = Intent(this, QuoteCreateActivity::class.java)
+            intent.putExtra("customerId", customerId)
+            startActivity(intent)
         }
     }
 

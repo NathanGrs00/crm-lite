@@ -17,7 +17,6 @@ import com.nmj_enterprise.crm_lite.databinding.FragmentQuoteBinding
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.repository.UserRepository
-import java.util.Date
 
 class QuoteFragment : Fragment() {
 

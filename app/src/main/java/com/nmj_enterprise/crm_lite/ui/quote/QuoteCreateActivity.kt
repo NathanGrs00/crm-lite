@@ -120,6 +120,21 @@ class QuoteCreateActivity : AppCompatActivity() {
                 .show()
             return
         }
+
+        val customerId = intent.getStringExtra("customerId")
+        if (customerId != null) {
+            customerController.getCustomerById(customerId) { result ->
+                result.onSuccess { customer ->
+                    if (customer != null) {
+                        currentCustomer = customer
+                        binding.tvCustomer2.text = customer.fullName
+                    }
+                }.onFailure {
+                    Toast.makeText(this, "Fout bij het ophalen van klantgegevens", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
         customerController.getCustomerList(userId) { result ->
             result.onSuccess { customerList ->
                 if (customerList.isNotEmpty()) {
