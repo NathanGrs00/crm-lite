@@ -18,6 +18,7 @@ import com.bumptech.glide.Glide
 import com.google.firebase.Timestamp
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.CustomerController
+import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.Document
 import com.nmj_enterprise.crm_lite.model.Quote
@@ -35,9 +36,7 @@ class CustomerProfileActivity : AppCompatActivity() {
         // Roept customerController aan om functies te gebruiken.
         val customerController = CustomerController()
         // Haal de klantId op uit de intent.
-        // TODO: Haal commentaar weg als customerId uit de intent is gehaald.
-        // val customerId = intent.getStringExtra("customerId")!!
-        val customerId = "1" // TODO: Haal deze regel weg als customerId uit de intent is gehaald.
+        val customerId = intent.getStringExtra("customerId")!!
         // Haal de klant op uit de database.
         customerController.getCustomerById(customerId) { result ->
             result.onSuccess { fetchedCustomer ->
@@ -54,13 +53,6 @@ class CustomerProfileActivity : AppCompatActivity() {
                 finish()
             }
         }
-
-
-
-
-
-
-
 
         val btnCustomerDetails = findViewById<Button>(R.id.btn_customerdetails)
         btnCustomerDetails.setOnClickListener {
@@ -107,43 +99,19 @@ class CustomerProfileActivity : AppCompatActivity() {
         // --- ListView voor offertes ---
         // Zorgen dat de listview de juiste data heeft, maakt gebruik van de QuoteAdapter.
         val lvQuotes: ListView = findViewById(R.id.lv_quotes)
-        // TODO: Haal commentaar weg als quoteController is geïmplementeerd
-        // quoteController.getQuoteList(customerId)
-        val quotesList = listOf(
-            //TODO: Wijzig naar dynamische lijst van alle offertes van een klant.
-            Quote(
-                id = "1",
-                userId = "2",
-                customerId = "5",
-                template = "Standaard",
-                createdDate = Timestamp.now(),
-                expirationDate = Timestamp.now(),
-                lineItems = listOf(QuoteLine("1", 2, 30.00, 21.00)),
-                subtotal = 25.00,
-                total = 50.00,
-                pdfUrl = "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"
-            ),
-            Quote(
-                id = "2",
-                userId = "2",
-                customerId = "5",
-                template = "Standaard",
-                createdDate = Timestamp.now(),
-                expirationDate = Timestamp.now(),
-                lineItems = listOf(QuoteLine("1", 2, 30.00, 21.00)),
-                subtotal = 25.00,
-                total = 50.00,
-                pdfUrl = "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"
-            )
-        )
-
-        // Zet de adapter van de listview naar de QuoteAdapter.
-        val quoteAdapter = QuoteAdapter(this, quotesList) { quote ->
-            if (quote != null) {
-                println("Quote selected: ${quote.id}")
+        val quoteController = QuoteController()
+        quoteController.getQuoteList(customerId) { result ->
+            result.onSuccess { quotes ->
+                val quoteAdapter = QuoteAdapter(this, quotes) { quote ->
+                    if (quote != null) {
+                        println("Quote selected: ${quote.id}")
+                    }
+                }
+                lvQuotes.adapter = quoteAdapter
+            }.onFailure {
+                Toast.makeText(this, "Fout bij het ophalen van offertes", Toast.LENGTH_SHORT).show()
             }
         }
-        lvQuotes.adapter = quoteAdapter
 
         val btnNewQuote = findViewById<Button>(R.id.btn_quote_new)
         btnNewQuote.setOnClickListener {

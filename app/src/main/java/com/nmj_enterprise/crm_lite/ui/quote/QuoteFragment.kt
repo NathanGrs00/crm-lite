@@ -11,6 +11,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.google.firebase.Timestamp
+import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.databinding.FragmentQuoteBinding
 import com.nmj_enterprise.crm_lite.model.Product
@@ -62,7 +63,12 @@ class QuoteFragment : Fragment() {
 
     private fun loadQuotes() {
         //TODO: Vervang met userId.
-        val userId = "1"
+        val userId = FirebaseAuth.getInstance().currentUser?.uid
+        if (userId == null) {
+            Toast.makeText(requireContext(), "Geen gebruiker gevonden", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         val quoteController = QuoteController()
         quoteController.getQuoteList(userId) { result ->
             result.onSuccess { quotes ->
@@ -88,11 +94,12 @@ class QuoteFragment : Fragment() {
         val intent = Intent(Intent.ACTION_VIEW)
         intent.setDataAndType(Uri.parse(pdfUrl), "application/pdf")
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-        try {
+
+        val packageManager = requireContext().packageManager
+        if (intent.resolveActivity(packageManager) != null) {
             startActivity(intent)
-        } catch (e: Exception) {
-            Toast.makeText(requireContext(), "Kan PDF niet openen", Toast.LENGTH_SHORT).show()
-            e.printStackTrace()
+        } else {
+            Toast.makeText(requireContext(), "Geen PDF-viewer gevonden. Installeer er een om dit bestand te openen.", Toast.LENGTH_SHORT).show()
         }
     }
 
