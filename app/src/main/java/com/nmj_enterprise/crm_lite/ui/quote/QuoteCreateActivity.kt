@@ -1,7 +1,6 @@
 package com.nmj_enterprise.crm_lite.ui.quote
 
 import android.app.AlertDialog
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,32 +11,30 @@ import android.widget.PopupWindow
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.Timestamp
 import com.nmj_enterprise.crm_lite.R
-import com.nmj_enterprise.crm_lite.controller.PdfController
 import com.nmj_enterprise.crm_lite.controller.ProductController
 import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.databinding.ActivityQuoteCreateBinding
 import com.nmj_enterprise.crm_lite.model.Product
-import com.nmj_enterprise.crm_lite.model.Quote
+import com.nmj_enterprise.crm_lite.model.QuoteLine
 import com.nmj_enterprise.crm_lite.model.Customer
 
 class QuoteCreateActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityQuoteCreateBinding
-    private var currentQuote: Quote = Quote()
-    private lateinit var productsAdapter: ArrayAdapter<String> // Adapter voor de ListView
+    private lateinit var productsAdapter: ArrayAdapter<String>
     private val productController = ProductController()
+    private val quoteController = QuoteController()
 
-    //TODO: Verkrijg de userId van de ingelogde gebruiker, met sharedPreferences
-    private val availableProducts = productController.getProductList("1")
-
-    private val selectedProducts = BooleanArray(availableProducts.size)
+    private var availableProducts: List<Product> = emptyList()
+    private var selectedProducts: BooleanArray = BooleanArray(0)
+    private var currentCustomer: Customer? = null
+    private var selectedQuoteLines: MutableList<QuoteLine> = mutableListOf()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityQuoteCreateBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Initialiseer de adapter voor de producten ListView
         productsAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1)
         binding.lvProducts.adapter = productsAdapter
 
@@ -46,7 +43,7 @@ class QuoteCreateActivity : AppCompatActivity() {
         }
 
         binding.btnAddProducts.setOnClickListener {
-            showProductsPopup()
+            fetchProductsAndShowPopup()
         }
 
         binding.ivBackButton.setOnClickListener {
@@ -54,52 +51,40 @@ class QuoteCreateActivity : AppCompatActivity() {
         }
 
         binding.btnSaveQuote.setOnClickListener {
-            val quoteController = QuoteController()
-            //TODO: Vervang userId, customerId en productList met dynamische waarden.
-            quoteController.addQuote("1", "2", "Standaard", Timestamp.now(), emptyList()) { result ->
-                if(result.isSuccess && result.getOrNull() != null) {
-                    AlertDialog.Builder(this)
-                        .setTitle("Success")
-                        .setMessage("Offerte succesvol opgeslagen!")
-                        .setPositiveButton("OK", null)
-                        .show()
-                } else {
-                    AlertDialog.Builder(this)
-                        .setTitle("Error")
-                        .setMessage("Offerte kon niet worden opgeslagen.")
-                        .setPositiveButton("OK", null)
-                        .show()
-                }
-            }
-            //TODO: Vervang met een echte PDF-generatie functie.
-            val pdfController = PdfController()
-            //pdfController.generateAndSendQuote(
-            //)
+            saveQuote()
+        }
+    }
+
+    private fun fetchProductsAndShowPopup() {
+        val result = productController.getProductList("1")
+        if (result.isSuccess) {
+            val products = result.getOrNull() ?: emptyList()
+            availableProducts = products
+            selectedProducts = BooleanArray(products.size)
+            showProductsPopup()
+        } else {
+            AlertDialog.Builder(this)
+                .setTitle("Foutmelding")
+                .setMessage("Er is iets misgegaan bij het ophalen van de producten.")
+                .setPositiveButton("OK", null)
+                .show()
         }
     }
 
     private fun showProductsPopup() {
-        val productNames = availableProducts.map { "${it.name} ${it.price}" }.toTypedArray()
+        val productNames = availableProducts.map { "${it.name} - €${"%.2f".format(it.price)}" }.toTypedArray()
 
         AlertDialog.Builder(this)
             .setTitle("Selecteer producten")
             .setMultiChoiceItems(productNames, selectedProducts) { _, which, isChecked ->
                 selectedProducts[which] = isChecked
             }
-            .setPositiveButton("Bevestigen") { dialog, _ ->
+            .setPositiveButton("Opslaan") { dialog, _ ->
                 dialog.dismiss()
                 updateSelectedProducts()
             }
             .setNegativeButton("Annuleren") { dialog, _ ->
                 dialog.dismiss()
-            }
-            .setCancelable(false)
-            .create()
-            .apply {
-                window?.setLayout(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-                )
             }
             .show()
     }
@@ -115,9 +100,8 @@ class QuoteCreateActivity : AppCompatActivity() {
         val popupWindow = PopupWindow(popupView, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true)
 
         listView.setOnItemClickListener { _, _, position, _ ->
-            val selectedCustomer = customers[position]
-            binding.tvCustomer2.text = selectedCustomer.fullName
-            currentQuote = currentQuote.copy(customerId = selectedCustomer.id)
+            currentCustomer = customers[position]
+            binding.tvCustomer2.text = currentCustomer?.fullName
             popupWindow.dismiss()
         }
 
@@ -126,54 +110,68 @@ class QuoteCreateActivity : AppCompatActivity() {
     }
 
     private fun updateSelectedProducts() {
-        // Update de quote met geselecteerde producten
-        currentQuote = currentQuote.copy(
-            productList = availableProducts.filterIndexed { index, _ ->
-                selectedProducts[index]
+        selectedQuoteLines.clear()
+        availableProducts.forEachIndexed { index, product ->
+            if (selectedProducts[index]) {
+                selectedQuoteLines.add(
+                    QuoteLine(
+                        productId = product.id,
+                        quantity = 1, // Default quantity
+                        unitPrice = product.price,
+                        taxPercent = 21.0 // Default tax
+                    )
+                )
             }
-        )
-
-        // Update de ListView
+        }
         updateProductsListView()
-
-        // Bereken en toon totalen
-        calculateAndShowTotals()
     }
 
     private fun updateProductsListView() {
         productsAdapter.clear()
-        currentQuote.productList.forEach { product ->
-            productsAdapter.add("${product.name} - €${"%.2f".format(product.price)}")
+        selectedQuoteLines.forEach { line ->
+            val product = availableProducts.find { it.id == line.productId }
+            product?.let {
+                productsAdapter.add("${it.name} - €${"%.2f".format(it.price)}")
+            }
         }
         productsAdapter.notifyDataSetChanged()
     }
 
-    private fun calculateAndShowTotals() {
-        currentQuote = currentQuote.copy(
-            subtotal = currentQuote.productList.sumOf { it.price },
-            total = currentQuote.productList.sumOf { it.price } * 1.21
-        )
+    private fun saveQuote() {
+        val userId = "1" // Replace with dynamic user ID
+        val customerId = currentCustomer?.id ?: run {
+            AlertDialog.Builder(this)
+                .setTitle("Oeps!")
+                .setMessage("Kies een klant.")
+                .setPositiveButton("OK", null)
+                .show()
+            return
+        }
 
-        if (currentQuote.productList.isNotEmpty()) {
-            val message = buildString {
-                append("Geselecteerde producten:\n")
-                currentQuote.productList.forEach {
-                    append("- ${it.name}: €${"%.2f".format(it.price)}\n")
-                }
-                append("\nSubtotal: €${"%.2f".format(currentQuote.subtotal)}")
-                append("\nTotal (incl. BTW): €${"%.2f".format(currentQuote.total)}")
+        if (selectedQuoteLines.isEmpty()) {
+            AlertDialog.Builder(this)
+                .setTitle("Oeps!")
+                .setMessage("Kies minstens 1 product.")
+                .setPositiveButton("OK", null)
+                .show()
+            return
+        }
+
+        val createdDate = Timestamp.now()
+        quoteController.addQuote(userId, customerId, "Standard", createdDate, selectedQuoteLines) { result ->
+            result.onSuccess {
+                AlertDialog.Builder(this)
+                    .setTitle("Success")
+                    .setMessage("Offerte opgeslagen!")
+                    .setPositiveButton("OK", null)
+                    .show()
+            }.onFailure {
+                AlertDialog.Builder(this)
+                    .setTitle("Error")
+                    .setMessage("Er ging iets mis bij het opslaan van de offerte.")
+                    .setPositiveButton("OK", null)
+                    .show()
             }
-
-            AlertDialog.Builder(this)
-                .setTitle("Uw selectie")
-                .setMessage(message)
-                .setPositiveButton("OK", null)
-                .show()
-        } else {
-            AlertDialog.Builder(this)
-                .setMessage("Geen producten geselecteerd")
-                .setPositiveButton("OK", null)
-                .show()
         }
     }
 
@@ -210,22 +208,6 @@ class QuoteCreateActivity : AppCompatActivity() {
                 paymentMethod = "Contant",
                 notes = "Heeft voorkeur voor contante betaling.",
                 logoUrl = "https://example.com/logo_petra.png"
-            ),
-            Customer(
-                id = "customerC",
-                userId = "user1",
-                fullName = "Kees Koning",
-                email = "kees.koning@example.com",
-                phone = "+31699887766",
-                street = "Stationsweg",
-                houseNumber = "7B",
-                place = "Utrecht",
-                postalCode = "3511DC",
-                country = "Nederland",
-                kvkNumber = "87654321",
-                paymentMethod = "iDEAL",
-                notes = "Snelle betaler.",
-                logoUrl = "https://example.com/logo_kees.png"
             )
         )
     }
