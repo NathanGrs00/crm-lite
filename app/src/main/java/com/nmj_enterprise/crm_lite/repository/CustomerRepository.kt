@@ -19,7 +19,11 @@ class CustomerRepository {
             // Als het ophalen succesvol is,
             .addOnSuccessListener { result ->
                 // Dan worden de gegevens omgezet naar een lijst van Customer-objecten
-                val customerList = result.map { it.toObject(Customer::class.java) }
+                val customerList = result.map { document ->
+                    val customer = document.toObject(Customer::class.java)
+                    customer.id = document.id
+                    customer
+                }
                 // En wordt het resultaat teruggegeven via de callback
                 callback(Result.success(customerList))
             }
@@ -87,7 +91,7 @@ class CustomerRepository {
     }
 
     fun getCustomerById(customerId: String, callback: (Result<Customer>) -> Unit) {
-        if (customerId.isBlank()) {
+        if (customerId.isEmpty()) {
             throw IllegalArgumentException("Customer ID mag niet leeg zijn")
         }
         // Hier wordt de collectie "customer" opgevraagd

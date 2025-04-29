@@ -15,5 +15,4 @@ data class Quote(var id: String = "", // Unieke identificatie (Firebase maakt ee
             var subtotal: Double = 0.0, // Het subtotaal van de offerte (de prijs zonder belasting)
             var total: Double = 0.0, // Het totaalbedrag van de offerte (inclusief belasting)
             var pdfUrl: String = ""){ // De URL naar de PDF-versie van de offerte.
-
 }

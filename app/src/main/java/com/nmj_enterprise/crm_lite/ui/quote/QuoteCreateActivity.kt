@@ -1,10 +1,10 @@
 package com.nmj_enterprise.crm_lite.ui.quote
 
 import android.app.AlertDialog
+import android.content.res.Resources.getSystem
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.ListView
 import android.widget.PopupWindow
@@ -121,32 +121,23 @@ class QuoteCreateActivity : AppCompatActivity() {
             return
         }
 
-        val customerId = intent.getStringExtra("customerId")
-        if (customerId != null) {
-            customerController.getCustomerById(customerId) { result ->
-                result.onSuccess { customer ->
-                    if (customer != null) {
-                        currentCustomer = customer
-                        binding.tvCustomer2.text = customer.fullName
-                    }
-                }.onFailure {
-                    Toast.makeText(this, "Fout bij het ophalen van klantgegevens", Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
-
         customerController.getCustomerList(userId) { result ->
+
             result.onSuccess { customerList ->
                 if (customerList.isNotEmpty()) {
                     val customerNames = customerList.map { it.fullName }
                     val adapter =
-                        ArrayAdapter(this, android.R.layout.simple_list_item_1, customerNames)
+                        ArrayAdapter(this, R.layout.list_item_customer, customerNames)
                     listView.adapter = adapter
+
+                    // Dynamisch de popup-venstergrootte instellen
+                    val popupWidth = (getSystem().displayMetrics.widthPixels * 0.8).toInt()
+                    val popupHeight = (getSystem().displayMetrics.heightPixels * 0.4).toInt()
 
                     val popupWindow = PopupWindow(
                         popupView,
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        popupWidth,
+                        popupHeight,
                         true
                     )
 

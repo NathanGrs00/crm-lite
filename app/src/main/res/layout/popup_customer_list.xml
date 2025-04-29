@@ -3,6 +3,6 @@
     android:id="@+id/customer_list_popup"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:background="@android:color/white"
+    android:background="@color/primary_white"
     android:divider="@android:color/darker_gray"
     android:dividerHeight="1dp" />
