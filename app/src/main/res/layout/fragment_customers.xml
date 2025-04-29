@@ -13,8 +13,9 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_header_background"
         android:layout_width="match_parent"
-        android:layout_height="120dp"
+        android:layout_height="0dp"
         android:layout_marginBottom="20dp"
+        android:layout_weight="1.5"
         android:background="@color/primary_blue">
 
         <ImageView
@@ -28,10 +29,10 @@
             app:layout_constraintHorizontal_bias="0.043"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.387" />
+            app:layout_constraintVertical_bias="0.395" />
 
         <ImageView
-            android:id="@+id/iv_edit_button"
+            android:id="@+id/iv_search_button"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:contentDescription="@string/description_search_button"
@@ -41,7 +42,7 @@
             app:layout_constraintHorizontal_bias="0.956"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.387" />
+            app:layout_constraintVertical_bias="0.395" />
 
         <TextView
             android:id="@+id/tv_customers"
@@ -55,7 +56,23 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.558" />
+            app:layout_constraintVertical_bias="0.606" />
+
+        <androidx.appcompat.widget.SearchView
+            android:id="@+id/sv_search_button"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:hint="@string/hint_search_bar"
+            android:visibility="gone"
+            app:iconifiedByDefault="false"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/iv_search_button"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintTop_toTopOf="@+id/iv_search_button"
+            app:layout_constraintVertical_bias="1.0"
+            android:textIsSelectable="false"
+            />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -76,8 +93,7 @@
         android:layout_gravity="center"
         android:layout_marginStart="20dp"
         android:layout_marginEnd="20dp"
-        android:layout_marginBottom="10dp"
-        android:layout_weight="8"
+        android:layout_weight="5.5"
         android:background="@drawable/bg_infobox"
         android:orientation="vertical">
 
@@ -88,7 +104,6 @@
             android:layout_marginStart="20dp"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="20dp"
-            android:layout_marginBottom="10dp"
             android:paddingBottom="50dp">
 
         </ListView>
@@ -100,29 +115,32 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="20dp"
         android:layout_marginEnd="20dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:orientation="horizontal">
+        android:layout_weight="2"
+        android:orientation="horizontal"
+        android:paddingTop="30dp">
 
         <Button
-            android:id="@+id/btn_add_product"
+            android:id="@+id/btn_add_customer"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="20dp"
-            android:layout_weight="1"
+            android:layout_marginEnd="15dp"
+            android:layout_weight="1.5"
             android:background="@drawable/bg_button_purple"
-            android:text="@string/buttontext_add_product" />
+            android:fontFamily="@font/montserrat_bold"
+            android:text="@string/buttontext_add_customer"
+            android:textSize="14sp" />
 
         <Button
-            android:id="@+id/btn_edit_product"
+            android:id="@+id/btn_select_customer"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
+            android:layout_marginStart="15dp"
             android:layout_weight="1"
             android:background="@drawable/bg_button_purple"
-            android:text="@string/buttontext_edit_product" />
+            android:fontFamily="@font/montserrat_bold"
+            android:text="@string/buttontext_select_customer"
+            android:textSize="14sp" />
 
     </LinearLayout>
 

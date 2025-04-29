@@ -13,7 +13,7 @@ import com.nmj_enterprise.crm_lite.model.Customer
 
 class CustomerListAdapter(
     context: Context,
-    private val customers: List<Customer>
+    private val customers: MutableList<Customer>
 ) : ArrayAdapter<Customer>(context, 0, customers) {
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
