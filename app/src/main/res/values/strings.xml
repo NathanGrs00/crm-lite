@@ -13,6 +13,7 @@
     <string name="title_documents">Documenten</string>
     <string name="title_notes">Notities</string>
     <string name="title_products_list">Productenlijst</string>
+    <string name="title_users">Gebruikers</string>
 
     <string name="title_quote_number">Quote nummer</string>
     <string name="title_register">Registreren</string>
@@ -94,6 +95,8 @@
     <string name="buttontext_contact">Neem contact op</string>
     <string name="buttontext_new_product">Nieuw product</string>
     <string name="buttontext_edit_product">Bewerken</string>
+    <string name="buttontext_add_user">Nieuwe gebruiker</string>
+    <string name="buttontext_select_user">Openen</string>
 
     <string name="document_icon">Document Icon</string>
     <string name="icon_description">Icoon</string>

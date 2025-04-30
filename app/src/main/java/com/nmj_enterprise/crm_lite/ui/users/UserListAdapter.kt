@@ -11,7 +11,19 @@ import com.bumptech.glide.Glide
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.model.User
 
-class UserListAdapter(private val context: Context, private val users: List<User>) : BaseAdapter() {
+class UserListAdapter(private val context: Context, private val users: MutableList<User>) : BaseAdapter() {
+    private var selectedPosition = -1
+
+    fun updateList(newList: List<User>) {
+        users.clear()
+        users.addAll(newList)
+        notifyDataSetChanged()
+    }
+
+    fun setSelectedPosition(position: Int) {
+        selectedPosition = position
+        notifyDataSetChanged()
+    }
 
     override fun getCount(): Int = users.size
 
@@ -36,6 +48,9 @@ class UserListAdapter(private val context: Context, private val users: List<User
         } else {
             ivProfile.setImageResource(R.drawable.test_image_user)
         }
+
+        // Markeer het item als geselecteerd
+        view.isActivated = position == selectedPosition
 
         return view
     }

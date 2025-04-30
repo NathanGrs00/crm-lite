@@ -1,10 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="15dp"
-    android:layout_marginBottom="50dp"
-    android:background="@drawable/bg_infobox_label"
-
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_listitem_selector"
     android:orientation="horizontal"
     android:padding="16dp">
 
@@ -12,6 +12,7 @@
         android:id="@+id/iv_profile_picture"
         android:layout_width="50dp"
         android:layout_height="50dp"
+        android:contentDescription="@string/description_profile_image"
         android:scaleType="centerCrop"
         android:src="@drawable/test_image_user" />
 
@@ -21,11 +22,9 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical"
         android:layout_marginStart="16dp"
-        android:layout_marginBottom="8dp"
         android:layout_weight="1"
-        android:contentDescription="@string/description_profile_image"
         android:padding="8dp"
         android:text="@string/placeholder_username"
         android:textColor="@color/primary_white"
-        android:textSize="24sp" />
+        android:textSize="16sp" />
 </LinearLayout>
