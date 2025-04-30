@@ -1,0 +1,110 @@
+package com.nmj_enterprise.crm_lite.ui.products
+
+import android.os.Bundle
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.nmj_enterprise.crm_lite.databinding.ActivityProductEditBinding
+import com.nmj_enterprise.crm_lite.model.Product
+import com.nmj_enterprise.crm_lite.repository.ProductRepository
+
+
+class ProductEditActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityProductEditBinding
+    private var currentProduct: Product? = null
+    private val productRepository = ProductRepository()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityProductEditBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+
+        val productId = intent.getStringExtra("product_id")
+
+        if (productId != null) {
+            // Editing existing product
+            loadProduct(productId)
+        } else {
+            // Creating new product
+            currentProduct = Product()
+        }
+
+        binding.ivBackButton.setOnClickListener {
+            finish()
+        }
+
+        binding.ivSave.setOnClickListener {
+            saveProduct()
+        }
+
+        binding.btnDelete.setOnClickListener {
+            if (productId != null) {
+                deleteProduct(productId)
+            }
+        }
+    }
+
+    private fun loadProduct(productId: String) {
+        productRepository.getProductById(productId) { result ->
+            result.onSuccess { product ->
+                currentProduct = product
+                binding.etProductName.setText(product.name)
+                binding.etProductPrice.setText(product.price.toString())
+                binding.etDescriptionInfo.setText(product.description)
+            }.onFailure { exception ->
+                Toast.makeText(this, "Error loading product: ${exception.message}", Toast.LENGTH_SHORT).show()
+                finish()
+            }
+        }
+    }
+
+    private fun saveProduct() {
+        val name = binding.etProductName.text.toString()
+        val price = binding.etProductPrice.text.toString().toDoubleOrNull() ?: 0.0
+        val description = binding.etDescriptionInfo.text.toString()
+
+        if (name.isEmpty()) {
+            Toast.makeText(this, "Naam van het product kan niet leeg zijn", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        currentProduct?.let { product ->
+            product.name = name
+            product.price = price
+            product.description = description
+
+            if (product.id.isEmpty()) {
+                // New product
+                productRepository.addProduct(product) { result ->
+                    result.onSuccess {
+                        Toast.makeText(this, "Product toegevoegd", Toast.LENGTH_SHORT).show()
+                        finish()
+                    }.onFailure { exception ->
+                        Toast.makeText(this, "Error adding product: ${exception.message}", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            } else {
+                // Existing product
+                productRepository.updateProduct(product) { result ->
+                    result.onSuccess {
+                        Toast.makeText(this, "Product bijgewerkt", Toast.LENGTH_SHORT).show()
+                        finish()
+                    }.onFailure { exception ->
+                        Toast.makeText(this, "Error updating product: ${exception.message}", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        }
+    }
+
+    private fun deleteProduct(productId: String) {
+        productRepository.deleteProduct(productId) { result ->
+            result.onSuccess {
+                Toast.makeText(this, "Product verwijderd", Toast.LENGTH_SHORT).show()
+                finish()
+            }.onFailure { exception ->
+                Toast.makeText(this, "Error deleting product: ${exception.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+}

@@ -28,7 +28,7 @@
 
     <fragment
         android:id="@+id/navigation_product"
-        android:name="com.nmj_enterprise.crm_lite.ui.customers.ProductsFragment"
+        android:name="com.nmj_enterprise.crm_lite.ui.products.ProductsFragment"
         tools:layout="@layout/fragment_products"/>
 
 </navigation>
