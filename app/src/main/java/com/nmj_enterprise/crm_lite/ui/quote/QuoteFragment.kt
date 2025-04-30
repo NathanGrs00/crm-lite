@@ -1,38 +1,158 @@
 package com.nmj_enterprise.crm_lite.ui.quote
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
+import com.google.firebase.auth.FirebaseAuth
+import com.nmj_enterprise.crm_lite.controller.CustomerController
+import com.nmj_enterprise.crm_lite.controller.PdfController
+import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.databinding.FragmentQuoteBinding
+import com.nmj_enterprise.crm_lite.model.Product
+import com.nmj_enterprise.crm_lite.model.Quote
+import com.nmj_enterprise.crm_lite.repository.UserRepository
 
 class QuoteFragment : Fragment() {
 
     private var _binding: FragmentQuoteBinding? = null
-
-    // This property is only valid between onCreateView and
-    // onDestroyView.
-    private val binding get() = _binding!!
+    private val binding get() = _binding ?: throw IllegalStateException("Binding cannot be null")
+    private var selectedQuote: Quote? = null
+    private val quoteList = mutableListOf<Quote>()
+    private lateinit var adapter: QuoteAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val quoteViewModel =
-            ViewModelProvider(this).get(QuoteViewModel::class.java)
-
         _binding = FragmentQuoteBinding.inflate(inflater, container, false)
-        val root: View = binding.root
+        return binding.root
+    }
 
-        val textView: TextView = binding.textQuote
-        quoteViewModel.text.observe(viewLifecycleOwner) {
-            textView.text = it
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        initViews()
+        loadQuotes()
+    }
+
+    private fun initViews() {
+        binding.ivBackButton.setOnClickListener {
+            findNavController().navigateUp()
         }
-        return root
+
+        binding.btnQuoteCreate.setOnClickListener {
+            val intent = Intent(requireContext(), QuoteCreateActivity::class.java)
+            startActivity(intent)
+        }
+
+        binding.btnQuoteOpen.setOnClickListener {
+            selectedQuote?.let { quote ->
+                val userId = FirebaseAuth.getInstance().currentUser?.uid
+                if (userId == null) {
+                    Toast.makeText(requireContext(), "Geen gebruiker gevonden", Toast.LENGTH_SHORT)
+                        .show()
+                    return@let
+                }
+
+                val userRepository = UserRepository()
+                val customerController = CustomerController()
+
+                // Fetch the user
+                userRepository.getUserById(userId) { userResult ->
+                    userResult.onSuccess { user ->
+                        // Fetch the customer
+                        customerController.getCustomerById(quote.customerId) { customerResult ->
+                            customerResult.onSuccess { customer ->
+                                if (customer == null) {
+                                    Toast.makeText(
+                                        requireContext(),
+                                        "Geen klant gevonden",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                    return@onSuccess
+                                }
+
+                                // Generate and send the quote
+                                val pdfController = PdfController()
+                                val productMap =
+                                    mutableMapOf<String, Product>() // Populate this as needed
+                                pdfController.generateAndSendQuote(
+                                    requireContext(),
+                                    customer,
+                                    user,
+                                    quote,
+                                    productMap
+                                )
+                            }.onFailure { exception ->
+                                Toast.makeText(
+                                    requireContext(),
+                                    "Fout bij het ophalen van de klant: ${exception.message}",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        }
+                    }.onFailure { exception ->
+                        Toast.makeText(
+                            requireContext(),
+                            "Fout bij het ophalen van de gebruiker: ${exception.message}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            } ?: run {
+                Toast.makeText(requireContext(), "Selecteer eerst een offerte", Toast.LENGTH_SHORT)
+                    .show()
+            }
+        }
+    }
+
+    private fun loadQuotes() {
+        val userId = FirebaseAuth.getInstance().currentUser?.uid
+        if (userId == null) {
+            Toast.makeText(requireContext(), "Geen gebruiker gevonden", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val quoteController = QuoteController()
+        quoteController.getQuoteList(userId) { result ->
+            result.onSuccess { quotes ->
+                quoteList.clear()
+                quoteList.addAll(quotes)
+                adapter.notifyDataSetChanged()
+            }.onFailure { exception ->
+                Toast.makeText(
+                    requireContext(),
+                    "Fout bij het ophalen van offertes: ${exception.message}",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+
+        // Maak de adapter met quoteList
+        adapter = QuoteAdapter(requireContext(), quoteList) { quote ->
+            selectedQuote = quote
+        }
+        binding.lvQuotes.adapter = adapter
+    }
+
+    private fun openPdf(pdfUrl: String) {
+        val intent = Intent(Intent.ACTION_VIEW)
+        intent.setDataAndType(Uri.parse(pdfUrl), "application/pdf")
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+
+        val packageManager = requireContext().packageManager
+        if (intent.resolveActivity(packageManager) != null) {
+            startActivity(intent)
+        } else {
+            Toast.makeText(requireContext(), "Geen PDF-viewer gevonden. Installeer er een om dit bestand te openen.", Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun onDestroyView() {

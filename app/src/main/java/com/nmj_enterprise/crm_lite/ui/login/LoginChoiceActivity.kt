@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.service.PrivacyService
 import com.nmj_enterprise.crm_lite.ui.users.UserMutateActivity
 
 class LoginChoiceActivity : AppCompatActivity() {
@@ -16,14 +17,20 @@ class LoginChoiceActivity : AppCompatActivity() {
         val btnRegister = findViewById<Button>(R.id.btn_register)
 
         btnLogin.setOnClickListener {
-            // TODO: Start de LoginActivity
+            val intent = Intent(this, LoginActivity::class.java)
+            startActivity(intent)
         }
 
         btnRegister.setOnClickListener {
-            // Start de RegisterActivity
-            val intent = Intent(this, UserMutateActivity::class.java)
-            intent.putExtra("editMode", false)
-            startActivity(intent)
+            // Vraag de gebruiker om het privacybeleid te accepteren
+            val privacyService = PrivacyService(this)
+            privacyService.showPrivacyConfirmation {
+                // Start de RegisterActivity na acceptatie van het privacybeleid
+                val intent = Intent(this, UserMutateActivity::class.java)
+                // Zorg dat het een leeg formulier is.
+                intent.putExtra("editMode", false)
+                startActivity(intent)
+            }
         }
     }
 }

@@ -3,6 +3,7 @@ package com.nmj_enterprise.crm_lite.ui.quote
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.ImageView
 import android.widget.TextView
@@ -11,40 +12,53 @@ import com.nmj_enterprise.crm_lite.model.Quote
 
 class QuoteAdapter(
     private val context: Context,
-    private val quoteList: List<Quote>
+    private val quoteList: List<Quote>,
+    private val onQuoteSelected: (Quote?) -> Unit
 ) : BaseAdapter() {
-    override fun getCount(): Int {
-        return quoteList.size
-    }
+    private var selectedPosition = -1
 
-    override fun getItem(position: Int): Quote {
-        return quoteList[position]
-    }
+    override fun getCount(): Int = quoteList.size
+    override fun getItem(position: Int): Quote = quoteList[position]
+    override fun getItemId(position: Int): Long = position.toLong()
 
-    override fun getItemId(position: Int): Long {
-        return position.toLong()
-    }
-
-    // Hier kan je de weergave van de quotes aanpassen.
-    override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup?): View {
-        val view: View = convertView ?: LayoutInflater.from(context).inflate(R.layout.list_item_profile, parent, false)
-
-        val imageView: ImageView = view.findViewById(R.id.iv_doc_icon)
-        val titleView: TextView = view.findViewById(R.id.tv_doc_title)
+    override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
+        val view = convertView ?: LayoutInflater.from(context)
+            .inflate(R.layout.list_item_profile, parent, false)
 
         val quote = quoteList[position]
 
-        // Hier kan je de afbeelding aanpassen. Voor nu gebruiken we een standaard PDF icoon.
-        imageView.setImageResource(R.drawable.ic_pdf)
+        // Toon PDF icoon en bestandsnaam
+        view.findViewById<ImageView>(R.id.iv_doc_icon).setImageResource(R.drawable.ic_pdf)
+        view.findViewById<TextView>(R.id.tv_doc_title).text = getFileNameFromUrl(quote.id)
 
-        // Verander de naam naar de naam van het bestand.
-        titleView.text = getFileNameFromUrl(quote.pdf_url)
+        // Selectie weergeven
+        if (position == selectedPosition) {
+            view.setBackgroundResource(R.drawable.bg_listitem_selector)
+        } else {
+            view.setBackgroundResource(0)
+        }
+
+        // Klik listener voor selectie
+        view.setOnClickListener {
+            selectedPosition = if (position == selectedPosition) -1 else position // Deselecteer functie
+            notifyDataSetChanged()
+            onQuoteSelected(getSelectedQuote()) // Informeer de fragment over de (de)selectie
+        }
+        view.isActivated = position == selectedPosition
 
         return view
     }
+
+    private fun getFileNameFromUrl(url: String): String {
+        return url.ifEmpty { "Offerte" }
+    }
+
+    private fun getSelectedQuote(): Quote? {
+        return if (selectedPosition != -1) quoteList[selectedPosition] else null
+    }
+}
 
     // Functie om de naam van het bestand uit de URL te halen.
     private fun getFileNameFromUrl(url: String): String {
         return url.substringAfterLast("/")
     }
-}
