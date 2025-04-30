@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
+import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.databinding.FragmentProductsBinding
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.repository.ProductRepository
@@ -123,7 +124,11 @@ class ProductsFragment : Fragment() {
     }
 
     private fun loadProducts() {
-        val userId = "current_user_id" // Vervang door de daadwerkelijke user-ID
+        val userId = FirebaseAuth.getInstance().uid
+        if (userId == null) {
+            Toast.makeText(context, "Fout bij het ophalen van de gebruiker", Toast.LENGTH_SHORT).show()
+            return
+        }
         productRepository.getProductList(userId) { result ->
             result.onSuccess { products ->
                 originalProducts.clear()
