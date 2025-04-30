@@ -1,6 +1,7 @@
-package com.nmj_enterprise.crm_lite.ui.customers
+package com.nmj_enterprise.crm_lite.ui.products
 
 import ProductAdapter
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -45,8 +46,21 @@ class ProductsFragment : Fragment() {
             }
         })
 
-        binding.btnNewProduct.setOnClickListener {  }
-        binding.btnEdit.setOnClickListener {  }
+        binding.btnNewProduct.setOnClickListener {
+            val intent = Intent(requireContext(), ProductEditActivity::class.java)
+            startActivity(intent)
+        }
+
+        binding.btnEdit.setOnClickListener {
+            val selectedProduct = adapter.getSelectedProduct()
+            if (selectedProduct != null) {
+                val intent = Intent(requireContext(), ProductEditActivity::class.java)
+                intent.putExtra("product_id", selectedProduct.id)
+                startActivity(intent)
+            } else {
+                Toast.makeText(context, "Selecteer eerst een product", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun toggleSearchView() {

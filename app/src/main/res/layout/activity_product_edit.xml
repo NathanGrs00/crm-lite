@@ -80,7 +80,7 @@
             android:hint="@string/hint_product_name"
             android:minHeight="48dp"
             android:padding="7dp"
-            android:textColor="@color/white"
+            android:textColor="@color/primary_white"
             android:textSize="16sp" />
     </LinearLayout>
 
@@ -118,7 +118,7 @@
                 android:hint="@string/hint_product_price"
                 android:minHeight="48dp"
                 android:padding="7dp"
-                android:textColor="@color/white"
+                android:textColor="@color/primary_white"
                 android:textSize="16sp" />
         </LinearLayout>
 
@@ -144,7 +144,7 @@
             android:textSize="18sp" />
 
         <EditText
-            android:id="@+id/tv_description_info"
+            android:id="@+id/et_description_info"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@color/secondary_purple_light"
@@ -164,7 +164,7 @@
         android:layout_marginEnd="30dp"
         android:background="@color/primary_black"
         android:padding="10dp"
-        android:text="@string/buttontext_delete_product"
+        android:text="@string/icon_description_delete"
         app:cornerRadius="500dp" />
 
 </LinearLayout>

@@ -1,4 +1,4 @@
-package com.nmj_enterprise.crm_lite.ui.customers
+package com.nmj_enterprise.crm_lite.ui.products
 
 import android.os.Bundle
 import android.widget.Toast
@@ -17,6 +17,7 @@ class ProductEditActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityProductEditBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
 
         val productId = intent.getStringExtra("product_id")
 
@@ -49,7 +50,7 @@ class ProductEditActivity : AppCompatActivity() {
                 currentProduct = product
                 binding.etProductName.setText(product.name)
                 binding.etProductPrice.setText(product.price.toString())
-                binding.tvDescriptionInfo.setText(product.description)
+                binding.etDescriptionInfo.setText(product.description)
             }.onFailure { exception ->
                 Toast.makeText(this, "Error loading product: ${exception.message}", Toast.LENGTH_SHORT).show()
                 finish()
@@ -60,7 +61,7 @@ class ProductEditActivity : AppCompatActivity() {
     private fun saveProduct() {
         val name = binding.etProductName.text.toString()
         val price = binding.etProductPrice.text.toString().toDoubleOrNull() ?: 0.0
-        val description = binding.tvDescriptionInfo.text.toString()
+        val description = binding.etDescriptionInfo.text.toString()
 
         if (name.isEmpty()) {
             Toast.makeText(this, "Naam van het product kan niet leeg zijn", Toast.LENGTH_SHORT).show()

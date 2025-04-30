@@ -12,15 +12,21 @@
     <string name="title_profile">Profiel</string>
     <string name="title_documents">Documenten</string>
     <string name="title_notes">Notities</string>
+    <string name="title_products_list">Productenlijst</string>
 
     <string name="title_quote_number">Quote nummer</string>
     <string name="title_register">Registreren</string>
     <string name="title_login">Login</string>
+    <string name="title_product">Product</string>
+    <string name="title_description">Omschrijving</string>
 
     <string name="description_profile_button">Profile Icon</string>
     <string name="description_profile_image">Profile Picture</string>
     <string name="description_loading">De applicatie wordt geladen.</string>
     <string name="description_logo">Logo</string>
+    <string name="description_product_price">Prijs per stuk</string>
+    <string name="description_search_button">Search icon</string>
+
 
     <string name="description_save_button">Opslaan Icon</string>
     <string name="description_search">Search icon</string>
@@ -56,6 +62,7 @@
     <string name="description_email">info@crmlite.nl</string>
     <string name="description_phone">0612345678</string>
 
+
     <string name="placeholder_username">Gebruikersnaam</string>
     <string name="placeholder_email">Email</string>
     <string name="placeholder_phone">Telefoonnummer</string>
@@ -76,6 +83,7 @@
     <string name="placeholder_notes">Schrijf hier notities op…</string>
     <string name="placeholder_companyName">Bedrijfsnaam</string>
     <string name="placeholder_password">Wachtwoord</string>
+    <string name="placeholder_name">Naam</string>
 
     <string name="buttontext_savenotes">Notities opslaan</string>
     <string name="buttontext_newquote">Nieuwe offerte</string>
@@ -84,6 +92,9 @@
     <string name="buttontext_to_customerdetails">Contactgegevens</string>
     <string name="buttontext_login">Login</string>
     <string name="buttontext_contact">Neem contact op</string>
+    <string name="buttontext_new_product">Nieuw product</string>
+    <string name="buttontext_edit_product">Bewerken</string>
+
 
     <string name="document_icon">Document Icon</string>
 
@@ -93,6 +104,10 @@
     <string name="icon_description_delete">Verwijderen</string>
     <string name="icon_description_add">Toevoegen</string>
     <string name="icon_description_cancel">Annuleren</string>
+
+    <string name="hint_product_name">Naam </string>
+    <string name="hint_product_price">Prijs</string>
+    <string name="hint_product_description">Omschrijving</string>
 
     <string-array name="payment_methods">
         <item>Creditcard</item>

@@ -68,6 +68,11 @@
             android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
         </activity>
 
+        <activity android:name=".ui.products.ProductEditActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
+        </activity>
+
         <!-- De provider wordt gebruikt om bestanden te delen tussen apps -->
         <provider
             android:name="androidx.core.content.FileProvider"
