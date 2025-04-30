@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/primary_white" android:orientation="vertical" android:weightSum="10" tools:context=".ui.home.HomeFragment">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/primary_white"
+    android:orientation="vertical"
+    android:weightSum="12"
+    tools:context=".ui.home.HomeFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_header_background"
@@ -79,6 +87,7 @@
             android:layout_height="50dp"
             android:layout_marginTop="10dp"
             android:background="@drawable/bg_inputfield"
+            android:fontFamily="@font/montserrat"
             android:hint="@string/hint_product_name"
             android:padding="7dp"
             android:textColor="@color/primary_black"
@@ -118,6 +127,7 @@
                 android:layout_height="50dp"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/bg_inputfield"
+                android:fontFamily="@font/montserrat"
                 android:hint="@string/hint_product_price"
                 android:padding="7dp"
                 android:textColor="@color/primary_black"
@@ -125,6 +135,45 @@
                 android:textSize="16sp" />
         </LinearLayout>
 
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ll_product_tax"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        android:layout_weight="1.5"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_product_tax"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/montserrat"
+            android:text="@string/hint_product_tax"
+            android:textColor="@color/primary_black"
+            android:textSize="18sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/et_product_tax"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_inputfield"
+                android:fontFamily="@font/montserrat"
+                android:hint="@string/hint_product_tax"
+                android:padding="7dp"
+                android:textColor="@color/primary_black"
+                android:textColorHint="@color/primary_black"
+                android:textSize="16sp" />
+        </LinearLayout>
     </LinearLayout>
 
     <LinearLayout
@@ -151,6 +200,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@drawable/bg_inputfield"
+            android:fontFamily="@font/montserrat"
             android:gravity="start"
             android:hint="@string/hint_product_description"
             android:padding="7dp"

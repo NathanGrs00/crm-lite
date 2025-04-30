@@ -51,6 +51,7 @@ class ProductEditActivity : AppCompatActivity() {
                 currentProduct = product
                 binding.etProductName.setText(product.name)
                 binding.etProductPrice.setText(product.price.toString())
+                binding.etProductTax.setText(product.tax.toString())
                 binding.etDescriptionInfo.setText(product.description)
             }.onFailure { exception ->
                 Toast.makeText(this, "Er is iets misgegaan bij het ophalen van het product: ${exception.message}", Toast.LENGTH_SHORT).show()
@@ -63,6 +64,8 @@ class ProductEditActivity : AppCompatActivity() {
         val name = binding.etProductName.text.toString()
         val price = binding.etProductPrice.text.toString().toDoubleOrNull() ?: 0.0
         val description = binding.etDescriptionInfo.text.toString()
+        val taxString = binding.etProductTax.text.toString()
+        val taxDouble = taxString.toDoubleOrNull() ?: 0.0
 
         val userId = FirebaseAuth.getInstance().uid
 
@@ -79,12 +82,12 @@ class ProductEditActivity : AppCompatActivity() {
             product.name = name
             product.price = price
             product.description = description
+            product.tax = taxDouble
             println(product)
 
             if (product.id.isEmpty()) {
                 // Nieuw product aanmaken
-                // TODO: Vervang tax met een echte waarde
-                productController.addProduct(userId, name, description, price, 0.21) { result ->
+                productController.addProduct(userId, name, description, price, taxDouble) { result ->
                     result.onSuccess {
                         Toast.makeText(this, "Product toegevoegd", Toast.LENGTH_SHORT).show()
                         finish()
