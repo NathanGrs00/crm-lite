@@ -4,6 +4,8 @@ import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
 import com.nmj_enterprise.crm_lite.model.Product
 
+
+
 class ProductRepository {
     // Referentie naar de Firestore database instance
     private val fbDatabase = Firebase.firestore
@@ -25,7 +27,6 @@ class ProductRepository {
             // Als het ophalen van de producten is mislukt
             .addOnFailureListener { exception ->
                 // Geef een foutmelding weer
-                println("Error getting documents: $exception")
                 callback(Result.failure(exception))
             }
     }

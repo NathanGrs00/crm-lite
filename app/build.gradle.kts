@@ -37,13 +37,27 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        dataBinding = true
     }
+
+    packaging {
+        resources {
+            excludes += setOf(
+                "META-INF/LICENSE-LGPL-3.txt",
+                "META-INF/LICENSE-LGPL-2.1.txt",
+                "META-INF/DEPENDENCIES",
+                "META-INF/LICENSE-W3C-TEST"
+            )
+        }
+    }
+
 }
 
 dependencies {
     implementation(platform("com.google.firebase:firebase-bom:33.12.0"))
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-auth")
+    implementation(libs.openhtmltopdf.pdfbox)
     implementation(libs.glide)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
@@ -54,6 +68,7 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.core.ktx)
+    implementation(libs.firebase.storage.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

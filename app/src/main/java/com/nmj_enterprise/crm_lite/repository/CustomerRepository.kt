@@ -19,7 +19,11 @@ class CustomerRepository {
             // Als het ophalen succesvol is,
             .addOnSuccessListener { result ->
                 // Dan worden de gegevens omgezet naar een lijst van Customer-objecten
-                val customerList = result.map { it.toObject(Customer::class.java) }
+                val customerList = result.map { document ->
+                    val customer = document.toObject(Customer::class.java)
+                    customer.id = document.id
+                    customer
+                }
                 // En wordt het resultaat teruggegeven via de callback
                 callback(Result.success(customerList))
             }
@@ -30,7 +34,7 @@ class CustomerRepository {
             }
     }
 
-    fun addCustomer(customer: Customer, callback: (Result<Customer>) -> Unit) {
+    fun addCustomer(customer: Customer, callback: (Result<Boolean>) -> Unit) {
         // Hier wordt de collectie "customer" opgevraagd
         fbDatabase.collection("customer")
             // Hier wordt de klant toegevoegd aan de collectie
@@ -39,7 +43,7 @@ class CustomerRepository {
             .addOnSuccessListener { result ->
                 // Dan wordt het resultaat teruggegeven via de callback
                 customer.id = result.id
-                callback(Result.success(customer))
+                callback(Result.success(true))
             }
             // Als er een fout optreedt, wordt het resultaat met de fout teruggegeven
             .addOnFailureListener { exception ->
@@ -87,6 +91,9 @@ class CustomerRepository {
     }
 
     fun getCustomerById(customerId: String, callback: (Result<Customer>) -> Unit) {
+        if (customerId.isEmpty()) {
+            throw IllegalArgumentException("Customer ID mag niet leeg zijn")
+        }
         // Hier wordt de collectie "customer" opgevraagd
         fbDatabase.collection("customer")
             // Hier wordt de klant opgehaald uit de collectie

@@ -21,13 +21,13 @@ class CustomersFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
+
     ): View {
         val customerViewModel =
             ViewModelProvider(this).get(CustomersViewModel::class.java)
 
         _binding = FragmentCustomersBinding.inflate(inflater, container, false)
         val root: View = binding.root
-
         val textView: TextView = binding.textCustomers
         customerViewModel.text.observe(viewLifecycleOwner) {
             textView.text = it

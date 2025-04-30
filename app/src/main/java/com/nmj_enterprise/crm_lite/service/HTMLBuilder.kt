@@ -4,6 +4,8 @@ import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.model.User
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 // Klasse om HTML-template te vullen voor offertes
 class HTMLBuilder {
@@ -22,7 +24,7 @@ class HTMLBuilder {
             val product = productMap[item.productId]
             // De benodigde informatie wordt berekend.
             val lineNet = item.unitPrice * item.quantity
-            val lineTax = lineNet * item.taxPercent
+            val lineTax = lineNet * (item.taxPercent / 100)
             val lineGross = lineNet + lineTax
             // De HTML code voor de productregel wordt gemaakt
             """
@@ -41,6 +43,9 @@ class HTMLBuilder {
         val subtotal = quote.lineItems.sumOf { it.unitPrice * it.quantity }
         val totalTax = quote.lineItems.sumOf { it.unitPrice * it.quantity * it.taxPercent }
         val total = subtotal + totalTax
+
+        val dateFormatter = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+        val formattedDate = dateFormatter.format(quote.createdDate.toDate())
 
         // Hier wordt de HTML code voor de offerte gemaakt, de variabelen worden ingevuld met de gegevens van de offerte, klant en gebruiker
         return """
@@ -95,8 +100,8 @@ class HTMLBuilder {
                     <p>
                         Klantnummer: ${customer.id} <br>
                         Offertenummer: ${quote.id} <br>
-                        Offertedatum: ${quote.createdDate}
-                    </p><br><br>
+                        Offertedatum: $formattedDate
+                    </p><br><br><br><br><br><br>
                     <p>
                         <strong>Geachte heer / mevrouw</strong><br><br>
                         Naar aanleiding van uw verzoek, stuur ik u hierbij graag een zakelijk voorstel.

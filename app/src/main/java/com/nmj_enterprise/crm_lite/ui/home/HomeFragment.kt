@@ -9,9 +9,11 @@ import android.widget.Button
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.ui.users.UserProfileActivity
 import com.nmj_enterprise.crm_lite.databinding.FragmentHomeBinding
+import com.nmj_enterprise.crm_lite.ui.login.LoginChoiceActivity
 
 // Toont de homepagina van de app. In deze pagina kunnen gebruikers navigeren naar de verschillende
 // pagina's van de app. De pagina bevat ook een profielknop die de gebruiker naar zijn profielpagina
@@ -47,12 +49,20 @@ class HomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         // Referenties naar de knoppen in de xml file.
+        val ivLogOut = binding.ivLogOut
         val ivProfileIcon = binding.ivProfileButton
         val ivProfilePicture = binding.ivProfilePicture
 
         // Zet de afbeelding van de gebruiker in de imageview.
         //TODO: Vervang met de echte afbeelding van de gebruiker.
         ivProfilePicture.setImageDrawable(ResourcesCompat.getDrawable(resources, R.drawable.test_image_user, null))
+
+        // Uitlogknop.
+        ivLogOut.setOnClickListener{
+            FirebaseAuth.getInstance().signOut()
+            val sendTo = Intent(context, LoginChoiceActivity::class.java)
+            startActivity(sendTo)
+        }
 
         // Roep de functie aan om te navigeren naar de profielpagina.
         ivProfileIcon.setOnClickListener{
