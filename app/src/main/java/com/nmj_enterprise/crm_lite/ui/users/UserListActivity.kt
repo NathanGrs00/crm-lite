@@ -31,7 +31,7 @@ class UserListActivity : AppCompatActivity() {
 
     private fun initViews() {
         searchView = findViewById(R.id.sv_search_users)
-        searchButton = findViewById(R.id.iv_search_button3)
+        searchButton = findViewById(R.id.iv_user_photo)
         cancelButton = findViewById(R.id.iv_cancel_search)
         listView = findViewById(R.id.lv_user_list)
     }
