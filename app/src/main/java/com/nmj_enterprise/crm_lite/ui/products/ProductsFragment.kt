@@ -1,6 +1,5 @@
 package com.nmj_enterprise.crm_lite.ui.products
 
-import ProductAdapter
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -36,7 +35,13 @@ class ProductsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        adapter = ProductAdapter(requireContext(), mutableListOf())
+        adapter = ProductAdapter(requireContext(), mutableListOf()) { selectedProduct ->
+            if (selectedProduct != null) {
+                Toast.makeText(context, "Product geselecteerd: ${selectedProduct.name}", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(context, "Geen product geselecteerd", Toast.LENGTH_SHORT).show()
+            }
+        }
         binding.lvProducts.adapter = adapter
         loadProducts() // Laad alle producten initieel
         setupUiListeners()
