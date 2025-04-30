@@ -3,48 +3,75 @@ package com.nmj_enterprise.crm_lite.ui.products
 import ProductAdapter
 import android.content.Intent
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Toast
+import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
 import com.nmj_enterprise.crm_lite.databinding.FragmentProductsBinding
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.repository.ProductRepository
-import androidx.appcompat.widget.SearchView
-
+import java.util.Locale
 
 class ProductsFragment : Fragment() {
     private var _binding: FragmentProductsBinding? = null
     private val binding get() = _binding!!
     private val productRepository = ProductRepository()
     private lateinit var adapter: ProductAdapter
-    private var productList = mutableListOf<Product>()
+    private val originalProducts = mutableListOf<Product>()
+    private val displayedProducts = mutableListOf<Product>()
+    private var isSearchVisible = false
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentProductsBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        adapter = ProductAdapter(requireContext(), emptyList())
+        adapter = ProductAdapter(requireContext(), mutableListOf())
         binding.lvProducts.adapter = adapter
         loadProducts() // Laad alle producten initieel
+        setupUiListeners()
+    }
 
-        // **Zoekknop klikhandler**
-        binding.ivSearch.setOnClickListener {
-            toggleSearchView() // Toon/verberg SearchView bij klik
+    private fun setupUiListeners() {
+        // Terugknop functionaliteit
+        binding.ivBackButton.setOnClickListener {
+            if (isSearchVisible) {
+                resetSearchState()
+            } else {
+                parentFragmentManager.popBackStack()
+            }
         }
 
-        // SearchView-logica
-        binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
-            override fun onQueryTextSubmit(query: String): Boolean {
-                searchProducts(query)
-                return true
-            }
+        // Zoekknop functionaliteit
+        binding.ivSearchButton2.setOnClickListener {
+            showSearchView()
+        }
 
-            override fun onQueryTextChange(newText: String): Boolean {
-                if (newText.isEmpty()) {
-                    loadProducts() // Herlaad alle producten bij lege zoekopdracht
-                }
+        // Functionaliteit van de zoekbalk
+        binding.svSearchProducts.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
                 return false
             }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                filterProducts(newText)
+                return true
+            }
         })
+
+        binding.svSearchProducts.setOnCloseListener {
+            resetSearchState()
+            true
+        }
 
         binding.btnNewProduct.setOnClickListener {
             val intent = Intent(requireContext(), ProductEditActivity::class.java)
@@ -63,52 +90,57 @@ class ProductsFragment : Fragment() {
         }
     }
 
-    private fun toggleSearchView() {
-        if (binding.searchView.visibility == View.VISIBLE) {
-            binding.searchView.visibility = View.GONE
-            binding.searchView.setQuery("", false) // Reset zoekopdracht
-            loadProducts() // Herlaad volledige lijst
-        } else {
-            binding.searchView.visibility = View.VISIBLE
-            binding.searchView.requestFocus() // Focus op de SearchView
-        }
+    // Maak zoekbalk zichtbaar en focus erop
+    private fun showSearchView() {
+        binding.svSearchProducts.visibility = View.VISIBLE
+        binding.svSearchProducts.requestFocus()
+        isSearchVisible = true
+        binding.ivSearchButton2.visibility = View.GONE // Verberg de zoekknop bij klikken erop
     }
 
-    private fun searchProducts(query: String) {
-        val userId = "current_user_id" // Vervang door echte user-ID
-        productRepository.getProductByName(query, userId) { result ->
-            result.onSuccess { products ->
-                if (products.isNotEmpty()) {
-                    adapter.clear()
-                    adapter.addAll(products)
-                    adapter.notifyDataSetChanged()
-                } else {
-                    Toast.makeText(context, "Geen producten gevonden", Toast.LENGTH_SHORT).show()
-                }
-            }.onFailure { exception ->
-                Toast.makeText(context, "Fout bij zoeken: ${exception.message}", Toast.LENGTH_SHORT).show()
+    // Verberg zoekveld en herstel de lijst
+    private fun resetSearchState() {
+        binding.svSearchProducts.setQuery("", false)
+        binding.svSearchProducts.visibility = View.GONE
+        binding.svSearchProducts.clearFocus()
+        isSearchVisible = false
+        binding.ivSearchButton2.visibility = View.VISIBLE // Toon de zoekknop weer
+        adapter.updateList(originalProducts) // Gebruik updateList om de lijst te herstellen
+    }
+
+    private fun filterProducts(query: String?) {
+        val searchQuery = query?.trim() ?: ""
+
+        val filteredList = if (searchQuery.isEmpty()) {
+            originalProducts
+        } else {
+            val lowerCaseQuery = searchQuery.lowercase(Locale.ROOT)
+            originalProducts.filter { product ->
+                product.name.lowercase(Locale.ROOT).contains(lowerCaseQuery)
             }
         }
+        adapter.updateList(filteredList) // Gebruik updateList om de gefilterde lijst weer te geven
     }
 
     private fun loadProducts() {
-        val userId = "current_user_id" // Vervang door echte user-ID
+        val userId = "current_user_id" // Vervang door de daadwerkelijke user-ID
         productRepository.getProductList(userId) { result ->
             result.onSuccess { products ->
-                productList.clear()
-                productList.addAll(products)
-                adapter.clear()
-                adapter.addAll(productList)
-                adapter.notifyDataSetChanged()
+                originalProducts.clear()
+                originalProducts.addAll(products)
+                displayedProducts.clear()
+                displayedProducts.addAll(originalProducts)
+                adapter.updateList(originalProducts) // Gebruik updateList om de initiële lijst te laden
             }.onFailure { exception ->
-                Toast.makeText(context, "Fout bij laden: ${exception.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "Fout bij het laden van producten: ${exception.message}", Toast.LENGTH_SHORT).show()
             }
         }
     }
 
-
-
-
+    override fun onResume() {
+        super.onResume()
+        loadProducts() // Herlaad de producten wanneer het fragment wordt hervat
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()

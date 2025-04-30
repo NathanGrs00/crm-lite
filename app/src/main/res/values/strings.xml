@@ -26,7 +26,7 @@
     <string name="description_logo">Logo</string>
     <string name="description_product_price">Prijs per stuk</string>
     <string name="description_search_button">Search icon</string>
-
+    <string name="description_search_bar">Zoekbalk</string>
 
     <string name="description_save_button">Opslaan Icon</string>
     <string name="description_search">Search icon</string>
@@ -95,9 +95,7 @@
     <string name="buttontext_new_product">Nieuw product</string>
     <string name="buttontext_edit_product">Bewerken</string>
 
-
     <string name="document_icon">Document Icon</string>
-
     <string name="icon_description">Icoon</string>
     <string name="icon_description_save">Opslaan</string>
     <string name="icon_description_edit">Bewerken</string>
@@ -108,6 +106,7 @@
     <string name="hint_product_name">Naam </string>
     <string name="hint_product_price">Prijs</string>
     <string name="hint_product_description">Omschrijving</string>
+
 
     <string-array name="payment_methods">
         <item>Creditcard</item>

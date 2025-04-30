@@ -10,8 +10,14 @@ import com.nmj_enterprise.crm_lite.model.Product
 
 class ProductAdapter(
     private val ctx: Context,
-    products: List<Product>
+    private var products: MutableList<Product>
 ) : ArrayAdapter<Product>(ctx, R.layout.item_product, products) {
+
+    fun updateList(newProducts: List<Product>) {
+        products.clear()
+        products.addAll(newProducts)
+        notifyDataSetChanged()
+    }
 
     private var selectedPosition: Int = -1
 

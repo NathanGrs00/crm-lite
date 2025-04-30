@@ -33,7 +33,7 @@
             app:layout_constraintVertical_bias="0.556" />
 
         <ImageView
-            android:id="@+id/iv_search"
+            android:id="@+id/iv_search_button2"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:contentDescription="@string/description_search_button"
@@ -59,15 +59,20 @@
             app:layout_constraintVertical_bias="0.382" />
 
         <androidx.appcompat.widget.SearchView
-            android:id="@+id/searchView"
+            android:id="@+id/sv_search_products"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:iconifiedByDefault="false"
-            android:queryHint="Zoek op productnaam..."
+            android:layout_height="40dp"
+            android:hint="@string/description_search_bar"
             android:visibility="gone"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:iconifiedByDefault="false"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/iv_search" />
+            app:layout_constraintEnd_toStartOf="@+id/iv_search_button2"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintTop_toTopOf="@+id/iv_search_button2"
+            app:layout_constraintVertical_bias="1.0"
+            android:textIsSelectable="false"
+            />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -122,8 +127,8 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_gravity="center"
-        android:layout_marginTop="30dp"
-        android:layout_weight="1.5"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1"
         android:gravity="center"
         android:orientation="horizontal">
 
@@ -156,10 +161,5 @@
 
     </LinearLayout>
 
-    <View
-        android:id="@+id/filler_products"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
 
 </LinearLayout>
