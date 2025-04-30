@@ -58,9 +58,10 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginStart="20dp"
-        android:layout_marginEnd="30dp"
+        android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:layout_weight="1.5"
+        android:gravity="center_vertical"
         android:orientation="vertical">
 
         <TextView
@@ -75,12 +76,13 @@
         <EditText
             android:id="@+id/et_product_name"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/secondary_purple_light"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_inputfield"
             android:hint="@string/hint_product_name"
-            android:minHeight="48dp"
             android:padding="7dp"
-            android:textColor="@color/primary_white"
+            android:textColor="@color/primary_black"
+            android:textColorHint="@color/primary_black"
             android:textSize="16sp" />
     </LinearLayout>
 
@@ -89,9 +91,10 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginStart="20dp"
-        android:layout_marginEnd="30dp"
+        android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:layout_weight="1.5"
+        android:gravity="center_vertical"
         android:orientation="vertical">
 
         <TextView
@@ -112,13 +115,13 @@
             <EditText
                 android:id="@+id/et_product_price"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="50dp"
                 android:layout_marginTop="10dp"
-                android:background="@color/secondary_purple_light"
+                android:background="@drawable/bg_inputfield"
                 android:hint="@string/hint_product_price"
-                android:minHeight="48dp"
                 android:padding="7dp"
-                android:textColor="@color/primary_white"
+                android:textColor="@color/primary_black"
+                android:textColorHint="@color/primary_black"
                 android:textSize="16sp" />
         </LinearLayout>
 
@@ -129,9 +132,9 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginStart="20dp"
-        android:layout_marginEnd="30dp"
+        android:layout_marginEnd="20dp"
         android:layout_marginBottom="30dp"
-        android:layout_weight="4"
+        android:layout_weight="3"
         android:orientation="vertical">
 
         <TextView
@@ -147,24 +150,30 @@
             android:id="@+id/et_description_info"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/secondary_purple_light"
+            android:background="@drawable/bg_inputfield"
             android:gravity="start"
             android:hint="@string/hint_product_description"
             android:padding="7dp"
-            android:textColor="@color/primary_white"
+            android:textColor="@color/primary_black"
+            android:textColorHint="@color/primary_black"
             android:textSize="16sp" />
 
     </LinearLayout>
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btn_delete"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:layout_marginStart="20dp"
-        android:layout_marginEnd="30dp"
-        android:background="@color/primary_black"
+        android:layout_marginEnd="20dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_button_purple"
+        android:backgroundTint="@color/primary_black"
+        android:fontFamily="@font/montserrat_bold"
         android:padding="10dp"
         android:text="@string/icon_description_delete"
-        app:cornerRadius="500dp" />
+        android:textAllCaps="false"
+        android:textColor="@color/primary_white"
+        android:textSize="16sp" />
 
 </LinearLayout>
