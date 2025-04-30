@@ -18,14 +18,18 @@ import com.bumptech.glide.Glide
 import com.google.firebase.Timestamp
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.CustomerController
+import com.nmj_enterprise.crm_lite.controller.QuoteController
+import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.Document
-import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.model.QuoteLine
 import com.nmj_enterprise.crm_lite.ui.documents.DocumentAdapter
 import com.nmj_enterprise.crm_lite.ui.quote.QuoteAdapter
+import com.nmj_enterprise.crm_lite.ui.quote.QuoteCreateActivity
 
 class CustomerProfileActivity : AppCompatActivity() {
+    private var customer: Customer? = null
+
     override fun onCreate( savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_customer_profile)
@@ -33,34 +37,23 @@ class CustomerProfileActivity : AppCompatActivity() {
         // Roept customerController aan om functies te gebruiken.
         val customerController = CustomerController()
         // Haal de klantId op uit de intent.
-        // TODO: Haal commentaar weg als customerId uit de intent is gehaald.
-        // val customerId = intent.getStringExtra("customerId")!!
-        val customerId = "1" // TODO: Haal deze regel weg als customerId uit de intent is gehaald.
+        val customerId = intent.getStringExtra("customerId")!!
         // Haal de klant op uit de database.
-        val customerResult = customerController.getCustomerById(customerId)
-        val customer = customerResult.getOrNull()
-
-        val tvCustomerName = findViewById<TextView>(R.id.tv_customerprofile_name)
-        tvCustomerName.text = customer?.fullName
-
-        // Laadt de profielfoto van de klant in de ImageView.
-        val ivProfilePicture = findViewById<ImageView>(R.id.iv_profile_picture)
-
-        if (customer != null) {
-            if (customer.logoUrl.isNotBlank()){
-                Glide.with(this)
-                    .load(customer.logoUrl)
-                    .placeholder(R.drawable.test_image_user)
-                    .error(R.drawable.test_image_user)
-                    .into(ivProfilePicture)
-            } else {
-                ivProfilePicture.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.test_image_user))
+        customerController.getCustomerById(customerId) { result ->
+            result.onSuccess { fetchedCustomer ->
+                if (fetchedCustomer != null) {
+                    customer = fetchedCustomer
+                    loadCustomerData()
+                } else {
+                    // De klant is niet gevonden, geef een foutmelding weer.
+                    Toast.makeText(this, "Klant niet gevonden", Toast.LENGTH_SHORT).show()
+                    finish()
+                }
+            }.onFailure {
+                Toast.makeText(this, "Fout bij het ophalen van klantgegevens", Toast.LENGTH_SHORT).show()
+                finish()
             }
-        } else {
-            Toast.makeText(this, "Customer not found", Toast.LENGTH_SHORT).show()
-            finish()
         }
-
 
         val btnCustomerDetails = findViewById<Button>(R.id.btn_customerdetails)
         btnCustomerDetails.setOnClickListener {
@@ -107,61 +100,56 @@ class CustomerProfileActivity : AppCompatActivity() {
         // --- ListView voor offertes ---
         // Zorgen dat de listview de juiste data heeft, maakt gebruik van de QuoteAdapter.
         val lvQuotes: ListView = findViewById(R.id.lv_quotes)
-        // TODO: Haal commentaar weg als quoteController is geïmplementeerd
-        // quoteController.getQuoteList(customerId)
-        val quotesList = listOf(
-            //TODO: Wijzig naar dynamische lijst van alle offertes van een klant.
-            Quote(
-                "1",
-                "2",
-                "5",
-                "Standaard",
-                Timestamp.now(),
-                Timestamp.now(),
-                listOf(QuoteLine("1", 2, 30.00, 21.00)),
-                25.00,
-                50.00,
-                "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"
-            ),
-            Quote(
-                "1",
-                "2",
-                "5",
-                "Standaard",
-                Timestamp.now(),
-                Timestamp.now(),
-                listOf(QuoteLine("1", 2, 30.00, 21.00)),
-                25.00,
-                50.00,
-                "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"
-            )
-        )
-
-        // Zet de adapter van de listview naar de QuoteAdapter.
-        val quoteAdapter = QuoteAdapter(this, quotesList) { quote ->
-            if (quote != null) {
-                println("Quote selected: ${quote.id}")
+        val quoteController = QuoteController()
+        quoteController.getQuoteList(customerId) { result ->
+            result.onSuccess { quotes ->
+                val quoteAdapter = QuoteAdapter(this, quotes) { quote ->
+                    if (quote != null) {
+                        println("Quote selected: ${quote.id}")
+                    }
+                }
+                lvQuotes.adapter = quoteAdapter
+            }.onFailure {
+                Toast.makeText(this, "Fout bij het ophalen van offertes", Toast.LENGTH_SHORT).show()
             }
         }
-        lvQuotes.adapter = quoteAdapter
 
         val btnNewQuote = findViewById<Button>(R.id.btn_quote_new)
         btnNewQuote.setOnClickListener {
-            //TODO: Verzend naar scherm om een nieuwe offerte aan te maken.
+            val intent = Intent(this, QuoteCreateActivity::class.java)
+            intent.putExtra("customerId", customerId)
+            startActivity(intent)
         }
+    }
 
-        // --- Notitieveld ---
+    private fun loadCustomerData() {
+        val tvCustomerName = findViewById<TextView>(R.id.tv_customerprofile_name)
+        // Laadt de profielfoto van de klant in de ImageView.
+        val ivProfilePicture = findViewById<ImageView>(R.id.iv_profile_picture)
         val notes = findViewById<EditText>(R.id.et_notesfield)
-        if (customer != null) {
-            notes.setText(customer.notes)
-        }
+
+
+        tvCustomerName.text = customer?.fullName
+        // --- Notitieveld ---
+        notes.setText(customer?.notes)
         notes.movementMethod = ScrollingMovementMethod()
 
-        // Listener om te voorkomen dat de scroll van de EditText wordt geblokkeerd.
+
+        if (customer?.logoUrl?.isNotBlank() == true) {
+            Glide.with(this)
+                .load(customer?.logoUrl)
+                .placeholder(R.drawable.test_image_user)
+                .error(R.drawable.test_image_user)
+                .into(ivProfilePicture)
+            } else {
+                ivProfilePicture.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.test_image_user))
+            }
+        setupNotesScrolling(notes)
+    }
+
+    private fun setupNotesScrolling(notes: EditText) {
         notes.setOnTouchListener { v, event ->
-            // Voorkom dan dat de parent view de touch event gebruikt.
             v.parent.requestDisallowInterceptTouchEvent(true)
-            // Als de actie stopt, dan kan de parent weer de touch event gebruiken.
             if (event.action == MotionEvent.ACTION_UP) {
                 v.parent.requestDisallowInterceptTouchEvent(false)
                 v.performClick()

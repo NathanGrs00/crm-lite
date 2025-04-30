@@ -131,16 +131,14 @@ class CustomerMutateActivity : AppCompatActivity(){
                 logoUrl = logoUrl
             )
 
-            val result = customerController.updateCustomer(customer)
-            if (result.isSuccess) {
-                // Klantgegevens zijn succesvol opgeslagen.
-                Toast.makeText(this, "Klantgegevens zijn succesvol opgeslagen", Toast.LENGTH_SHORT).show()
-                finish()
-            } else {
-                // Fout bij het opslaan van klantgegevens.
-                val errorMessage = result.exceptionOrNull()?.message
-                // Toon een foutmelding aan de gebruiker.
-                Toast.makeText(this, "Fout bij het opslaan van klantgegevens: $errorMessage", Toast.LENGTH_SHORT).show()
+            customerController.updateCustomer(customer) { result ->
+                result.onSuccess {
+                    // Klantgegevens zijn succesvol opgeslagen.
+                    Toast.makeText(this, "Klantgegevens zijn succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                    finish()
+                }.onFailure {
+                    Toast.makeText(this, "Fout bij het opslaan van klantgegevens: ${it.message}", Toast.LENGTH_SHORT).show()
+                }
             }
         } else {
             val result = customerController.addCustomer(
@@ -157,16 +155,14 @@ class CustomerMutateActivity : AppCompatActivity(){
                 paymentMethod = paymentMethod,
                 notes = notes ?: "",
                 logoUrl = logoUrl
-            )
-            if (result.isSuccess) {
-                // Klantgegevens zijn succesvol opgeslagen.
-                Toast.makeText(this, "Klantgegevens zijn succesvol opgeslagen", Toast.LENGTH_SHORT).show()
-                finish()
-            } else {
-                // Fout bij het opslaan van klantgegevens.
-                val errorMessage = result.exceptionOrNull()?.message
-                // Toon een foutmelding aan de gebruiker.
-                Toast.makeText(this, "Fout bij het opslaan van klantgegevens: $errorMessage", Toast.LENGTH_SHORT).show()
+            ) { result ->
+                result.onSuccess {
+                    // Klantgegevens zijn succesvol opgeslagen.
+                    Toast.makeText(this, "Klantgegevens zijn succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                    finish()
+                }.onFailure { exception ->
+                    Toast.makeText(this, "Fout bij het opslaan van klantgegevens: ${exception.message}", Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
@@ -191,28 +187,32 @@ class CustomerMutateActivity : AppCompatActivity(){
     // Functie om klantgegevens op te halen.
     private fun fetchCustomerData(customerId: String) {
         val customerController = CustomerController()
-        val customerResult = customerController.getCustomerById(customerId)
-        val customer = customerResult.getOrNull()
-        if (customer != null) {
-            etName.setText(customer.fullName)
-            etPhone.setText(customer.phone)
-            etEmail.setText(customer.email)
-            etKVK.setText(customer.kvkNumber)
-            etAddress.setText(customer.street)
-            etHouseNumber.setText(customer.houseNumber)
-            etPostalCode.setText(customer.postalCode)
-            etPlace.setText(customer.place)
-            etCountry.setText(customer.country)
-            spPaymentMethod.setSelection(
-            resources.getStringArray(R.array.payment_methods).indexOf(customer.paymentMethod)
-            )
-            // Laad de afbeelding in de ImageView met Glide
-            Glide.with(this)
-                .load(customer.logoUrl)
-                .into(ivProfilePicture)
+        customerController.getCustomerById(customerId) { result ->
+            result.onSuccess { customer ->
+                if (customer != null) {
+                    etName.setText(customer.fullName)
+                    etPhone.setText(customer.phone)
+                    etEmail.setText(customer.email)
+                    etKVK.setText(customer.kvkNumber)
+                    etAddress.setText(customer.street)
+                    etHouseNumber.setText(customer.houseNumber)
+                    etPostalCode.setText(customer.postalCode)
+                    etPlace.setText(customer.place)
+                    etCountry.setText(customer.country)
+                    spPaymentMethod.setSelection(
+                        resources.getStringArray(R.array.payment_methods).indexOf(customer.paymentMethod)
+                    )
+                    // Laad de afbeelding in de ImageView met Glide
+                    Glide.with(this)
+                        .load(customer.logoUrl)
+                        .into(ivProfilePicture)
 
-            userId = customer.userId
-            notes = customer.notes
+                    userId = customer.userId
+                    notes = customer.notes
+            }
+        }.onFailure {
+            Toast.makeText(this, "Fout bij het ophalen van klantgegevens: ${it.message}", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 

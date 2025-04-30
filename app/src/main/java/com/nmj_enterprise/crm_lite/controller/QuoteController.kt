@@ -12,6 +12,7 @@ class QuoteController {
     fun getQuoteList(userId: String,
                      callback: (Result<List<Quote>>) -> Unit) {
         quoteRepository.getQuoteList(userId, callback)
+
     }
 
     fun getQuoteListByCustomerId(userId: String,

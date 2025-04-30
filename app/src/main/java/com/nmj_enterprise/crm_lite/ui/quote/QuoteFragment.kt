@@ -7,14 +7,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.activity.result.ActivityResultLauncher
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.google.firebase.Timestamp
+import com.google.firebase.auth.FirebaseAuth
+import com.nmj_enterprise.crm_lite.controller.CustomerController
+import com.nmj_enterprise.crm_lite.controller.PdfController
+import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.databinding.FragmentQuoteBinding
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
-import java.util.Date
+import com.nmj_enterprise.crm_lite.repository.UserRepository
 
 class QuoteFragment : Fragment() {
 
@@ -36,9 +38,8 @@ class QuoteFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-
         initViews()
-        loadDummyQuotes()
+        loadQuotes()
     }
 
     private fun initViews() {
@@ -53,64 +54,86 @@ class QuoteFragment : Fragment() {
 
         binding.btnQuoteOpen.setOnClickListener {
             selectedQuote?.let { quote ->
-                openPdf(quote.pdf_url)
+                val userId = FirebaseAuth.getInstance().currentUser?.uid
+                if (userId == null) {
+                    Toast.makeText(requireContext(), "Geen gebruiker gevonden", Toast.LENGTH_SHORT)
+                        .show()
+                    return@let
+                }
+
+                val userRepository = UserRepository()
+                val customerController = CustomerController()
+
+                // Fetch the user
+                userRepository.getUserById(userId) { userResult ->
+                    userResult.onSuccess { user ->
+                        // Fetch the customer
+                        customerController.getCustomerById(quote.customerId) { customerResult ->
+                            customerResult.onSuccess { customer ->
+                                if (customer == null) {
+                                    Toast.makeText(
+                                        requireContext(),
+                                        "Geen klant gevonden",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                    return@onSuccess
+                                }
+
+                                // Generate and send the quote
+                                val pdfController = PdfController()
+                                val productMap =
+                                    mutableMapOf<String, Product>() // Populate this as needed
+                                pdfController.generateAndSendQuote(
+                                    requireContext(),
+                                    customer,
+                                    user,
+                                    quote,
+                                    productMap
+                                )
+                            }.onFailure { exception ->
+                                Toast.makeText(
+                                    requireContext(),
+                                    "Fout bij het ophalen van de klant: ${exception.message}",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        }
+                    }.onFailure { exception ->
+                        Toast.makeText(
+                            requireContext(),
+                            "Fout bij het ophalen van de gebruiker: ${exception.message}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
             } ?: run {
-                Toast.makeText(requireContext(), "Selecteer eerst een offerte", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Selecteer eerst een offerte", Toast.LENGTH_SHORT)
+                    .show()
             }
         }
     }
 
-    private fun loadDummyQuotes() {
-        val dummyQuotes = listOf(
-            Quote(
-                id = "1",
-                userId = "user1",
-                customerId = "customerA",
-                template = "Standaard",
-                createdDate = Timestamp(Date()),
-                expirationDate = Timestamp(Date(System.currentTimeMillis() + (7 * 24 * 60 * 60 * 1000))),
-                products = listOf(
-                    Product(name = "Product X", price = 19.99),
-                    Product(name = "Service Y", price = 49.50)
-                ),
-                subtotal = 69.49,
-                total = 84.08,
-                pdf_url = "https://example.com/quote1.pdf"
-            ),
-            Quote(
-                id = "2",
-                userId = "user2",
-                customerId = "customerB",
-                template = "Uitgebreid",
-                createdDate = Timestamp(Date(System.currentTimeMillis() - (2 * 24 * 60 * 60 * 1000))),
-                expirationDate = Timestamp(Date(System.currentTimeMillis() + (14 * 24 * 60 * 60 * 1000))),
-                products = listOf(
-                    Product(name = "Item A", price = 99.00)
-                ),
-                subtotal = 99.00,
-                total = 119.79,
-                pdf_url = "https://example.com/quote2.pdf"
-            ),
-            Quote(
-                id = "3",
-                userId = "user1",
-                customerId = "customerC",
-                template = "Basis",
-                createdDate = Timestamp(Date()),
-                expirationDate = Timestamp(Date(System.currentTimeMillis() + (3 * 24 * 60 * 60 * 1000))),
-                products = listOf(
-                    Product(name = "Package Z", price = 125.00),
-                    Product(name = "Extra Option W", price = 25.00)
-                ),
-                subtotal = 150.00,
-                total = 181.50,
-                pdf_url = "https://example.com/quote3.pdf"
-            )
-        )
+    private fun loadQuotes() {
+        val userId = FirebaseAuth.getInstance().currentUser?.uid
+        if (userId == null) {
+            Toast.makeText(requireContext(), "Geen gebruiker gevonden", Toast.LENGTH_SHORT).show()
+            return
+        }
 
-        // Bewaar de dummyQuotes in quoteList
-        quoteList.clear()
-        quoteList.addAll(dummyQuotes)
+        val quoteController = QuoteController()
+        quoteController.getQuoteList(userId) { result ->
+            result.onSuccess { quotes ->
+                quoteList.clear()
+                quoteList.addAll(quotes)
+                adapter.notifyDataSetChanged()
+            }.onFailure { exception ->
+                Toast.makeText(
+                    requireContext(),
+                    "Fout bij het ophalen van offertes: ${exception.message}",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
 
         // Maak de adapter met quoteList
         adapter = QuoteAdapter(requireContext(), quoteList) { quote ->
@@ -118,15 +141,17 @@ class QuoteFragment : Fragment() {
         }
         binding.lvQuotes.adapter = adapter
     }
+
     private fun openPdf(pdfUrl: String) {
         val intent = Intent(Intent.ACTION_VIEW)
         intent.setDataAndType(Uri.parse(pdfUrl), "application/pdf")
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-        try {
+
+        val packageManager = requireContext().packageManager
+        if (intent.resolveActivity(packageManager) != null) {
             startActivity(intent)
-        } catch (e: Exception) {
-            Toast.makeText(requireContext(), "Kan PDF niet openen", Toast.LENGTH_SHORT).show()
-            e.printStackTrace()
+        } else {
+            Toast.makeText(requireContext(), "Geen PDF-viewer gevonden. Installeer er een om dit bestand te openen.", Toast.LENGTH_SHORT).show()
         }
     }
 

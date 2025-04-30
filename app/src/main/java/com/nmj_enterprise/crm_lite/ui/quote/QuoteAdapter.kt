@@ -29,7 +29,7 @@ class QuoteAdapter(
 
         // Toon PDF icoon en bestandsnaam
         view.findViewById<ImageView>(R.id.iv_doc_icon).setImageResource(R.drawable.ic_pdf)
-        view.findViewById<TextView>(R.id.tv_doc_title).text = getFileNameFromUrl(quote.pdf_url)
+        view.findViewById<TextView>(R.id.tv_doc_title).text = getFileNameFromUrl(quote.id)
 
         // Selectie weergeven
         if (position == selectedPosition) {
@@ -50,7 +50,7 @@ class QuoteAdapter(
     }
 
     private fun getFileNameFromUrl(url: String): String {
-        return url.substringAfterLast("/").ifEmpty { "Offerte_${System.currentTimeMillis()}" }
+        return url.ifEmpty { "Offerte" }
     }
 
     private fun getSelectedQuote(): Quote? {

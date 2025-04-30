@@ -18,8 +18,11 @@ class QuoteRepository {
             .get()
             // Als het ophalen van de offertes is gelukt
             .addOnSuccessListener { result ->
-                // Zet de resultaten om naar een lijst van Quote-objecten
-                val quoteList = result.map { it.toObject(Quote::class.java) }
+                val quoteList = result.map { document ->
+                    val quote = document.toObject(Quote::class.java)
+                    quote.id = document.id
+                    quote
+                }
                 // Geeft de lijst van offertes terug
                 callback(Result.success(quoteList))
             }

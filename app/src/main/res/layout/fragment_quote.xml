@@ -13,7 +13,7 @@
         android:id="@+id/cl_header_background"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_weight="1.5"
         android:background="@color/primary_blue">
 
         <ImageView
@@ -122,27 +122,35 @@
             android:orientation="horizontal"
             android:weightSum="2">
 
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btn_quote_create"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_button_purple"
+                android:fontFamily="@font/montserrat_bold"
+                android:maxLines="1"
                 android:padding="12dp"
                 android:text="@string/buttontext_newquote"
-                android:textSize="14sp"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_white"
+                android:textSize="16sp"
                 app:cardCornerRadius="500dp" />
 
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btn_quote_open"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="@drawable/bg_button_purple"
+                android:background="@drawable/bg_infobox"
+                android:fontFamily="@font/montserrat_bold"
+                android:maxLines="1"
                 android:padding="12dp"
                 android:text="@string/buttontext_open_quote"
-                android:textSize="14sp"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_white"
+                android:textSize="16sp"
                 app:cardCornerRadius="500dp" />
         </LinearLayout>
     </LinearLayout>
