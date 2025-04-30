@@ -20,7 +20,6 @@ class ProductEditActivity : AppCompatActivity() {
         binding = ActivityProductEditBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-
         val productId = intent.getStringExtra("product_id")
 
         if (productId != null) {
@@ -73,9 +72,14 @@ class ProductEditActivity : AppCompatActivity() {
         }
 
         currentProduct?.let { product ->
+            val productId = intent.getStringExtra("product_id")
+            if (productId != null) {
+                product.id = productId
+            }
             product.name = name
             product.price = price
             product.description = description
+            println(product)
 
             if (product.id.isEmpty()) {
                 // Nieuw product aanmaken
