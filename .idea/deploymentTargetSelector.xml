@@ -4,27 +4,15 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-
         <DropdownSelection timestamp="2025-04-30T15:59:41.068685800Z">
           <Target type="DEFAULT_BOOT">
             <handle>
               <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\mesut\.android\avd\Medium_Phone.avd" />
-
             </handle>
           </Target>
         </DropdownSelection>
         <DialogSelection />
-
       </SelectionState>
-
-      <SelectionState runConfigName="ProductEditActivity">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
-      <SelectionState runConfigName="ProductsActivity">
-        <option name="selectionMode" value="DROPDOWN" />
-
-      </SelectionState>
-
     </selectionStates>
   </component>
 </project>

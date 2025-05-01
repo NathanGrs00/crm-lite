@@ -7,14 +7,18 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.model.Customer
 
 class CustomerListAdapter(
     context: Context,
-    private val customers: MutableList<Customer>
+    private val customers: MutableList<Customer>,
+    private val onCustomerSelected: (Customer?) -> Unit
 ) : ArrayAdapter<Customer>(context, 0, customers) {
+
+    private var selectedPostition: Int = -1
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val view = convertView ?: LayoutInflater.from(context)
@@ -32,6 +36,23 @@ class CustomerListAdapter(
             .placeholder(R.drawable.test_image_user)
             .into(imageView)
 
+        val purpleColor = ContextCompat.getColor(context, R.color.secondary_purple_light)
+
+        if (position == selectedPostition) {
+            view.setBackgroundResource(R.drawable.selected_border)
+        } else
+            view.setBackgroundColor(purpleColor)
+
+        view.setOnClickListener{
+            selectedPostition = position
+            notifyDataSetChanged()
+            onCustomerSelected(getSelectedCustomer())
+        }
+
         return view
+    }
+
+    fun getSelectedCustomer(): Customer? {
+        return if (selectedPostition != -1) getItem(selectedPostition) else null
     }
 }
