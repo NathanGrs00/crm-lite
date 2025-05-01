@@ -1,5 +1,6 @@
 package com.nmj_enterprise.crm_lite.repository
 
+import android.util.Log
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
 import com.nmj_enterprise.crm_lite.model.Quote
@@ -46,8 +47,17 @@ class QuoteRepository {
             .get()
             // Als het ophalen van de offertes is gelukt
             .addOnSuccessListener { result ->
+                if (result.isEmpty) {
+                    Log.d("QuoteRepository", "No quotes found for userId: $userId and customerId: $customerId")
+                } else {
+                    Log.d("QuoteRepository", "Quotes found: ${result.documents}")
+                }
                 // Maakt een lijst aan en vult deze met de offertes
-                val quoteList = result.map { it.toObject(Quote::class.java) }
+                val quoteList = result.map { document ->
+                    val quote = document.toObject(Quote::class.java)
+                    quote.id = document.id
+                    quote
+                }
                 // Geeft de lijst van offertes terug
                 callback(Result.success(quoteList))
             }

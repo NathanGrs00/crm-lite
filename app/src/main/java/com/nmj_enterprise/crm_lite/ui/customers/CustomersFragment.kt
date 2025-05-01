@@ -1,5 +1,6 @@
 package com.nmj_enterprise.crm_lite.ui.customers
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -34,6 +35,17 @@ class CustomersFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        binding.btnSelectCustomer.setOnClickListener {
+            val selectedCustomer = adapter.getSelectedCustomer()
+            if (selectedCustomer != null) {
+                val intent = Intent(requireContext(), CustomerProfileActivity::class.java)
+                intent.putExtra("customerId", selectedCustomer.id)
+                startActivity(intent)
+            } else {
+                Toast.makeText(requireContext(), "Selecteer een klant", Toast.LENGTH_SHORT).show()
+            }
+        }
 
         val userId = FirebaseAuth.getInstance().uid ?: // Als er geen gebruiker is ingelogd, stop de uitvoering
             return

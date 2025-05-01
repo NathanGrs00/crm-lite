@@ -16,13 +16,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import com.bumptech.glide.Glide
 import com.google.firebase.Timestamp
+import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.Document
-import com.nmj_enterprise.crm_lite.model.Quote
-import com.nmj_enterprise.crm_lite.model.QuoteLine
 import com.nmj_enterprise.crm_lite.ui.documents.DocumentAdapter
 import com.nmj_enterprise.crm_lite.ui.quote.QuoteAdapter
 import com.nmj_enterprise.crm_lite.ui.quote.QuoteCreateActivity
@@ -33,6 +32,10 @@ class CustomerProfileActivity : AppCompatActivity() {
     override fun onCreate( savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_customer_profile)
+
+        val userId = FirebaseAuth.getInstance().uid
+            ?: // Als er geen gebruiker is ingelogd, stop de uitvoering
+            return
 
         // Roept customerController aan om functies te gebruiken.
         val customerController = CustomerController()
@@ -101,8 +104,11 @@ class CustomerProfileActivity : AppCompatActivity() {
         // Zorgen dat de listview de juiste data heeft, maakt gebruik van de QuoteAdapter.
         val lvQuotes: ListView = findViewById(R.id.lv_quotes)
         val quoteController = QuoteController()
-        quoteController.getQuoteList(customerId) { result ->
+        println(customerId)
+        println(userId)
+        quoteController.getQuoteListByCustomerId(userId, customerId) { result ->
             result.onSuccess { quotes ->
+                println(quotes)
                 val quoteAdapter = QuoteAdapter(this, quotes) { quote ->
                     if (quote != null) {
                         println("Quote selected: ${quote.id}")
@@ -119,6 +125,11 @@ class CustomerProfileActivity : AppCompatActivity() {
             val intent = Intent(this, QuoteCreateActivity::class.java)
             intent.putExtra("customerId", customerId)
             startActivity(intent)
+        }
+
+        val btnBack = findViewById<ImageView>(R.id.iv_back_button)
+        btnBack.setOnClickListener {
+            finish()
         }
     }
 
