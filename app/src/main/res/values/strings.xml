@@ -119,6 +119,7 @@
 
     <string name="hint_product_name">Naam </string>
     <string name="hint_product_price">Prijs</string>
+    <string name="hint_product_tax">BTW percentage</string>
     <string name="hint_product_description">Omschrijving</string>
 
 

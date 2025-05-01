@@ -7,7 +7,7 @@ class Product(
     var name: String = "", // Naam van het product.
     var description: String = "", // Omschrijving van het product.
     var price: Double = 0.0,  // Prijs en btw percentage, allebei in Double, om later mee te kunnen rekenen.
-    val tax: Double = 0.0) {
+    var tax: Double = 0.0) {
 
     override fun toString(): String {
         return "Product(id='$id', userId='$userId', name='$name', description='$description', price=$price, tax=$tax)"

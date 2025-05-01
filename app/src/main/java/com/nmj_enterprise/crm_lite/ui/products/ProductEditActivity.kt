@@ -3,6 +3,8 @@ package com.nmj_enterprise.crm_lite.ui.products
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
+import com.nmj_enterprise.crm_lite.controller.ProductController
 import com.nmj_enterprise.crm_lite.databinding.ActivityProductEditBinding
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.repository.ProductRepository
@@ -11,13 +13,12 @@ import com.nmj_enterprise.crm_lite.repository.ProductRepository
 class ProductEditActivity : AppCompatActivity() {
     private lateinit var binding: ActivityProductEditBinding
     private var currentProduct: Product? = null
-    private val productRepository = ProductRepository()
+    private val productController = ProductController()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityProductEditBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
 
         val productId = intent.getStringExtra("product_id")
 
@@ -45,14 +46,15 @@ class ProductEditActivity : AppCompatActivity() {
     }
 
     private fun loadProduct(productId: String) {
-        productRepository.getProductById(productId) { result ->
+        productController.getProductById(productId) { result ->
             result.onSuccess { product ->
                 currentProduct = product
                 binding.etProductName.setText(product.name)
                 binding.etProductPrice.setText(product.price.toString())
+                binding.etProductTax.setText(product.tax.toString())
                 binding.etDescriptionInfo.setText(product.description)
             }.onFailure { exception ->
-                Toast.makeText(this, "Error loading product: ${exception.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Er is iets misgegaan bij het ophalen van het product: ${exception.message}", Toast.LENGTH_SHORT).show()
                 finish()
             }
         }
@@ -62,35 +64,45 @@ class ProductEditActivity : AppCompatActivity() {
         val name = binding.etProductName.text.toString()
         val price = binding.etProductPrice.text.toString().toDoubleOrNull() ?: 0.0
         val description = binding.etDescriptionInfo.text.toString()
+        val taxString = binding.etProductTax.text.toString()
+        val taxDouble = taxString.toDoubleOrNull() ?: 0.0
 
-        if (name.isEmpty()) {
-            Toast.makeText(this, "Naam van het product kan niet leeg zijn", Toast.LENGTH_SHORT).show()
+        val userId = FirebaseAuth.getInstance().uid
+
+        if (userId == null) {
+            Toast.makeText(this, "Fout bij het ophalen van de gebruiker", Toast.LENGTH_SHORT).show()
             return
         }
 
         currentProduct?.let { product ->
+            val productId = intent.getStringExtra("product_id")
+            if (productId != null) {
+                product.id = productId
+            }
             product.name = name
             product.price = price
             product.description = description
+            product.tax = taxDouble
+            println(product)
 
             if (product.id.isEmpty()) {
-                // New product
-                productRepository.addProduct(product) { result ->
+                // Nieuw product aanmaken
+                productController.addProduct(userId, name, description, price, taxDouble) { result ->
                     result.onSuccess {
                         Toast.makeText(this, "Product toegevoegd", Toast.LENGTH_SHORT).show()
                         finish()
                     }.onFailure { exception ->
-                        Toast.makeText(this, "Error adding product: ${exception.message}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, "Er is iets misgegaan bij het toevoegen: ${exception.message}", Toast.LENGTH_SHORT).show()
                     }
                 }
             } else {
-                // Existing product
-                productRepository.updateProduct(product) { result ->
+                // Bestaand product bijwerken
+                productController.updateProduct(product) { result ->
                     result.onSuccess {
                         Toast.makeText(this, "Product bijgewerkt", Toast.LENGTH_SHORT).show()
                         finish()
                     }.onFailure { exception ->
-                        Toast.makeText(this, "Error updating product: ${exception.message}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, "Er is iets misgegaan bij het bewerken: ${exception.message}", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -98,12 +110,12 @@ class ProductEditActivity : AppCompatActivity() {
     }
 
     private fun deleteProduct(productId: String) {
-        productRepository.deleteProduct(productId) { result ->
+        productController.deleteProduct(productId) { result ->
             result.onSuccess {
                 Toast.makeText(this, "Product verwijderd", Toast.LENGTH_SHORT).show()
                 finish()
             }.onFailure { exception ->
-                Toast.makeText(this, "Error deleting product: ${exception.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Er is iets misgegaan bij het verwijderen: ${exception.message}", Toast.LENGTH_SHORT).show()
             }
         }
     }

@@ -1,7 +1,6 @@
 package com.nmj_enterprise.crm_lite.ui.quote
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -140,19 +139,6 @@ class QuoteFragment : Fragment() {
             selectedQuote = quote
         }
         binding.lvQuotes.adapter = adapter
-    }
-
-    private fun openPdf(pdfUrl: String) {
-        val intent = Intent(Intent.ACTION_VIEW)
-        intent.setDataAndType(Uri.parse(pdfUrl), "application/pdf")
-        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-
-        val packageManager = requireContext().packageManager
-        if (intent.resolveActivity(packageManager) != null) {
-            startActivity(intent)
-        } else {
-            Toast.makeText(requireContext(), "Geen PDF-viewer gevonden. Installeer er een om dit bestand te openen.", Toast.LENGTH_SHORT).show()
-        }
     }
 
     override fun onDestroyView() {

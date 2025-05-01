@@ -1,6 +1,5 @@
 package com.nmj_enterprise.crm_lite.ui.products
 
-import ProductAdapter
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -9,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
+import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.databinding.FragmentProductsBinding
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.repository.ProductRepository
@@ -35,7 +35,13 @@ class ProductsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        adapter = ProductAdapter(requireContext(), mutableListOf())
+        adapter = ProductAdapter(requireContext(), mutableListOf()) { selectedProduct ->
+            if (selectedProduct != null) {
+                Toast.makeText(context, "Product geselecteerd: ${selectedProduct.name}", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(context, "Geen product geselecteerd", Toast.LENGTH_SHORT).show()
+            }
+        }
         binding.lvProducts.adapter = adapter
         loadProducts() // Laad alle producten initieel
         setupUiListeners()
@@ -123,7 +129,11 @@ class ProductsFragment : Fragment() {
     }
 
     private fun loadProducts() {
-        val userId = "current_user_id" // Vervang door de daadwerkelijke user-ID
+        val userId = FirebaseAuth.getInstance().uid
+        if (userId == null) {
+            Toast.makeText(context, "Fout bij het ophalen van de gebruiker", Toast.LENGTH_SHORT).show()
+            return
+        }
         productRepository.getProductList(userId) { result ->
             result.onSuccess { products ->
                 originalProducts.clear()
