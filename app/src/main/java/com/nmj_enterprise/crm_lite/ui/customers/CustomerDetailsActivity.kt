@@ -1,12 +1,15 @@
 package com.nmj_enterprise.crm_lite.ui.customers
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.model.Customer
 
 class CustomerDetailsActivity : AppCompatActivity() {
@@ -14,78 +17,21 @@ class CustomerDetailsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_customer_details)
 
-        // De pagina laden met de gegevens van de klant.
-        // TODO: Vervang met de echte data van de klant
-        val dummyCustomer = Customer("1",
-            "2",
-            "Henk Broers",
-            "henk@hotmail.nl",
-            "06-12345678",
-            "Berkenlaan",
-            "12",
-            "Schiermonnikoog",
-            "1234 AB",
-            "Netherlands",
-            "",
-            "Overmaken",
-            "26/03/25: Afspraak gemaakt",
-            "")
+        val customerController = CustomerController()
+        val customerId = intent.getStringExtra("customerId") ?: ""
 
-        val tvCustomerName = findViewById<TextView>(R.id.tv_customername)
-        tvCustomerName.text = dummyCustomer.fullName
-
-        val tvCustomerEmail = findViewById<TextView>(R.id.tv_email)
-        tvCustomerEmail.text = dummyCustomer.email
-
-        val tvCustomerPhone = findViewById<TextView>(R.id.tv_phone)
-        tvCustomerPhone.text = dummyCustomer.phone
-
-        val tvCustomerStreet = findViewById<TextView>(R.id.tv_address)
-        tvCustomerStreet.text = dummyCustomer.street
-
-        val tvCustomerHouseNumber = findViewById<TextView>(R.id.tv_address_number)
-        tvCustomerHouseNumber.text = dummyCustomer.houseNumber
-
-        val tvCustomerPostal = findViewById<TextView>(R.id.tv_postalcode)
-        tvCustomerPostal.text = dummyCustomer.postalCode
-
-        val tvCustomerPlace = findViewById<TextView>(R.id.tv_place)
-        tvCustomerPlace.text = dummyCustomer.place
-
-        val tvCustomerCountry = findViewById<TextView>(R.id.tv_country)
-        tvCustomerCountry.text = dummyCustomer.country
-
-        // Verwijder de KVK layout als de klant geen KVK heeft.
-        val tvCustomerKvk = findViewById<TextView>(R.id.tv_kvknumber)
-        val llCustomerKvk = findViewById<LinearLayout>(R.id.ll_kvknumber)
-        if (tvCustomerKvk.text == "KVK") {
-            llCustomerKvk.visibility = LinearLayout.GONE
-        } else {
-            tvCustomerKvk.text = dummyCustomer.kvkNumber
-        }
-
-        val tvCustomerPayment = findViewById<TextView>(R.id.tv_paymentmethod)
-        tvCustomerPayment.text = dummyCustomer.paymentMethod
-
-        // Vervangt de placeholder met de echte afbeelding van de klant.
-        val ivCustomerLogo = findViewById<ImageView>(R.id.iv_profile_picture)
-        if (dummyCustomer.logoUrl.isNotEmpty()) {
-            // Glide is een library voor het laden van afbeeldingen van een URL.
-            Glide.with(this)
-                .load(dummyCustomer.logoUrl)
-                .placeholder(R.drawable.test_image_user)
-                .error(R.drawable.test_image_user)
-                .into(ivCustomerLogo)
-        } else {
-            ivCustomerLogo.setImageResource(R.drawable.test_image_user)
-        }
-
-        // Knoppen functionaliteit
-        val btnEdit = findViewById<ImageView>(R.id.iv_edit_button)
-        btnEdit.setOnClickListener{
-            //TODO: Navigeer naar edit schewrm
-
-
+        customerController.getCustomerById(customerId) { result ->
+            result.onSuccess { customer ->
+                if (customer != null) {
+                    // De klant is gevonden, nu kunnen we de gegevens weergeven.
+                    loadCustomerDetails(customer)
+                } else {
+                    // De klant is niet gevonden, geef een foutmelding weer.
+                    Toast.makeText(this, "Klant niet gevonden", Toast.LENGTH_SHORT).show()
+                }
+                }.onFailure {
+                Toast.makeText(this, "Klant niet gevonden", Toast.LENGTH_SHORT).show()
+            }
         }
 
         val btnBack = findViewById<ImageView>(R.id.iv_back_button)
@@ -94,4 +40,57 @@ class CustomerDetailsActivity : AppCompatActivity() {
         }
     }
 
+    private fun loadCustomerDetails(customer: Customer) {
+        val tvKvkNumber = findViewById<TextView>(R.id.tv_kvknumber)
+        val ivCustomerLogo = findViewById<ImageView>(R.id.iv_profile_picture)
+
+        // De pagina laden met de gegevens van de klant.
+        findViewById<TextView>(R.id.tv_customername).text = customer.fullName
+        findViewById<TextView>(R.id.tv_email).text = customer.email
+        findViewById<TextView>(R.id.tv_phone).text = customer.phone
+        findViewById<TextView>(R.id.tv_address).text = customer.street
+        findViewById<TextView>(R.id.tv_address_number).text = customer.houseNumber
+        findViewById<TextView>(R.id.tv_postalcode).text = customer.postalCode
+        findViewById<TextView>(R.id.tv_place).text = customer.place
+        findViewById<TextView>(R.id.tv_country).text = customer.country
+        tvKvkNumber.text = customer.kvkNumber
+        findViewById<TextView>(R.id.tv_paymentmethod).text = customer.paymentMethod
+
+        // Vervangt de placeholder met de echte afbeelding van de klant.
+        if (customer.logoUrl.isNotEmpty()) {
+            // Glide is een library voor het laden van afbeeldingen van een URL.
+            Glide.with(this)
+                .load(customer.logoUrl)
+                .placeholder(R.drawable.test_image_user)
+                .error(R.drawable.test_image_user)
+                .into(ivCustomerLogo)
+        }
+
+        // Verwijder de KVK layout als de klant geen KVK heeft.
+        val llCustomerKvk = findViewById<LinearLayout>(R.id.ll_kvknumber)
+        if (tvKvkNumber.text == "KVK-nummer") {
+            llCustomerKvk.visibility = LinearLayout.GONE
+        }
+
+        ivCustomerLogo.setImageResource(R.drawable.test_image_user)
+
+
+        // Knoppen functionaliteit
+        val btnEdit = findViewById<ImageView>(R.id.iv_edit_button)
+        btnEdit.setOnClickListener{
+         //TODO: Navigeer naar edit schewrm
+
+        }
+
+        val btnBack = findViewById<ImageView>(R.id.iv_back_button)
+        btnBack.setOnClickListener{
+            onBackPressedDispatcher.onBackPressed()
+
+            val intent = Intent(this, CustomerMutateActivity::class.java)
+            intent.putExtra("editMode", true)
+            intent.putExtra("customerId", customer.id)
+            startActivity(intent)
+
+        }
+    }
 }

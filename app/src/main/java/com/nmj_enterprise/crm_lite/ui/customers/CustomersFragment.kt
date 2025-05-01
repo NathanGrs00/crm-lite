@@ -23,6 +23,7 @@ class CustomersFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
+
     ): View {
         _binding = FragmentCustomersBinding.inflate(inflater, container, false)
         return binding.root
@@ -87,6 +88,7 @@ class CustomersFragment : Fragment() {
             } else {
                 requireActivity().supportFragmentManager.popBackStack()
             }
+
         }
 
         // Zoekknop functionaliteit
