@@ -23,6 +23,7 @@ import com.nmj_enterprise.crm_lite.model.QuoteLine
 import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.repository.UserRepository
+import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 
 class QuoteCreateActivity : AppCompatActivity() {
 
@@ -35,6 +36,7 @@ class QuoteCreateActivity : AppCompatActivity() {
     private var selectedProducts: BooleanArray = BooleanArray(0)
     private var currentCustomer: Customer? = null
     private var selectedQuoteLines: MutableList<QuoteLine> = mutableListOf()
+    private lateinit var loadingDialog: LoadingScreenService
     val userId = FirebaseAuth.getInstance().currentUser?.uid
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -63,6 +65,8 @@ class QuoteCreateActivity : AppCompatActivity() {
     }
 
     private fun fetchProductsAndShowPopup() {
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(supportFragmentManager, "loading")
         val userId = FirebaseAuth.getInstance().currentUser?.uid
         if (userId == null) {
             AlertDialog.Builder(this)
@@ -78,12 +82,15 @@ class QuoteCreateActivity : AppCompatActivity() {
                 availableProducts = products
                 selectedProducts = BooleanArray(products.size)
                 showProductsPopup()
+                loadingDialog.dismiss()
+
             }.onFailure {
                 AlertDialog.Builder(this)
                     .setTitle("Foutmelding")
                     .setMessage("Er is iets misgegaan bij het ophalen van de producten.")
                     .setPositiveButton("OK", null)
                     .show()
+                loadingDialog.dismiss()
             }
         }
     }
@@ -108,6 +115,8 @@ class QuoteCreateActivity : AppCompatActivity() {
     }
 
     private fun showCustomerDropdown(anchor: View) {
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(supportFragmentManager, "loading")
         val popupView = LayoutInflater.from(this).inflate(R.layout.popup_customer_list, null)
         val listView = popupView.findViewById<ListView>(R.id.customer_list_popup)
 
@@ -149,6 +158,7 @@ class QuoteCreateActivity : AppCompatActivity() {
 
                     popupWindow.elevation = 10f
                     popupWindow.showAsDropDown(anchor)
+                    loadingDialog.dismiss()
                 } else {
                     Toast.makeText(this, "Geen klanten gevonden.", Toast.LENGTH_SHORT).show()
                 }
@@ -158,6 +168,7 @@ class QuoteCreateActivity : AppCompatActivity() {
                     "Er is iets fout gegaan bij het laden van de klanten.",
                     Toast.LENGTH_SHORT
                 ).show()
+                loadingDialog.dismiss()
             }
         }
     }
@@ -191,12 +202,15 @@ class QuoteCreateActivity : AppCompatActivity() {
     }
 
     private fun saveQuote() {
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(supportFragmentManager, "loading")
         if (userId == null) {
             AlertDialog.Builder(this)
                 .setTitle("Foutmelding")
                 .setMessage("Er is geen gebruiker ingelogd.")
                 .setPositiveButton("OK", null)
                 .show()
+            loadingDialog.dismiss()
             return
         }
 
@@ -206,6 +220,7 @@ class QuoteCreateActivity : AppCompatActivity() {
                 .setMessage("Kies een klant.")
                 .setPositiveButton("OK", null)
                 .show()
+            loadingDialog.dismiss()
             return
         }
 
@@ -215,6 +230,7 @@ class QuoteCreateActivity : AppCompatActivity() {
                 .setMessage("Kies minstens 1 product.")
                 .setPositiveButton("OK", null)
                 .show()
+            loadingDialog.dismiss()
             return
         }
         val createdDate = Timestamp.now()
@@ -232,6 +248,7 @@ class QuoteCreateActivity : AppCompatActivity() {
                     .setMessage("Offerte opgeslagen!")
                     .setPositiveButton("OK", null)
                     .show()
+                loadingDialog.dismiss()
                 showPdf(currentCustomer!!, savedQuote)
             }.onFailure {
                 AlertDialog.Builder(this)
@@ -239,13 +256,16 @@ class QuoteCreateActivity : AppCompatActivity() {
                     .setMessage("Er ging iets mis bij het opslaan van de offerte.")
                     .setPositiveButton("OK", null)
                     .show()
+                loadingDialog.dismiss()
             }
         }
     }
 
     private fun showPdf(customer: Customer, quote: Quote) {
-        val pdfController = PdfController()
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(supportFragmentManager, "loading")
 
+        val pdfController = PdfController()
         val productMap = availableProducts.associateBy { it.id }
 
         val userRepository = UserRepository()
@@ -255,6 +275,7 @@ class QuoteCreateActivity : AppCompatActivity() {
                 .setMessage("Er is geen gebruiker ingelogd.")
                 .setPositiveButton("OK", null)
                 .show()
+            loadingDialog.dismiss()
             return
         }
 
@@ -269,12 +290,14 @@ class QuoteCreateActivity : AppCompatActivity() {
                     quote,
                     productMap
                 )
+                loadingDialog.dismiss()
             }.onFailure {
                 AlertDialog.Builder(this)
                     .setTitle("Error")
                     .setMessage("Er ging iets mis bij het ophalen van de gebruiker.")
                     .setPositiveButton("OK", null)
                     .show()
+                loadingDialog.dismiss()
             }
         }
     }

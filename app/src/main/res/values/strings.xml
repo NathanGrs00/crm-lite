@@ -28,7 +28,6 @@
     <string name="description_loading">De applicatie wordt geladen.</string>
     <string name="description_logo">Logo</string>
     <string name="description_product_price">Prijs per stuk</string>
-    <string name="description_search_button">Search icon</string>
     <string name="description_search_bar">Zoekbalk</string>
 
     <string name="description_save_button">Opslaan Icon</string>
@@ -104,7 +103,6 @@
     <string name="buttontext_login">Login</string>
     <string name="buttontext_contact">Neem contact op</string>
     <string name="buttontext_new_product">Nieuw product</string>
-    <string name="buttontext_edit_product">Bewerken</string>
     <string name="buttontext_add_user">Nieuwe gebruiker</string>
     <string name="buttontext_select_user">Openen</string>
 

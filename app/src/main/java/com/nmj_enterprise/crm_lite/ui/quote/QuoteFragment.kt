@@ -16,6 +16,7 @@ import com.nmj_enterprise.crm_lite.databinding.FragmentQuoteBinding
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.repository.UserRepository
+import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 
 class QuoteFragment : Fragment() {
 
@@ -24,6 +25,7 @@ class QuoteFragment : Fragment() {
     private var selectedQuote: Quote? = null
     private val quoteList = mutableListOf<Quote>()
     private lateinit var adapter: QuoteAdapter
+    private lateinit var loadingDialog: LoadingScreenService
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -36,6 +38,8 @@ class QuoteFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(parentFragmentManager, "loading")
 
         initViews()
         loadQuotes()
@@ -116,6 +120,7 @@ class QuoteFragment : Fragment() {
         val userId = FirebaseAuth.getInstance().currentUser?.uid
         if (userId == null) {
             Toast.makeText(requireContext(), "Geen gebruiker gevonden", Toast.LENGTH_SHORT).show()
+            loadingDialog.dismiss()
             return
         }
 
@@ -125,12 +130,14 @@ class QuoteFragment : Fragment() {
                 quoteList.clear()
                 quoteList.addAll(quotes)
                 adapter.notifyDataSetChanged()
+                loadingDialog.dismiss()
             }.onFailure { exception ->
                 Toast.makeText(
                     requireContext(),
                     "Fout bij het ophalen van offertes: ${exception.message}",
                     Toast.LENGTH_SHORT
                 ).show()
+                loadingDialog.dismiss()
             }
         }
 
