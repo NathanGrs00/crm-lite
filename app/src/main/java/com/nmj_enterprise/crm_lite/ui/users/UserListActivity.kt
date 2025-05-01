@@ -4,10 +4,13 @@ import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.ListView
+import android.widget.Toast
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.app.AppCompatActivity
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.controller.UserController
 import com.nmj_enterprise.crm_lite.model.User
+import com.nmj_enterprise.crm_lite.repository.UserRepository
 import java.util.Locale
 
 class UserListActivity : AppCompatActivity() {
@@ -27,6 +30,11 @@ class UserListActivity : AppCompatActivity() {
         initViews()
         setupUserList()
         setupSearchFunctionality()
+
+        val btnNewUser = findViewById<ImageView>(R.id.btn_add_user)
+        btnNewUser.setOnClickListener {
+
+        }
     }
 
     private fun initViews() {
@@ -37,32 +45,34 @@ class UserListActivity : AppCompatActivity() {
     }
 
     private fun setupUserList() {
-        originalUsers = listOf(
-            User(
-                id = "1",
-                companyName = "Van Baars Finance",
-                logoUrl = "https://example.com/logos/vanbaars.jpg"
-            ),
-            User(
-                id = "2",
-                companyName = "Dijkstra Accountants",
-                logoUrl = ""
-            )
-        )
-
-        filteredUsers.addAll(originalUsers)
+        val userRepository = UserRepository()
         adapter = UserListAdapter(this, filteredUsers)
         listView.adapter = adapter
 
-
-        // gebruiker selecteren - geselecteerde persoon tonen
-        listView.setOnItemClickListener { parent, view, position, id ->
-            // Reset vorige selectie
-            for (i in 0 until parent.childCount) {
-                parent.getChildAt(i)?.isActivated = false
+        userRepository.getUserListByAdminId("1") { result ->
+            result.onSuccess { users ->
+                originalUsers = users
+                filteredUsers.clear()
+                filteredUsers.addAll(originalUsers)
+                adapter.notifyDataSetChanged()
             }
-            // Markeer huidige item als geselecteerd
-            view.isActivated = true
+            result.onFailure {
+                Toast.makeText(
+                    this,
+                    "Er is iets misgegaan bij het ophalen van de gebruikers.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+
+            // gebruiker selecteren - geselecteerde persoon tonen
+            listView.setOnItemClickListener { parent, view, position, id ->
+                // Reset vorige selectie
+                for (i in 0 until parent.childCount) {
+                    parent.getChildAt(i)?.isActivated = false
+                }
+                // Markeer huidige item als geselecteerd
+                view.isActivated = true
+            }
         }
     }
 
