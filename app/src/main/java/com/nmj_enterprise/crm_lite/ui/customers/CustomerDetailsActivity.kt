@@ -83,7 +83,9 @@ class CustomerDetailsActivity : AppCompatActivity() {
         // Knoppen functionaliteit
         val btnEdit = findViewById<ImageView>(R.id.iv_edit_button)
         btnEdit.setOnClickListener{
-            //TODO: Pop-up met zoekbolk om te zoeken
+            //TODO: Navigeer naar edit schewrm
+
+
         }
 
         val btnBack = findViewById<ImageView>(R.id.iv_back_button)
