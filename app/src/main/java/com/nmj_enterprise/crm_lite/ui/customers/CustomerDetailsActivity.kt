@@ -78,10 +78,19 @@ class CustomerDetailsActivity : AppCompatActivity() {
         // Knoppen functionaliteit
         val btnEdit = findViewById<ImageView>(R.id.iv_edit_button)
         btnEdit.setOnClickListener{
+         //TODO: Navigeer naar edit schewrm
+
+        }
+
+        val btnBack = findViewById<ImageView>(R.id.iv_back_button)
+        btnBack.setOnClickListener{
+            onBackPressedDispatcher.onBackPressed()
+
             val intent = Intent(this, CustomerMutateActivity::class.java)
             intent.putExtra("editMode", true)
             intent.putExtra("customerId", customer.id)
             startActivity(intent)
+
         }
     }
 }
