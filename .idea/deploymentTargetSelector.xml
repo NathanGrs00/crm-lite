@@ -16,6 +16,7 @@
         <DialogSelection />
 
       </SelectionState>
+
       <SelectionState runConfigName="ProductEditActivity">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
@@ -23,6 +24,7 @@
         <option name="selectionMode" value="DROPDOWN" />
 
       </SelectionState>
+
     </selectionStates>
   </component>
 </project>
