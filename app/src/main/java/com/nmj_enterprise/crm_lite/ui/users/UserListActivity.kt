@@ -14,6 +14,7 @@ import com.nmj_enterprise.crm_lite.MainActivity
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.UserController
 import com.nmj_enterprise.crm_lite.model.User
+import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 import com.nmj_enterprise.crm_lite.repository.UserRepository
 import kotlinx.coroutines.selects.select
 import java.util.Locale
@@ -27,11 +28,16 @@ class UserListActivity : AppCompatActivity() {
     private lateinit var searchButton: ImageView
     private lateinit var cancelButton: ImageView
     private lateinit var listView: ListView
+    private lateinit var loadingDialog: LoadingScreenService
     private var selectedUser: User? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_user_list)
+
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(supportFragmentManager, "loading")
+        //TODO: Add dismiss after list is loaded.
 
         initViews()
         setupUserList()

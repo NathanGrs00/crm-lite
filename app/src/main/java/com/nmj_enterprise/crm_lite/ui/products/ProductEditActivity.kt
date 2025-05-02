@@ -8,12 +8,14 @@ import com.nmj_enterprise.crm_lite.controller.ProductController
 import com.nmj_enterprise.crm_lite.databinding.ActivityProductEditBinding
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.repository.ProductRepository
+import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 
 
 class ProductEditActivity : AppCompatActivity() {
     private lateinit var binding: ActivityProductEditBinding
     private var currentProduct: Product? = null
     private val productController = ProductController()
+    private lateinit var loadingDialog: LoadingScreenService
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -23,6 +25,8 @@ class ProductEditActivity : AppCompatActivity() {
         val productId = intent.getStringExtra("product_id")
 
         if (productId != null) {
+            loadingDialog = LoadingScreenService()
+            loadingDialog.show(supportFragmentManager, "loading")
             // Editing existing product
             loadProduct(productId)
         } else {
@@ -53,14 +57,18 @@ class ProductEditActivity : AppCompatActivity() {
                 binding.etProductPrice.setText(product.price.toString())
                 binding.etProductTax.setText(product.tax.toString())
                 binding.etDescriptionInfo.setText(product.description)
+                loadingDialog.dismiss()
             }.onFailure { exception ->
                 Toast.makeText(this, "Er is iets misgegaan bij het ophalen van het product: ${exception.message}", Toast.LENGTH_SHORT).show()
+                loadingDialog.dismiss()
                 finish()
             }
         }
     }
 
     private fun saveProduct() {
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(supportFragmentManager, "loading")
         val name = binding.etProductName.text.toString()
         val price = binding.etProductPrice.text.toString().toDoubleOrNull() ?: 0.0
         val description = binding.etDescriptionInfo.text.toString()
@@ -90,9 +98,11 @@ class ProductEditActivity : AppCompatActivity() {
                 productController.addProduct(userId, name, description, price, taxDouble) { result ->
                     result.onSuccess {
                         Toast.makeText(this, "Product toegevoegd", Toast.LENGTH_SHORT).show()
+                        loadingDialog.dismiss()
                         finish()
                     }.onFailure { exception ->
                         Toast.makeText(this, "Er is iets misgegaan bij het toevoegen: ${exception.message}", Toast.LENGTH_SHORT).show()
+                        loadingDialog.dismiss()
                     }
                 }
             } else {
@@ -100,9 +110,11 @@ class ProductEditActivity : AppCompatActivity() {
                 productController.updateProduct(product) { result ->
                     result.onSuccess {
                         Toast.makeText(this, "Product bijgewerkt", Toast.LENGTH_SHORT).show()
+                        loadingDialog.dismiss()
                         finish()
                     }.onFailure { exception ->
                         Toast.makeText(this, "Er is iets misgegaan bij het bewerken: ${exception.message}", Toast.LENGTH_SHORT).show()
+                        loadingDialog.dismiss()
                     }
                 }
             }

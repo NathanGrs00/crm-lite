@@ -12,6 +12,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.databinding.FragmentCustomersBinding
 import com.nmj_enterprise.crm_lite.model.Customer
+import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 import java.util.Locale
 
 class CustomersFragment : Fragment() {
@@ -22,6 +23,7 @@ class CustomersFragment : Fragment() {
     private val originalCustomers = mutableListOf<Customer>()
     private val displayedCustomers = mutableListOf<Customer>()
     private var isSearchVisible = false
+    private lateinit var loadingDialog: LoadingScreenService
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -35,6 +37,9 @@ class CustomersFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(parentFragmentManager, "loading")
+        //TODO: add dismiss after db operation.
 
         binding.btnSelectCustomer.setOnClickListener {
             val selectedCustomer = adapter.getSelectedCustomer()

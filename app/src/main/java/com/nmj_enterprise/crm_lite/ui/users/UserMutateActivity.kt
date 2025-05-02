@@ -17,6 +17,8 @@ import com.nmj_enterprise.crm_lite.MainActivity
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.UserController
 import com.nmj_enterprise.crm_lite.repository.UserRepository
+import com.nmj_enterprise.crm_lite.service.LoadingScreenService
+import kotlin.math.log
 import com.nmj_enterprise.crm_lite.service.ImagePickerService
 
 class UserMutateActivity : AppCompatActivity() {
@@ -36,6 +38,7 @@ class UserMutateActivity : AppCompatActivity() {
     private lateinit var etIBAN: EditText
     private lateinit var etBTW: EditText
     private lateinit var userController: UserController
+    private lateinit var loadingDialog: LoadingScreenService
 
     private var editMode: Boolean = false
     private val imagePickerService = ImagePickerService()
@@ -43,6 +46,8 @@ class UserMutateActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_user_mutate)
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(supportFragmentManager, "loading")
 
         // Initialiseer de UI elementen
         ivProfilePicture = findViewById(R.id.iv_profile_picture)
@@ -220,8 +225,10 @@ class UserMutateActivity : AppCompatActivity() {
                         Glide.with(this).load(it).into(ivProfilePicture)
                     }
                 }
+                loadingDialog.dismiss()
             }.onFailure {
                 Toast.makeText(this, "Niet gelukt om gebruiker op te halen.", Toast.LENGTH_SHORT).show()
+                loadingDialog.dismiss()
             }
         }
     }

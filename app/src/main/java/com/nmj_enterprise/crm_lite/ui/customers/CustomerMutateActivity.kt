@@ -15,6 +15,7 @@ import com.bumptech.glide.Glide
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.model.Customer
+import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 import com.nmj_enterprise.crm_lite.service.ImagePickerService
 
 class CustomerMutateActivity : AppCompatActivity(){
@@ -30,6 +31,7 @@ class CustomerMutateActivity : AppCompatActivity(){
     private lateinit var etPlace: EditText
     private lateinit var etCountry: EditText
     private lateinit var spPaymentMethod: Spinner
+    private lateinit var loadingDialog: LoadingScreenService
 
     private var notes: String? = null
     private var userId: String? = null
@@ -97,6 +99,8 @@ class CustomerMutateActivity : AppCompatActivity(){
     }
 
     private fun saveCustomerData(editMode: Boolean, customerId: String?) {
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(supportFragmentManager, "loading")
         val customerController = CustomerController()
 
         // Verkrijg de waarden van de EditText velden.
@@ -135,9 +139,11 @@ class CustomerMutateActivity : AppCompatActivity(){
                 result.onSuccess {
                     // Klantgegevens zijn succesvol opgeslagen.
                     Toast.makeText(this, "Klantgegevens zijn succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                    loadingDialog.dismiss()
                     finish()
                 }.onFailure {
                     Toast.makeText(this, "Fout bij het opslaan van klantgegevens: ${it.message}", Toast.LENGTH_SHORT).show()
+                    loadingDialog.dismiss()
                 }
             }
         } else {
@@ -159,9 +165,12 @@ class CustomerMutateActivity : AppCompatActivity(){
                 result.onSuccess {
                     // Klantgegevens zijn succesvol opgeslagen.
                     Toast.makeText(this, "Klantgegevens zijn succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                    loadingDialog.dismiss()
                     finish()
                 }.onFailure { exception ->
                     Toast.makeText(this, "Fout bij het opslaan van klantgegevens: ${exception.message}", Toast.LENGTH_SHORT).show()
+                    loadingDialog.dismiss()
+
                 }
             }
         }
@@ -169,6 +178,8 @@ class CustomerMutateActivity : AppCompatActivity(){
 
     // Functie om klantgegevens op te halen.
     private fun fetchCustomerData(customerId: String) {
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(supportFragmentManager, "loading")
         val customerController = CustomerController()
         customerController.getCustomerById(customerId) { result ->
             result.onSuccess { customer ->
@@ -199,9 +210,12 @@ class CustomerMutateActivity : AppCompatActivity(){
 
                     userId = customer.userId
                     notes = customer.notes
+
+                    loadingDialog.dismiss()
             }
         }.onFailure {
             Toast.makeText(this, "Fout bij het ophalen van klantgegevens: ${it.message}", Toast.LENGTH_SHORT).show()
+            loadingDialog.dismiss()
             }
         }
     }

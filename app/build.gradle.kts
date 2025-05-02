@@ -62,6 +62,7 @@ dependencies {
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-auth")
     implementation(libs.openhtmltopdf.pdfbox)
+    implementation("com.android.volley:volley:1.2.1")
     implementation(libs.glide)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

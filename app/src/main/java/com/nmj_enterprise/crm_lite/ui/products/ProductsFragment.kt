@@ -12,6 +12,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.databinding.FragmentProductsBinding
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.repository.ProductRepository
+import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 import java.util.Locale
 
 class ProductsFragment : Fragment() {
@@ -22,6 +23,7 @@ class ProductsFragment : Fragment() {
     private val originalProducts = mutableListOf<Product>()
     private val displayedProducts = mutableListOf<Product>()
     private var isSearchVisible = false
+    private lateinit var loadingDialog: LoadingScreenService
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -34,6 +36,8 @@ class ProductsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(parentFragmentManager, "loading")
 
         adapter = ProductAdapter(requireContext(), mutableListOf()) { selectedProduct ->
             if (selectedProduct != null) {
@@ -141,8 +145,10 @@ class ProductsFragment : Fragment() {
                 displayedProducts.clear()
                 displayedProducts.addAll(originalProducts)
                 adapter.updateList(originalProducts) // Gebruik updateList om de initiële lijst te laden
+                loadingDialog.dismiss()
             }.onFailure { exception ->
                 Toast.makeText(context, "Fout bij het laden van producten: ${exception.message}", Toast.LENGTH_SHORT).show()
+                loadingDialog.dismiss()
             }
         }
     }

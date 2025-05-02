@@ -25,6 +25,7 @@ import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.Document
 import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.model.QuoteLine
+import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 import com.nmj_enterprise.crm_lite.service.ImagePickerService
 import com.nmj_enterprise.crm_lite.ui.documents.DocumentAdapter
 import com.nmj_enterprise.crm_lite.ui.quote.QuoteAdapter
@@ -32,10 +33,13 @@ import com.nmj_enterprise.crm_lite.ui.quote.QuoteCreateActivity
 
 class CustomerProfileActivity : AppCompatActivity() {
     private var customer: Customer? = null
+    private lateinit var loadingDialog: LoadingScreenService
     private val imagePickerService = ImagePickerService()
 
     override fun onCreate( savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(supportFragmentManager, "loading")
         setContentView(R.layout.activity_customer_profile)
 
         val userId = FirebaseAuth.getInstance().uid
@@ -52,13 +56,16 @@ class CustomerProfileActivity : AppCompatActivity() {
                 if (fetchedCustomer != null) {
                     customer = fetchedCustomer
                     loadCustomerData()
+                    loadingDialog.dismiss()
                 } else {
                     // De klant is niet gevonden, geef een foutmelding weer.
                     Toast.makeText(this, "Klant niet gevonden", Toast.LENGTH_SHORT).show()
+                    loadingDialog.dismiss()
                     finish()
                 }
             }.onFailure {
                 Toast.makeText(this, "Fout bij het ophalen van klantgegevens", Toast.LENGTH_SHORT).show()
+                loadingDialog.dismiss()
                 finish()
             }
         }

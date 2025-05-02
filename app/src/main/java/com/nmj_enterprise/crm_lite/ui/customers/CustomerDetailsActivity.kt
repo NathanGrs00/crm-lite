@@ -11,10 +11,14 @@ import com.bumptech.glide.Glide
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.model.Customer
+import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 
 class CustomerDetailsActivity : AppCompatActivity() {
+    private lateinit var loadingDialog: LoadingScreenService
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(supportFragmentManager, "loading")
         setContentView(R.layout.activity_customer_details)
 
         val customerController = CustomerController()
@@ -28,9 +32,11 @@ class CustomerDetailsActivity : AppCompatActivity() {
                 } else {
                     // De klant is niet gevonden, geef een foutmelding weer.
                     Toast.makeText(this, "Klant niet gevonden", Toast.LENGTH_SHORT).show()
+                    loadingDialog.dismiss()
                 }
                 }.onFailure {
                 Toast.makeText(this, "Klant niet gevonden", Toast.LENGTH_SHORT).show()
+                loadingDialog.dismiss()
             }
         }
 
@@ -92,5 +98,6 @@ class CustomerDetailsActivity : AppCompatActivity() {
             startActivity(intent)
 
         }
+        loadingDialog.dismiss()
     }
 }

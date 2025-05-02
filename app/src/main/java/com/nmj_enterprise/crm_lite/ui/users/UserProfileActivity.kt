@@ -2,7 +2,6 @@ package com.nmj_enterprise.crm_lite.ui.users
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -12,13 +11,18 @@ import com.bumptech.glide.Glide
 import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.repository.UserRepository
+import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 import com.nmj_enterprise.crm_lite.service.ImagePickerService
 
 class UserProfileActivity : AppCompatActivity() {
+    private lateinit var loadingDialog: LoadingScreenService
     private val imagePickerService = ImagePickerService()
-
+    
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        loadingDialog = LoadingScreenService()
+        loadingDialog.show(supportFragmentManager, "loading")
+
         setContentView(R.layout.activity_user_profile)
         val ivUserLogo = findViewById<ImageView>(R.id.iv_profile_picture)
         val userId = FirebaseAuth.getInstance().currentUser?.uid
@@ -58,6 +62,7 @@ class UserProfileActivity : AppCompatActivity() {
                 }
             }.onFailure { exception ->
                 Toast.makeText(this, "Er is een fout opgetreden bij het ophalen van de gebruiker: ${exception.message}", Toast.LENGTH_SHORT).show()
+                loadingDialog.dismiss()
             }
         }
 
