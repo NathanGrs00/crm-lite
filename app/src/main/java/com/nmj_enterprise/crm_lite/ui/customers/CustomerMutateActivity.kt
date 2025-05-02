@@ -1,6 +1,5 @@
 package com.nmj_enterprise.crm_lite.ui.customers
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Button
@@ -9,13 +8,14 @@ import android.widget.ImageView
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.res.ResourcesCompat
 import com.bumptech.glide.Glide
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.model.Customer
+import com.nmj_enterprise.crm_lite.service.ImagePickerService
 
 class CustomerMutateActivity : AppCompatActivity(){
 
@@ -33,6 +33,8 @@ class CustomerMutateActivity : AppCompatActivity(){
 
     private var notes: String? = null
     private var userId: String? = null
+
+    private var imagePickerService = ImagePickerService()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -72,9 +74,7 @@ class CustomerMutateActivity : AppCompatActivity(){
         // Knoppen functionaliteit.
         val tvChangePhoto = findViewById<TextView>(R.id.tv_changephoto)
         tvChangePhoto.setOnClickListener{
-            val intent = Intent(Intent.ACTION_PICK)
-            intent.type = "image/*"
-            pickImageLauncher.launch(intent)
+            imagePickerService.pickImage(this)
         }
 
         val ivSaveButton = findViewById<ImageView>(R.id.iv_save_button)
@@ -110,7 +110,7 @@ class CustomerMutateActivity : AppCompatActivity(){
         val country = etCountry.text.toString()
         val kvkNumber = etKVK.text.toString()
         val paymentMethod = spPaymentMethod.selectedItem.toString()
-        val logoUrl = ""
+        val logoUrl = ivProfilePicture.tag?.toString() ?: ""
 
         if (editMode && customerId != null) {
 
@@ -141,7 +141,7 @@ class CustomerMutateActivity : AppCompatActivity(){
                 }
             }
         } else {
-            val result = customerController.addCustomer(
+            customerController.addCustomer(
                 userId = userId ?: "",
                 fullName = fullName,
                 email = email,
@@ -167,23 +167,6 @@ class CustomerMutateActivity : AppCompatActivity(){
         }
     }
 
-    // Functie om een afbeelding te kiezen uit de galerij.
-    // registerForActivityResult is een functie die een ActivityResultLauncher gebruikt.
-    private val pickImageLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        // Controleer of de gebruiker een afbeelding heeft gekozen.
-        if (result.resultCode == RESULT_OK) {
-            // Verkrijg de URI van de geselecteerde afbeelding.
-            val selectedImageUri = result.data?.data
-            // Controleer of de URI niet null is.
-            if (selectedImageUri != null) {
-                // Laad de afbeelding in de ImageView met Glide
-                Glide.with(this)
-                    .load(selectedImageUri)
-                    .into(ivProfilePicture)
-            }
-        }
-    }
-
     // Functie om klantgegevens op te halen.
     private fun fetchCustomerData(customerId: String) {
         val customerController = CustomerController()
@@ -202,10 +185,17 @@ class CustomerMutateActivity : AppCompatActivity(){
                     spPaymentMethod.setSelection(
                         resources.getStringArray(R.array.payment_methods).indexOf(customer.paymentMethod)
                     )
-                    // Laad de afbeelding in de ImageView met Glide
-                    Glide.with(this)
-                        .load(customer.logoUrl)
-                        .into(ivProfilePicture)
+
+                    if (customer.logoUrl.isEmpty()) {
+                        ivProfilePicture.setImageDrawable(
+                            ResourcesCompat.getDrawable(resources, R.drawable.test_image_user, null)
+                        )
+                    } else {
+                        val bitmap = imagePickerService.loadImageFromBase64(customer.logoUrl)
+                        bitmap?.let {
+                            Glide.with(this).load(it).into(ivProfilePicture)
+                        }
+                    }
 
                     userId = customer.userId
                     notes = customer.notes

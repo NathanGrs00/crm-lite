@@ -8,11 +8,14 @@ import android.view.ViewGroup
 import android.widget.Button
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
+import com.bumptech.glide.Glide
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.ui.users.UserProfileActivity
 import com.nmj_enterprise.crm_lite.databinding.FragmentHomeBinding
+import com.nmj_enterprise.crm_lite.repository.UserRepository
+import com.nmj_enterprise.crm_lite.service.ImagePickerService
 import com.nmj_enterprise.crm_lite.ui.login.LoginChoiceActivity
 
 // Toont de homepagina van de app. In deze pagina kunnen gebruikers navigeren naar de verschillende
@@ -53,9 +56,26 @@ class HomeFragment : Fragment() {
         val ivProfileIcon = binding.ivProfileButton
         val ivProfilePicture = binding.ivProfilePicture
 
+        val userId = FirebaseAuth.getInstance().uid ?: return
         // Zet de afbeelding van de gebruiker in de imageview.
-        //TODO: Vervang met de echte afbeelding van de gebruiker.
-        ivProfilePicture.setImageDrawable(ResourcesCompat.getDrawable(resources, R.drawable.test_image_user, null))
+        UserRepository().getUserById(userId) { result ->
+            result.onSuccess { user ->
+                if (user.logoUrl.isEmpty()) {
+                    ivProfilePicture.setImageDrawable(
+                        ResourcesCompat.getDrawable(
+                            resources,
+                            R.drawable.test_image_user,
+                            null
+                        )
+                    )
+                } else {
+                    val bitmap = ImagePickerService().loadImageFromBase64(user.logoUrl)
+                    bitmap?.let {
+                        Glide.with(this).load(it).into(ivProfilePicture)
+                    }
+                }
+            }
+        }
 
         // Uitlogknop.
         ivLogOut.setOnClickListener{
