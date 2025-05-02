@@ -55,6 +55,10 @@ class HTMLBuilder {
         val dateFormatter = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
         val formattedDate = dateFormatter.format(quote.createdDate.toDate())
 
+        val userImageHtml = if (user.logoUrl.isNotEmpty()) {
+            """<img src="data:image/jpeg;base64,${user.logoUrl}" alt="User Image" style="width: 100px; height: auto; float: left; margin-right: 20px;" />"""
+        } else ""
+
         // Hier wordt de HTML code voor de offerte gemaakt, de variabelen worden ingevuld met de gegevens van de offerte, klant en gebruiker
         return """
             <html>
@@ -83,6 +87,7 @@ class HTMLBuilder {
                     </style>
                 </head>
                 <body>
+                    $userImageHtml
                     <h1>Offerte</h1>
                     <div style="display: flex; justify-content: space-between;">
                         <div>
