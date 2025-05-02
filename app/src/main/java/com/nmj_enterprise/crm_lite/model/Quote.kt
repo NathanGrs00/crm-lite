@@ -13,6 +13,6 @@ data class Quote(var id: String = "", // Unieke identificatie (Firebase maakt ee
             var productQuantities: Map<String, Int> = emptyMap(), // De lijst met aantallen
             val productList: List<Product> = emptyList(), // De lijst van producten die in de offerte zijn opgenomen
             var subtotal: Double = 0.0, // Het subtotaal van de offerte (de prijs zonder belasting)
-            var total: Double = 0.0, // Het totaalbedrag van de offerte (inclusief belasting)
-            var pdfUrl: String = ""){ // De URL naar de PDF-versie van de offerte.
-}
+            var total: Double = 0.0) { // Het totaalbedrag van de offerte (inclusief belasting)
+
+            }

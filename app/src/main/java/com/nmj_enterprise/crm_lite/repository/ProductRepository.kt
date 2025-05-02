@@ -144,13 +144,16 @@ class ProductRepository {
         }
 
         fbDatabase.collection("product")
-            .whereIn("id", productIds.toList())
             .get()
             .addOnSuccessListener { result ->
-                val products = result.map { document ->
-                    val product = document.toObject(Product::class.java)
-                    product.id = document.id
-                    product
+                val products = result.mapNotNull { document ->
+                    if (productIds.contains(document.id)) {
+                        val product = document.toObject(Product::class.java)
+                        product.id = document.id
+                        product
+                    } else {
+                        null
+                    }
                 }
                 callback(Result.success(products))
             }

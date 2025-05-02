@@ -108,6 +108,7 @@ class CustomerRepository {
                     val customer = document.toObject(Customer::class.java)
                     // Als het Customer-object niet null is,
                     if (customer != null) {
+                        customer.id = document.id
                         // En wordt het resultaat teruggegeven via de callback
                         callback(Result.success(customer))
                     } else {
