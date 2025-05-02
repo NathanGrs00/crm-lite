@@ -1,11 +1,15 @@
 package com.nmj_enterprise.crm_lite.ui.customers
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
+import com.google.firebase.auth.FirebaseAuth
+import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.databinding.FragmentCustomersBinding
 import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
@@ -37,49 +41,47 @@ class CustomersFragment : Fragment() {
         loadingDialog.show(parentFragmentManager, "loading")
         //TODO: add dismiss after db operation.
 
-        // Dummy data initialisatie
-        val customers = listOf(
-            Customer(
-                id = "1",
-                userId = "user1",
-                fullName = "S. van Wiers",
-                email = "s.vanwiers@example.com",
-                phone = "0612345678",
-                street = "Kerkstraat",
-                houseNumber = "42",
-                place = "Amsterdam",
-                postalCode = "1012 AB",
-                country = "Nederland",
-                kvkNumber = "12345678",
-                paymentMethod = "Creditcard",
-                notes = "Belangrijke klant",
-                logoUrl = "https://example.com/profiles/vanwiers.jpg"
-            ),
-            Customer(
-                id = "2",
-                userId = "user1",
-                fullName = "D. van Dijk",
-                email = "d.vandijk@example.com",
-                phone = "0687654321",
-                street = "Damstraat",
-                houseNumber = "15",
-                place = "Rotterdam",
-                postalCode = "3011 AA",
-                country = "Nederland",
-                kvkNumber = "87654321",
-                paymentMethod = "PayPal",
-                notes = "Regelmatige klant",
-                logoUrl = "https://example.com/profiles/vanwiers.jpg"
-            )
-        )
+        binding.btnSelectCustomer.setOnClickListener {
+            val selectedCustomer = adapter.getSelectedCustomer()
+            if (selectedCustomer != null) {
+                val intent = Intent(requireContext(), CustomerProfileActivity::class.java)
+                intent.putExtra("customerId", selectedCustomer.id)
+                startActivity(intent)
+            } else {
+                Toast.makeText(requireContext(), "Selecteer een klant", Toast.LENGTH_SHORT).show()
+            }
+        }
 
-        originalCustomers.clear()
-        originalCustomers.addAll(customers)
-        displayedCustomers.clear()
-        displayedCustomers.addAll(originalCustomers)
+        val userId = FirebaseAuth.getInstance().uid ?: // Als er geen gebruiker is ingelogd, stop de uitvoering
+            return
+
+        val customerController = CustomerController()
+        customerController.getCustomerList(userId) { result ->
+            if (result.isSuccess) {
+                val customerList = result.getOrNull()
+                if (customerList != null) {
+                    originalCustomers.clear()
+                    originalCustomers.addAll(customerList)
+                    displayedCustomers.clear()
+                    displayedCustomers.addAll(originalCustomers)
+                    adapter.notifyDataSetChanged()
+                }
+            } else {
+                // Foutafhandeling
+                Toast.makeText(requireContext(),
+                    "Lijst met klanten kan niet worden opgehaald.",
+                    Toast.LENGTH_SHORT).show()
+            }
+        }
 
         // Lijst met namen tonen in de listview
-        adapter = CustomerListAdapter(requireContext(), displayedCustomers)
+        adapter = CustomerListAdapter(requireContext(), displayedCustomers) { selectedCustomer ->
+            if (selectedCustomer != null) {
+                Toast.makeText(requireContext(), "Klant geselecteerd: ${selectedCustomer.fullName}", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(requireContext(), "Geen klant geselecteerd", Toast.LENGTH_SHORT).show()
+            }
+        }
         binding.lvCustomerList.adapter = adapter
 
         setupUiListeners()

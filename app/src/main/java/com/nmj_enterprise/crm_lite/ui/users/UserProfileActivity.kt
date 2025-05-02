@@ -12,15 +12,19 @@ import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.repository.UserRepository
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
+import com.nmj_enterprise.crm_lite.service.ImagePickerService
 
 class UserProfileActivity : AppCompatActivity() {
     private lateinit var loadingDialog: LoadingScreenService
+    private val imagePickerService = ImagePickerService()
+    
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         loadingDialog = LoadingScreenService()
         loadingDialog.show(supportFragmentManager, "loading")
 
         setContentView(R.layout.activity_user_profile)
+        val ivUserLogo = findViewById<ImageView>(R.id.iv_profile_picture)
         val userId = FirebaseAuth.getInstance().currentUser?.uid
         if (userId == null) {
             // Als er geen userId is, ga terug naar de vorige pagina
@@ -47,12 +51,15 @@ class UserProfileActivity : AppCompatActivity() {
                 findViewById<TextView>(R.id.tv_ibannumber).text = user.ibanNumber
                 findViewById<TextView>(R.id.tv_license).text = user.licenseKey
                 if (user.logoUrl.isEmpty()) {
-                    val ivUserLogo = findViewById<ImageView>(R.id.iv_profile_picture)
+
                     ivUserLogo.setImageDrawable(ResourcesCompat.getDrawable(resources,
                         R.drawable.test_image_user, null))
+                } else {
+                    val bitmap = imagePickerService.loadImageFromBase64(user.logoUrl)
+                    bitmap?.let {
+                        Glide.with(this).load(it).into(ivUserLogo)
+                    }
                 }
-                Glide.with(this).load(user.logoUrl).into(findViewById(R.id.iv_profile_picture))
-                loadingDialog.dismiss()
             }.onFailure { exception ->
                 Toast.makeText(this, "Er is een fout opgetreden bij het ophalen van de gebruiker: ${exception.message}", Toast.LENGTH_SHORT).show()
                 loadingDialog.dismiss()

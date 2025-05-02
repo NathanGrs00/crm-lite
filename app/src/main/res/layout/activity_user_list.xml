@@ -76,7 +76,7 @@
         android:layout_height="0dp"
         android:layout_marginStart="20dp"
         android:layout_marginEnd="20dp"
-        android:layout_weight="7"
+        android:layout_weight="6"
         android:orientation="vertical">
 
         <TextView
@@ -104,32 +104,48 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:orientation="horizontal">
+        android:layout_height="0dp"
+        android:layout_weight="2"
+        android:orientation="vertical"
+        android:padding="20dp">
 
-        <Button
-            android:id="@+id/btn_add_user"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="15dp"
             android:layout_weight="1"
-            android:background="@drawable/bg_button_purple"
-            android:text="@string/buttontext_add_user" />
+            android:gravity="center"
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btn_select_user"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="15dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_button_purple"
-            android:padding="10dp"
-            android:text="@string/buttontext_select_user"
-            android:textSize="20sp" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_add_user"
+                android:layout_width="0dp"
+                android:layout_height="75dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_purple"
+                android:backgroundTint="@color/purple_500"
+                android:fontFamily="@font/montserrat_bold"
+                android:padding="12dp"
+                android:text="@string/buttontext_add_user"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_white"
+                android:textSize="16sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_select_user"
+                android:layout_width="0dp"
+                android:layout_height="75dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_purple"
+                android:backgroundTint="@color/primary_blue"
+                android:fontFamily="@font/montserrat_bold"
+                android:maxLines="1"
+                android:padding="12dp"
+                android:text="@string/buttontext_select_user"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_white"
+                android:textSize="16sp" />
+        </LinearLayout>
     </LinearLayout>
 
 </LinearLayout>

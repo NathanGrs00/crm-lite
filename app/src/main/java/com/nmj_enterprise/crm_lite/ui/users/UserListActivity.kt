@@ -1,14 +1,22 @@
 package com.nmj_enterprise.crm_lite.ui.users
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.ListView
+import android.widget.Toast
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
+import com.nmj_enterprise.crm_lite.MainActivity
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.controller.UserController
 import com.nmj_enterprise.crm_lite.model.User
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
+import com.nmj_enterprise.crm_lite.repository.UserRepository
+import kotlinx.coroutines.selects.select
 import java.util.Locale
 
 class UserListActivity : AppCompatActivity() {
@@ -21,6 +29,7 @@ class UserListActivity : AppCompatActivity() {
     private lateinit var cancelButton: ImageView
     private lateinit var listView: ListView
     private lateinit var loadingDialog: LoadingScreenService
+    private var selectedUser: User? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +42,18 @@ class UserListActivity : AppCompatActivity() {
         initViews()
         setupUserList()
         setupSearchFunctionality()
+
+        val btnNewUser = findViewById<Button>(R.id.btn_add_user)
+        btnNewUser.setOnClickListener {
+            val intent = Intent(this, UserMutateActivity::class.java)
+            startActivity(intent)
+        }
+        val btnEditUser = findViewById<Button>(R.id.btn_select_user)
+        btnEditUser.setOnClickListener {
+            selectedUser?.let { user ->
+                loginAsUser(user)
+            } ?: Toast.makeText(this, "Selecteer een gebruiker", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun initViews() {
@@ -43,32 +64,35 @@ class UserListActivity : AppCompatActivity() {
     }
 
     private fun setupUserList() {
-        originalUsers = listOf(
-            User(
-                id = "1",
-                companyName = "Van Baars Finance",
-                logoUrl = "https://example.com/logos/vanbaars.jpg"
-            ),
-            User(
-                id = "2",
-                companyName = "Dijkstra Accountants",
-                logoUrl = ""
-            )
-        )
-
-        filteredUsers.addAll(originalUsers)
+        val userRepository = UserRepository()
         adapter = UserListAdapter(this, filteredUsers)
         listView.adapter = adapter
 
-
-        // gebruiker selecteren - geselecteerde persoon tonen
-        listView.setOnItemClickListener { parent, view, position, id ->
-            // Reset vorige selectie
-            for (i in 0 until parent.childCount) {
-                parent.getChildAt(i)?.isActivated = false
+        userRepository.getUserListByAdminId("1") { result ->
+            result.onSuccess { users ->
+                originalUsers = users
+                filteredUsers.clear()
+                filteredUsers.addAll(originalUsers)
+                adapter.notifyDataSetChanged()
             }
-            // Markeer huidige item als geselecteerd
-            view.isActivated = true
+            result.onFailure {
+                Toast.makeText(
+                    this,
+                    "Er is iets misgegaan bij het ophalen van de gebruikers.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+
+            // gebruiker selecteren - geselecteerde persoon tonen
+            listView.setOnItemClickListener { parent, view, position, id ->
+                selectedUser = filteredUsers[position]
+                // Reset vorige selectie
+                for (i in 0 until parent.childCount) {
+                    parent.getChildAt(i)?.isActivated = false
+                }
+                // Markeer huidige item als geselecteerd
+                view.isActivated = true
+            }
         }
     }
 
@@ -132,5 +156,24 @@ class UserListActivity : AppCompatActivity() {
             }
         )
         adapter.notifyDataSetChanged()
+    }
+
+    private fun loginAsUser(user: User) {
+        val firebaseAuth = FirebaseAuth.getInstance()
+
+        firebaseAuth.signInWithEmailAndPassword(user.email, user.password)
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    val intent = Intent(this, MainActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Toast.makeText(
+                        this,
+                        "Failed to log in as ${user.companyName}: ${task.exception?.message}",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
     }
 }

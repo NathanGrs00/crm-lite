@@ -127,6 +127,7 @@ class QuoteFragment : Fragment() {
         val quoteController = QuoteController()
         quoteController.getQuoteList(userId) { result ->
             result.onSuccess { quotes ->
+                println(quotes)
                 quoteList.clear()
                 quoteList.addAll(quotes)
                 adapter.notifyDataSetChanged()
