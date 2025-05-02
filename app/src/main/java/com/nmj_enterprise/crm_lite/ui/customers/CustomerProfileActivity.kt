@@ -14,6 +14,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.content.res.ResourcesCompat
 import com.bumptech.glide.Glide
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
@@ -22,12 +23,16 @@ import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.Document
+import com.nmj_enterprise.crm_lite.model.Quote
+import com.nmj_enterprise.crm_lite.model.QuoteLine
+import com.nmj_enterprise.crm_lite.service.ImagePickerService
 import com.nmj_enterprise.crm_lite.ui.documents.DocumentAdapter
 import com.nmj_enterprise.crm_lite.ui.quote.QuoteAdapter
 import com.nmj_enterprise.crm_lite.ui.quote.QuoteCreateActivity
 
 class CustomerProfileActivity : AppCompatActivity() {
     private var customer: Customer? = null
+    private val imagePickerService = ImagePickerService()
 
     override fun onCreate( savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -145,16 +150,19 @@ class CustomerProfileActivity : AppCompatActivity() {
         notes.setText(customer?.notes)
         notes.movementMethod = ScrollingMovementMethod()
 
-
-        if (customer?.logoUrl?.isNotBlank() == true) {
-            Glide.with(this)
-                .load(customer?.logoUrl)
-                .placeholder(R.drawable.test_image_user)
-                .error(R.drawable.test_image_user)
-                .into(ivProfilePicture)
+        customer?.let {
+            tvCustomerName.text = it.fullName
+            if (it.logoUrl.isEmpty()) {
+                ivProfilePicture.setImageDrawable(
+                    ResourcesCompat.getDrawable(resources, R.drawable.test_image_user, null)
+                )
             } else {
-                ivProfilePicture.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.test_image_user))
+                val bitmap = imagePickerService.loadImageFromBase64(it.logoUrl)
+                bitmap?.let { bmp ->
+                    Glide.with(this).load(bmp).into(ivProfilePicture)
+                }
             }
+        }
         setupNotesScrolling(notes)
     }
 

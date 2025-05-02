@@ -1,3 +1,5 @@
+package com.nmj_enterprise.crm_lite.ui.products
+
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -10,8 +12,11 @@ import com.nmj_enterprise.crm_lite.model.Product
 
 class ProductAdapter(
     private val ctx: Context,
-    private var products: MutableList<Product>
+    private var products: MutableList<Product>,
+    private val onProductSelected: (Product?) -> Unit
 ) : ArrayAdapter<Product>(ctx, R.layout.item_product, products) {
+
+    private var selectedPosition: Int = -1
 
     fun updateList(newProducts: List<Product>) {
         products.clear()
@@ -19,15 +24,8 @@ class ProductAdapter(
         notifyDataSetChanged()
     }
 
-    private var selectedPosition: Int = -1
-
-    fun setSelectedPosition(position: Int) {
-        selectedPosition = position
-        notifyDataSetChanged()
-    }
-
     fun getSelectedProduct(): Product? {
-        return if (selectedPosition != -1) getItem(selectedPosition) else null
+        return if (selectedPosition != -1) products[selectedPosition] else null
     }
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
@@ -49,6 +47,12 @@ class ProductAdapter(
             view.setBackgroundResource(R.drawable.selected_border)
         } else {
             view.setBackgroundColor(purpleColor)
+        }
+
+        view.setOnClickListener {
+            selectedPosition = if (position == selectedPosition) -1 else position
+            notifyDataSetChanged()
+            onProductSelected(getSelectedProduct())
         }
 
         return view

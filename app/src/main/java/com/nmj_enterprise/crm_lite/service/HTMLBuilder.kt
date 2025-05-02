@@ -33,8 +33,8 @@ class HTMLBuilder {
                 <td>${product?.description}</td>
                 <td>${item.quantity}</td>
                 <td>${product?.price}</td>
-                <td>$lineTax</td>
-                <td>$lineGross</td>
+                <td>${item.taxPercent}</td>
+                <td>${"%.2f".format(lineGross)}</td>
             </tr>
             """
         }
@@ -113,7 +113,7 @@ class HTMLBuilder {
                                 <th>Omschrijving</th>
                                 <th>Aantal</th>
                                 <th>Prijs p.p.</th>
-                                <th>BTW</th>
+                                <th>BTW %</th>
                                 <th>Totaal</th>
                             </tr>    
                         </thead>

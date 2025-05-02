@@ -21,7 +21,11 @@ class ProductRepository {
             // Als het ophalen van de producten is gelukt
             .addOnSuccessListener { result ->
                 // Maakt een lijst aan en vult deze met de producten
-                val productList = result.map { it.toObject(Product::class.java) }
+                val productList = result.map { document ->
+                    val product = document.toObject(Product::class.java)
+                    product.id = document.id
+                    product
+                }
                 callback(Result.success(productList))
             }
             // Als het ophalen van de producten is mislukt

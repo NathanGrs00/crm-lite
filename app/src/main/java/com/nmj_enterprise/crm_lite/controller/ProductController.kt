@@ -24,7 +24,8 @@ class ProductController {
         // Als de functie false teruggeeft, dan voldoet de input niet aan de norm.
         if (!validateProduct(name, description, price, tax)) {
             // Geeft een failure terug met een exception, dat de input niet geldig is.
-            callback(Result.failure(Exception("Invalid product data")))
+            callback(Result.failure(Exception("Verkeerde productgegevens")))
+            return
         }
 
         // Als de input geldig is, dan wordt er een nieuw product aangemaakt.
@@ -46,7 +47,8 @@ class ProductController {
     // Functie om een product te updaten in de database.
     fun updateProduct(product: Product, callback: (Result<Boolean>) -> Unit) {
         if (!validateProduct(product.name, product.description, product.price, product.tax)) {
-            callback(Result.failure(Exception("Invalid product data")))
+            callback(Result.failure(Exception("Verkeerde productgegevens")))
+            return
         }
         productRepository.updateProduct(product) { result ->
             callback(result)
@@ -82,8 +84,8 @@ class ProductController {
     ): Boolean {
         // Geef true als de volgende voorwaarden waar zijn:
         return name.isNotBlank() &&
-                name.length >= 20 &&
-                price >=0 &&
+                name.length <= 20 &&
+                price >= 0 &&
                 tax >= 0 &&
                 description.length <= 50
     }

@@ -1,5 +1,6 @@
 package com.nmj_enterprise.crm_lite.ui.users
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
@@ -16,7 +17,7 @@ import com.nmj_enterprise.crm_lite.MainActivity
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.UserController
 import com.nmj_enterprise.crm_lite.repository.UserRepository
-import kotlin.math.log
+import com.nmj_enterprise.crm_lite.service.ImagePickerService
 
 class UserMutateActivity : AppCompatActivity() {
     // UI elementen
@@ -37,6 +38,7 @@ class UserMutateActivity : AppCompatActivity() {
     private lateinit var userController: UserController
 
     private var editMode: Boolean = false
+    private val imagePickerService = ImagePickerService()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,9 +70,8 @@ class UserMutateActivity : AppCompatActivity() {
             fetchUserInfo(userId)
         }
 
-        // TODO: Voeg hier een functie toe om de profielfoto te wijzigen
         findViewById<TextView>(R.id.tv_changephoto).setOnClickListener {
-            Toast.makeText(this, "Functie ontbreekt nog", Toast.LENGTH_SHORT).show()
+            imagePickerService.pickImage(this)
         }
 
         // Instellen van de knoppen
@@ -194,6 +195,7 @@ class UserMutateActivity : AppCompatActivity() {
         UserRepository().getUserById(userId) { result ->
             // Als het ophalen van de gebruiker is gelukt, vul de invoervelden in
             result.onSuccess { user ->
+                println(user)
                 etName.setText(user.companyName)
                 etPhone.setText(user.phone)
                 etEmail.setText(user.email)
@@ -213,7 +215,10 @@ class UserMutateActivity : AppCompatActivity() {
                         ResourcesCompat.getDrawable(resources, R.drawable.test_image_user, null)
                     )
                 } else {
-                    Glide.with(this).load(user.logoUrl).into(ivProfilePicture)
+                    val bitmap = imagePickerService.loadImageFromBase64(user.logoUrl)
+                    bitmap?.let {
+                        Glide.with(this).load(it).into(ivProfilePicture)
+                    }
                 }
             }.onFailure {
                 Toast.makeText(this, "Niet gelukt om gebruiker op te halen.", Toast.LENGTH_SHORT).show()
@@ -231,5 +236,16 @@ class UserMutateActivity : AppCompatActivity() {
             .setNegativeButton("Nee") { dialog, _ -> dialog.dismiss() }
             .create()
             .show()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 1001 && resultCode == Activity.RESULT_OK) {
+            val result = imagePickerService.handleImageResult(contentResolver, data)
+            result?.let { (bitmap, base64String) ->
+                ivProfilePicture.setImageBitmap(bitmap)
+                ivProfilePicture.tag = base64String
+            }
+        }
     }
 }
