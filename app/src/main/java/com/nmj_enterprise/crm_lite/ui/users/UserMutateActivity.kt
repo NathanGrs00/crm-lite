@@ -2,11 +2,7 @@ package com.nmj_enterprise.crm_lite.ui.users
 
 import android.app.Activity
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.ImageDecoder
-import android.os.Build
 import android.os.Bundle
-import android.provider.MediaStore
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
@@ -22,8 +18,6 @@ import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.UserController
 import com.nmj_enterprise.crm_lite.repository.UserRepository
 import com.nmj_enterprise.crm_lite.service.ImagePickerService
-import java.io.ByteArrayOutputStream
-import kotlin.math.log
 
 class UserMutateActivity : AppCompatActivity() {
     // UI elementen
