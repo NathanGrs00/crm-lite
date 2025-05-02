@@ -1,23 +1,30 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="loading_welcome">Welkom!</string>
-    <string name="app_name">CRM-Lite</string>
-    <string name="title_home">Home</string>
-    <string name="title_products">Producten</string>
-    <string name="title_customers">Klanten</string>
-    <string name="title_customer">Klant</string>
-    <string name="title_customerdetails">Klantendetails</string>
-    <string name="title_customer_list">Klantenlijst</string>
-    <string name="title_quote">Offertes</string>
-    <string name="title_support">Contact</string>
-    <string name="title_welcome">Welkom</string>
-    <string name="title_profile">Profiel</string>
-    <string name="title_documents">Documenten</string>
-    <string name="title_notes">Notities</string>
-    <string name="title_products_list">Productenlijst</string>
-    <string name="title_users">Gebruikers</string>
 
+    <!-- App Info -->
+    <string name="app_name">CRM-Lite</string>
+    <string name="loading_welcome">Welkom!</string>
+
+    <!-- Titles -->
+    <string name="title_customer">Klant</string>
+    <string name="title_customers">Klanten</string>
+    <string name="title_customer_list">Klantenlijst</string>
+    <string name="title_customerdetails">Klantendetails</string>
+    <string name="title_customer_select">Klant selecteren</string>
+    <string name="title_description">Omschrijving</string>
+    <string name="title_documents">Documenten</string>
+    <string name="title_home">Home</string>
+    <string name="title_login">Login</string>
+    <string name="title_notes">Notities</string>
+    <string name="title_product">Product</string>
+    <string name="title_products">Producten</string>
+    <string name="title_products_list">Productenlijst</string>
+    <string name="title_profile">Profiel</string>
+    <string name="title_quote">Offertes</string>
     <string name="title_quote_number">Quote nummer</string>
     <string name="title_register">Registreren</string>
+    <string name="title_support">Contact</string>
+    <string name="title_users">Gebruikers</string>
+    <string name="title_welcome">Welkom</string>
     <string name="title_login">Login</string>
     <string name="title_product">Product</string>
     <string name="title_description">Omschrijving</string>
@@ -30,97 +37,105 @@
     <string name="description_search_button">Search icon</string>
     <string name="description_search_bar">Zoekbalk</string>
 
-    <string name="description_save_button">Opslaan Icon</string>
-    <string name="description_search">Search icon</string>
+
+    <!-- Descriptions -->
+    <string name="description_add_products">Producten toevoegen</string>
     <string name="description_back_button">Back icon</string>
+    <string name="description_changephoto">Verander foto</string>
+    <string name="description_companyinfo">Bedrijfsgegevens</string>
+    <string name="description_contactinfo">Contactgegevens</string>
+    <string name="description_delete_product">Producten verwijderen</string>
     <string name="description_document_icon">Pdf icon</string>
     <string name="description_document_name">Pdf name</string>
     <string name="description_dropdown_button">Dropdown knop</string>
-    <string name="title_customer_select">Klant selecteren</string>
-
+    <string name="description_email">info@crmlite.nl</string>
+    <string name="description_kvk">KvK-nummer (optioneel)</string>
+    <string name="description_licenseinfo">Licentie</string>
+    <string name="description_loading">De applicatie wordt geladen.</string>
+    <string name="description_locationinfo">Locatiegegevens</string>
     <string name="description_login_choice">Gemakkelijk offertes genereren voor uw bedrijf.</string>
     <string name="description_login_details">Login met uw e-mail en wachtwoord.</string>
     <string name="description_login_details_02">Wachtwoord vergeten?</string>
     <string name="description_login_details_03">Klik hier.</string>
-
-
-    <string name="word_unlock">Ontgrendel</string>
-    <string name="license_description">U kunt nog X klanten en X offertes aanmaken.</string>
-
-    <string name="description_contactinfo">Contactgegevens</string>
-    <string name="description_locationinfo">Locatiegegevens</string>
-    <string name="description_companyinfo">Bedrijfsgegevens</string>
-    <string name="description_licenseinfo">Licentie</string>
-    <string name="description_paymentinfo">Betalingsgegevens</string>
-
-    <string name="description_quote_template">Sjabloon</string>
-    <string name="description_add_products">Producten toevoegen</string>
-    <string name="description_delete_product">Producten verwijderen</string>
-    <string name="description_template">Standaardsjabloon</string>h
-
+    <string name="description_logo">Logo</string>
     <string name="description_mutatecustomer">Bewerk details</string>
-    <string name="description_changephoto">Verander foto</string>
-    <string name="description_kvk">KvK-nummer (optioneel)</string>
-    <string name="description_email">info@crmlite.nl</string>
+    <string name="description_paymentinfo">Betalingsgegevens</string>
+    <string name="description_product_price">Prijs per stuk</string>
+    <string name="description_profile_button">Profile Icon</string>
+    <string name="description_profile_image">Profile Picture</string>
+    <string name="description_save_button">Opslaan Icon</string>
+    <string name="description_search">Search icon</string>
+    <string name="description_search_bar">Zoekbalk</string>
+    <string name="description_search_button">Search button</string>
+    <string name="description_template">Standaardsjabloon</string>
+    <string name="description_quote_template">Sjabloon</string>
     <string name="description_phone">0612345678</string>
 
+    <!-- Icon Descriptions -->
+    <string name="document_icon">Document Icon</string>
+    <string name="icon_description">Icoon</string>
+    <string name="icon_description_add">Toevoegen</string>
+    <string name="icon_description_cancel">Annuleren</string>
+    <string name="icon_description_delete">Verwijderen</string>
+    <string name="icon_description_edit">Bewerken</string>
+    <string name="icon_description_save">Opslaan</string>
 
-    <string name="placeholder_username">Gebruikersnaam</string>
-    <string name="placeholder_email">Email</string>
-    <string name="placeholder_phone">Telefoonnummer</string>
-    <string name="placeholder_website">Website</string>
+    <!-- Placeholders -->
     <string name="placeholder_address" tools:ignore="Typos">Adres</string>
-    <string name="placeholder_number">Nummer</string>
-    <string name="placeholder_postalcode">Postcode</string>
-    <string name="placeholder_place">Plaats</string>
-    <string name="placeholder_country">Land</string>
-    <string name="placeholder_kvk">KVK-nummer</string>
-    <string name="placeholder_iban">IBAN</string>
-    <string name="placeholder_iban_nummer">IBAN-nummer</string>
     <string name="placeholder_btw">BTW</string>
     <string name="placeholder_btw_nummer">BTW-nummer</string>
-    <string name="placeholder_license">LicentieVersie</string>
-    <string name="placeholder_customername">Klantnaam</string>
-    <string name="placeholder_paymentmethod">Betalingsmanier</string>
-    <string name="placeholder_notes">Schrijf hier notities op…</string>
     <string name="placeholder_companyName">Bedrijfsnaam</string>
-    <string name="placeholder_password">Wachtwoord</string>
+    <string name="placeholder_country">Land</string>
+    <string name="placeholder_customername">Klantnaam</string>
+    <string name="placeholder_email">Email</string>
+    <string name="placeholder_iban">IBAN</string>
+    <string name="placeholder_iban_nummer">IBAN-nummer</string>
+    <string name="placeholder_kvk">KVK-nummer</string>
+    <string name="placeholder_license">LicentieVersie</string>
     <string name="placeholder_name">Naam</string>
+    <string name="placeholder_notes">Schrijf hier notities op…</string>
+    <string name="placeholder_number">Nummer</string>
+    <string name="placeholder_password">Wachtwoord</string>
+    <string name="placeholder_phone">Telefoonnummer</string>
+    <string name="placeholder_place">Plaats</string>
+    <string name="placeholder_postalcode">Postcode</string>
+    <string name="placeholder_paymentmethod">Betalingsmanier</string>
+    <string name="placeholder_username">Gebruikersnaam</string>
+    <string name="placeholder_website">Website</string>
 
-    <string name="buttontext_savenotes">Notities opslaan</string>
-    <string name="buttontext_newquote">Nieuwe offerte</string>
-    <string name="buttontext_open_quote">Openen</string>
-    <string name="buttontext_newdocument">Nieuw document koppelen</string>
-    <string name="buttontext_to_customerdetails">Contactgegevens</string>
-
+    <!-- Buttons -->
+    <string name="buttontext_add_customer">Nieuwe klant</string>
     <string name="buttontext_add_product">Nieuw product</string>
+    <string name="buttontext_add_user">Nieuwe gebruiker</string>
+    <string name="buttontext_contact">Neem contact op</string>
+    <string name="buttontext_edit_product">Bewerken</string>
     <string name="buttontext_add_customer">Nieuwe klant</string>
     <string name="buttontext_select_customer">Openen</string>
 
     <string name="hint_search_bar">Zoek klant</string>
-
     <string name="buttontext_login">Login</string>
-    <string name="buttontext_contact">Neem contact op</string>
     <string name="buttontext_new_product">Nieuw product</string>
-    <string name="buttontext_edit_product">Bewerken</string>
-    <string name="buttontext_add_user">Nieuwe gebruiker</string>
+    <string name="buttontext_newdocument">Nieuw document koppelen</string>
+    <string name="buttontext_newquote">Nieuwe offerte</string>
+    <string name="buttontext_open_quote">Openen</string>
+    <string name="buttontext_savenotes">Notities opslaan</string>
+    <string name="buttontext_select_customer">Openen</string>
     <string name="buttontext_select_user">Openen</string>
+    <string name="buttontext_to_customerdetails">Contactgegevens</string>
 
-
-    <string name="document_icon">Document Icon</string>
-    <string name="icon_description">Icoon</string>
-    <string name="icon_description_save">Opslaan</string>
-    <string name="icon_description_edit">Bewerken</string>
-    <string name="icon_description_delete">Verwijderen</string>
-    <string name="icon_description_add">Toevoegen</string>
-    <string name="icon_description_cancel">Annuleren</string>
-
+    <!-- Hints -->
+    <string name="hint_product_description">Omschrijving</string>
     <string name="hint_product_name">Naam </string>
     <string name="hint_product_price">Prijs</string>
+    <string name="hint_search_bar">Zoek klant</string>
     <string name="hint_product_tax">BTW percentage</string>
     <string name="hint_product_description">Omschrijving</string>
 
+    <!-- Misc -->
+    <string name="license_description">U kunt nog X klanten en X offertes aanmaken.</string>
+    <string name="word_unlock">Ontgrendel</string>
 
+    <!-- Arrays -->
     <string-array name="payment_methods">
         <item>Creditcard</item>
         <item>PayPal</item>
@@ -130,6 +145,5 @@
         <item>Factuur</item>
         <item>Automatische incasso</item>
     </string-array>
-
 
 </resources>
