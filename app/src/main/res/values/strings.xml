@@ -23,7 +23,6 @@
     <string name="title_description">Omschrijving</string>
 
     <string name="description_profile_button">Profile Icon</string>
-    <string name="description_search_button">Search button</string>
     <string name="description_profile_image">Profile Picture</string>
     <string name="description_loading">De applicatie wordt geladen.</string>
     <string name="description_logo">Logo</string>
@@ -95,7 +94,6 @@
     <string name="buttontext_to_customerdetails">Contactgegevens</string>
 
     <string name="buttontext_add_product">Nieuw product</string>
-    <string name="buttontext_edit_product">Bewerken</string>
     <string name="buttontext_add_customer">Nieuwe klant</string>
     <string name="buttontext_select_customer">Openen</string>
 
