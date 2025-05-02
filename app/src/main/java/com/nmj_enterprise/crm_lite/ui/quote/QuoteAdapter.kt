@@ -7,9 +7,12 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.model.Quote
+import com.nmj_enterprise.crm_lite.repository.QuoteRepository
 import java.text.SimpleDateFormat
 import java.util.Locale
 
@@ -29,6 +32,21 @@ class QuoteAdapter(
             .inflate(R.layout.list_item_profile, parent, false)
 
         val quote = quoteList[position]
+        val deleteButton = view.findViewById<ImageView>(R.id.iv_delete_button)
+
+        deleteButton.visibility = if (position == selectedPosition) View.VISIBLE else View.GONE
+        deleteButton.setOnClickListener {
+            onQuoteSelected(null) // Deselect the item
+            AlertDialog.Builder(context)
+                .setTitle("Bevestiging")
+                .setMessage("Weet u zeker dat u deze offerte wilt verwijderen?")
+                .setPositiveButton("Ja") { _, _ ->
+                    // Call a method to delete the quote
+                    deleteQuote(quote)
+                }
+                .setNegativeButton("Nee", null)
+                .show()
+        }
 
         val customerController = CustomerController()
         customerController.getCustomerById(quote.customerId) { result ->
@@ -66,5 +84,17 @@ class QuoteAdapter(
 
     private fun getSelectedQuote(): Quote? {
         return if (selectedPosition != -1) quoteList[selectedPosition] else null
+    }
+
+    private fun deleteQuote(quote: Quote) {
+        val quoteRepository = QuoteRepository()
+        quoteRepository.deleteQuote(quote.id) { result ->
+            result.onSuccess {
+                Toast.makeText(context, "Offerte verwijderd", Toast.LENGTH_SHORT).show()
+                notifyDataSetChanged() // Refresh the list
+            }.onFailure { exception ->
+                Toast.makeText(context, "Fout bij verwijderen: ${exception.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 }

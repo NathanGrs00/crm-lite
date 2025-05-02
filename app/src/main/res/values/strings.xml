@@ -33,6 +33,7 @@
     <string name="description_companyinfo">Bedrijfsgegevens</string>
     <string name="description_contactinfo">Contactgegevens</string>
     <string name="description_delete_product">Producten verwijderen</string>
+    <string name="description_delete_quote">Offerte verwijderen</string>
     <string name="description_document_icon">Pdf icon</string>
     <string name="description_document_name">Pdf name</string>
     <string name="description_dropdown_button">Dropdown knop</string>
