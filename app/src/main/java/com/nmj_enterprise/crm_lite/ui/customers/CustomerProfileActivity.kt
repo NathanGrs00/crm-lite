@@ -19,9 +19,12 @@ import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.CustomerController
+import com.nmj_enterprise.crm_lite.controller.PdfController
+import com.nmj_enterprise.crm_lite.controller.ProductController
 import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.Document
+import com.nmj_enterprise.crm_lite.repository.UserRepository
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 import com.nmj_enterprise.crm_lite.service.ImagePickerService
 import com.nmj_enterprise.crm_lite.ui.documents.DocumentAdapter
@@ -32,6 +35,7 @@ class CustomerProfileActivity : AppCompatActivity() {
     private var customer: Customer? = null
     private lateinit var loadingDialog: LoadingScreenService
     private val imagePickerService = ImagePickerService()
+    private val customerController = CustomerController()
 
     override fun onCreate( savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,8 +47,6 @@ class CustomerProfileActivity : AppCompatActivity() {
             ?: // Als er geen gebruiker is ingelogd, stop de uitvoering
             return
 
-        // Roept customerController aan om functies te gebruiken.
-        val customerController = CustomerController()
         // Haal de klantId op uit de intent.
         val customerId = intent.getStringExtra("customerId")!!
         // Haal de klant op uit de database.
@@ -113,14 +115,67 @@ class CustomerProfileActivity : AppCompatActivity() {
         // Zorgen dat de listview de juiste data heeft, maakt gebruik van de QuoteAdapter.
         val lvQuotes: ListView = findViewById(R.id.lv_quotes)
         val quoteController = QuoteController()
-        println(customerId)
-        println(userId)
         quoteController.getQuoteListByCustomerId(userId, customerId) { result ->
             result.onSuccess { quotes ->
-                println(quotes)
                 val quoteAdapter = QuoteAdapter(this, quotes) { quote ->
                     if (quote != null) {
-                        println("Quote selected: ${quote.id}")
+                        val userRepository = UserRepository()
+                        val productController = ProductController()
+
+                        // Fetch the user
+                        userRepository.getUserById(userId) { userResult ->
+                            userResult.onSuccess { user ->
+                                // Fetch the customer
+                                customerController.getCustomerById(quote.customerId) { customerResult ->
+                                    customerResult.onSuccess customerOnSuccess@{ customer ->
+                                        if (customer == null) {
+                                            Toast.makeText(
+                                                this,
+                                                "Geen klant gevonden",
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                            return@customerOnSuccess
+                                        }
+
+                                        // Fetch products for the quote
+                                        val productIds = quote.productQuantities.keys
+                                        productController.getProductsByIds(productIds) { productResult ->
+                                            productResult.onSuccess { products ->
+                                                val productMap = products.associateBy { it.id }
+
+                                                // Generate and send the quote
+                                                val pdfController = PdfController()
+                                                pdfController.generateAndSendQuote(
+                                                    this,
+                                                    customer,
+                                                    user,
+                                                    quote,
+                                                    productMap
+                                                )
+                                            }.onFailure { exception ->
+                                                Toast.makeText(
+                                                    this,
+                                                    "Fout bij het ophalen van producten: ${exception.message}",
+                                                    Toast.LENGTH_SHORT
+                                                ).show()
+                                            }
+                                        }
+                                    }.onFailure { exception ->
+                                        Toast.makeText(
+                                            this,
+                                            "Fout bij het ophalen van de klant: ${exception.message}",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
+                                }
+                            }.onFailure { exception ->
+                                Toast.makeText(
+                                    this,
+                                    "Fout bij het ophalen van de gebruiker: ${exception.message}",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        }
                     }
                 }
                 lvQuotes.adapter = quoteAdapter
@@ -128,6 +183,7 @@ class CustomerProfileActivity : AppCompatActivity() {
                 Toast.makeText(this, "Fout bij het ophalen van offertes", Toast.LENGTH_SHORT).show()
             }
         }
+
 
         val btnNewQuote = findViewById<Button>(R.id.btn_quote_new)
         btnNewQuote.setOnClickListener {
@@ -148,8 +204,6 @@ class CustomerProfileActivity : AppCompatActivity() {
         val ivProfilePicture = findViewById<ImageView>(R.id.iv_profile_picture)
         val notes = findViewById<EditText>(R.id.et_notesfield)
 
-
-        tvCustomerName.text = customer?.fullName
         // --- Notitieveld ---
         notes.setText(customer?.notes)
         notes.movementMethod = ScrollingMovementMethod()

@@ -91,7 +91,6 @@ class ProductEditActivity : AppCompatActivity() {
             product.price = price
             product.description = description
             product.taxPercent = taxDouble
-            println(product)
 
             if (product.id.isEmpty()) {
                 // Nieuw product aanmaken

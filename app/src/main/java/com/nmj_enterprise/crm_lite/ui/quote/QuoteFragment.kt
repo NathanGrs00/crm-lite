@@ -73,14 +73,14 @@ class QuoteFragment : Fragment() {
                     userResult.onSuccess { user ->
                         // Fetch the customer
                         customerController.getCustomerById(quote.customerId) { customerResult ->
-                            customerResult.onSuccess { customer ->
+                            customerResult.onSuccess customerResult@ { customer ->
                                 if (customer == null) {
                                     Toast.makeText(
                                         requireContext(),
                                         "Geen klant gevonden",
                                         Toast.LENGTH_SHORT
                                     ).show()
-                                    return@onSuccess
+                                    return@customerResult
                                 }
 
                                 // Fetch products for the quote
@@ -140,7 +140,6 @@ class QuoteFragment : Fragment() {
         val quoteController = QuoteController()
         quoteController.getQuoteList(userId) { result ->
             result.onSuccess { quotes ->
-                println(quotes)
                 quoteList.clear()
                 quoteList.addAll(quotes)
                 adapter.notifyDataSetChanged()
