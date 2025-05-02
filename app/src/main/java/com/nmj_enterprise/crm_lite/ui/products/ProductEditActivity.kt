@@ -7,7 +7,6 @@ import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.controller.ProductController
 import com.nmj_enterprise.crm_lite.databinding.ActivityProductEditBinding
 import com.nmj_enterprise.crm_lite.model.Product
-import com.nmj_enterprise.crm_lite.repository.ProductRepository
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 
 
@@ -55,7 +54,7 @@ class ProductEditActivity : AppCompatActivity() {
                 currentProduct = product
                 binding.etProductName.setText(product.name)
                 binding.etProductPrice.setText(product.price.toString())
-                binding.etProductTax.setText(product.tax.toString())
+                binding.etProductTax.setText(product.taxPercent.toString())
                 binding.etDescriptionInfo.setText(product.description)
                 loadingDialog.dismiss()
             }.onFailure { exception ->
@@ -91,7 +90,7 @@ class ProductEditActivity : AppCompatActivity() {
             product.name = name
             product.price = price
             product.description = description
-            product.tax = taxDouble
+            product.taxPercent = taxDouble
             println(product)
 
             if (product.id.isEmpty()) {

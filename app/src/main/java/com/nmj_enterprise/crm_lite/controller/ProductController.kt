@@ -35,7 +35,7 @@ class ProductController {
             name = name,
             description = description,
             price = price,
-            tax = tax
+            taxPercent = tax
         )
         // Hier wordt het product opgeslagen in de database.
         productRepository.addProduct(product) { result ->
@@ -46,7 +46,7 @@ class ProductController {
 
     // Functie om een product te updaten in de database.
     fun updateProduct(product: Product, callback: (Result<Boolean>) -> Unit) {
-        if (!validateProduct(product.name, product.description, product.price, product.tax)) {
+        if (!validateProduct(product.name, product.description, product.price, product.taxPercent)) {
             callback(Result.failure(Exception("Verkeerde productgegevens")))
             return
         }
@@ -88,5 +88,11 @@ class ProductController {
                 price >= 0 &&
                 tax >= 0 &&
                 description.length <= 50
+    }
+
+    fun getProductsByIds(productIds: Set<String>, callback: (Result<List<Product>>) -> Unit) {
+        productRepository.getProductsByIds(productIds) { result ->
+            callback(result)
+        }
     }
 }

@@ -2,7 +2,6 @@ package com.nmj_enterprise.crm_lite.controller
 
 import com.google.firebase.Timestamp
 import com.nmj_enterprise.crm_lite.model.Quote
-import com.nmj_enterprise.crm_lite.model.QuoteLine
 import com.nmj_enterprise.crm_lite.repository.QuoteRepository
 import java.util.Calendar
 
@@ -21,18 +20,21 @@ class QuoteController {
         quoteRepository.getQuoteListPerCustomer(userId, customerId, callback)
     }
 
-    fun addQuote(userId: String,
-                 customerId: String,
-                 template: String,
-                 createdDate: Timestamp,
-                 productsList: List<QuoteLine>,
-                 callback: (Result<Quote>) -> Unit) {
-
-        val subtotal = productsList.sumOf { product ->
-            product.quantity * product.unitPrice
+    fun addQuote(
+        userId: String,
+        customerId: String,
+        template: String,
+        createdDate: Timestamp,
+        productQuantities: Map<String, Int>,
+        productPrices: Map<String, Double>, // Map of productId to unit price
+        productTaxes: Map<String, Double>, // Map of productId to tax percentage
+        callback: (Result<Quote>) -> Unit
+    ) {
+        val subtotal = productQuantities.entries.sumOf { (productId, quantity) ->
+            quantity * (productPrices[productId] ?: 0.0)
         }
-        val total = productsList.sumOf { product ->
-            product.quantity * product.unitPrice * (product.taxPercent / 100)
+        val total = productQuantities.entries.sumOf { (productId, quantity) ->
+            quantity * (productPrices[productId] ?: 0.0) * (1 + (productTaxes[productId] ?: 0.0) / 100)
         }
 
         val expirationDate = getExpirationDate(createdDate)
@@ -44,7 +46,7 @@ class QuoteController {
             template = template,
             createdDate = createdDate,
             expirationDate = expirationDate,
-            lineItems = productsList,
+            productQuantities = productQuantities,
             subtotal = subtotal,
             total = total
         )
@@ -55,19 +57,22 @@ class QuoteController {
         }
     }
 
-    fun updateQuote(quoteId: String,
-                    userId: String,
-                    customerId: String,
-                    template: String,
-                    createdDate: Timestamp,
-                    productsList: List<QuoteLine>,
-                    callback: (Result<Boolean>) -> Unit) {
-
-        val subtotal = productsList.sumOf { product ->
-            product.quantity * product.unitPrice
+    fun updateQuote(
+        quoteId: String,
+        userId: String,
+        customerId: String,
+        template: String,
+        createdDate: Timestamp,
+        productQuantities: Map<String, Int>,
+        productPrices: Map<String, Double>,
+        productTaxes: Map<String, Double>,
+        callback: (Result<Boolean>) -> Unit
+    ) {
+        val subtotal = productQuantities.entries.sumOf { (productId, quantity) ->
+            quantity * (productPrices[productId] ?: 0.0)
         }
-        val total = productsList.sumOf { product ->
-            product.quantity * product.unitPrice * (product.taxPercent / 100)
+        val total = productQuantities.entries.sumOf { (productId, quantity) ->
+            quantity * (productPrices[productId] ?: 0.0) * (1 + (productTaxes[productId] ?: 0.0) / 100)
         }
 
         val expirationDate = getExpirationDate(createdDate)
@@ -79,7 +84,7 @@ class QuoteController {
             template = template,
             createdDate = createdDate,
             expirationDate = expirationDate,
-            lineItems = productsList,
+            productQuantities = productQuantities,
             subtotal = subtotal,
             total = total
         )
@@ -98,22 +103,20 @@ class QuoteController {
         quoteRepository.getQuoteByName(quoteName, callback)
     }
 
-    fun validateQuote(customerId: String,
-                     template: String,
-                     productsList: List<QuoteLine>,
-                     callback: (Boolean) -> Unit) {
-        // Hier kan je de validatie logica toevoegen
-        // Bijvoorbeeld controleren of de klantId en template niet leeg zijn
+    fun validateQuote(
+        customerId: String,
+        template: String,
+        productQuantities: Map<String, Int>,
+        callback: (Boolean) -> Unit
+    ) {
         if (customerId.isEmpty() || template.isEmpty()) {
             callback(false)
             return
         }
-        // Controleer of de productenlijst niet leeg is
-        if (productsList.isEmpty()) {
+        if (productQuantities.isEmpty()) {
             callback(false)
             return
         }
-        // Als alles geldig is, geef true terug
         callback(true)
     }
 
