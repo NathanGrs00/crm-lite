@@ -41,7 +41,7 @@ class HTMLBuilder {
 
         // Hier worden de subtotalen en totaalbedragen berekend
         val subtotal = quote.lineItems.sumOf { it.unitPrice * it.quantity }
-        val totalTax = quote.lineItems.sumOf { it.unitPrice * it.quantity * it.taxPercent }
+        val totalTax = quote.lineItems.sumOf { it.unitPrice * it.quantity * (it.taxPercent / 100) }
         val total = subtotal + totalTax
 
         val dateFormatter = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())

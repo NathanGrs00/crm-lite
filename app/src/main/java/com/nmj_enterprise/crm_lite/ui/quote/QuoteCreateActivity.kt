@@ -161,6 +161,7 @@ class QuoteCreateActivity : AppCompatActivity() {
                     loadingDialog.dismiss()
                 } else {
                     Toast.makeText(this, "Geen klanten gevonden.", Toast.LENGTH_SHORT).show()
+                    loadingDialog.dismiss()
                 }
             }.onFailure {
                 Toast.makeText(

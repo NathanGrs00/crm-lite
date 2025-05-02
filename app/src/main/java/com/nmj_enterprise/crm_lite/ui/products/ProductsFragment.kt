@@ -40,9 +40,7 @@ class ProductsFragment : Fragment() {
         loadingDialog.show(parentFragmentManager, "loading")
 
         adapter = ProductAdapter(requireContext(), mutableListOf()) { selectedProduct ->
-            if (selectedProduct != null) {
-                Toast.makeText(context, "Product geselecteerd: ${selectedProduct.name}", Toast.LENGTH_SHORT).show()
-            } else {
+            if (selectedProduct == null) {
                 Toast.makeText(context, "Geen product geselecteerd", Toast.LENGTH_SHORT).show()
             }
         }

@@ -69,10 +69,11 @@ class ProductEditActivity : AppCompatActivity() {
     private fun saveProduct() {
         loadingDialog = LoadingScreenService()
         loadingDialog.show(supportFragmentManager, "loading")
-        val name = binding.etProductName.text.toString()
-        val price = binding.etProductPrice.text.toString().toDoubleOrNull() ?: 0.0
-        val description = binding.etDescriptionInfo.text.toString()
-        val taxString = binding.etProductTax.text.toString()
+        val name = binding.etProductName.text.toString().trim()
+        val priceString = binding.etProductPrice.text.toString().replace(",",".").trim()
+        val price = priceString.toDoubleOrNull() ?: 0.0
+        val description = binding.etDescriptionInfo.text.toString().trim()
+        val taxString = binding.etProductTax.text.toString().trim()
         val taxDouble = taxString.toDoubleOrNull() ?: 0.0
 
         val userId = FirebaseAuth.getInstance().uid

@@ -73,6 +73,8 @@ class UserMutateActivity : AppCompatActivity() {
         // Vul de velden in als we in de bewerkmodus zijn
         if (editMode && userId != null) {
             fetchUserInfo(userId)
+        } else {
+            loadingDialog.dismiss()
         }
 
         findViewById<TextView>(R.id.tv_changephoto).setOnClickListener {

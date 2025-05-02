@@ -77,7 +77,7 @@ class ProductController {
     }
 
     // Functie om de invoergegevens te valideren.
-    fun validateProduct(name: String,
+    private fun validateProduct(name: String,
                         description: String,
                         price: Double,
                         tax: Double
