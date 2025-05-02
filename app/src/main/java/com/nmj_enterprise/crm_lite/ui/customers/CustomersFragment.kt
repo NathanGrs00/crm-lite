@@ -39,7 +39,6 @@ class CustomersFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         loadingDialog = LoadingScreenService()
         loadingDialog.show(parentFragmentManager, "loading")
-        //TODO: add dismiss after db operation.
 
         binding.btnSelectCustomer.setOnClickListener {
             val selectedCustomer = adapter.getSelectedCustomer()
@@ -50,6 +49,11 @@ class CustomersFragment : Fragment() {
             } else {
                 Toast.makeText(requireContext(), "Selecteer een klant", Toast.LENGTH_SHORT).show()
             }
+        }
+
+        binding.btnAddCustomer.setOnClickListener {
+            val intent = Intent(requireContext(), CustomerMutateActivity::class.java)
+            startActivity(intent)
         }
 
         val userId = FirebaseAuth.getInstance().uid ?: // Als er geen gebruiker is ingelogd, stop de uitvoering
@@ -65,12 +69,14 @@ class CustomersFragment : Fragment() {
                     displayedCustomers.clear()
                     displayedCustomers.addAll(originalCustomers)
                     adapter.notifyDataSetChanged()
+                    loadingDialog.dismiss()
                 }
             } else {
                 // Foutafhandeling
                 Toast.makeText(requireContext(),
                     "Lijst met klanten kan niet worden opgehaald.",
                     Toast.LENGTH_SHORT).show()
+                loadingDialog.dismiss()
             }
         }
 

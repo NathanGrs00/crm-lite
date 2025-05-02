@@ -1,5 +1,7 @@
 package com.nmj_enterprise.crm_lite.ui.customers
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Button
@@ -12,6 +14,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import com.bumptech.glide.Glide
+import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.model.Customer
@@ -34,7 +37,7 @@ class CustomerMutateActivity : AppCompatActivity(){
     private lateinit var loadingDialog: LoadingScreenService
 
     private var notes: String? = null
-    private var userId: String? = null
+    private var userId = FirebaseAuth.getInstance().uid
 
     private var imagePickerService = ImagePickerService()
 
@@ -240,5 +243,16 @@ class CustomerMutateActivity : AppCompatActivity(){
         // Maak de AlertDialog aan en toon deze.
         val alert = builder.create()
         alert.show()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 1001 && resultCode == Activity.RESULT_OK) {
+            val result = imagePickerService.handleImageResult(contentResolver, data)
+            result?.let { (bitmap, base64String) ->
+                ivProfilePicture.setImageBitmap(bitmap)
+                ivProfilePicture.tag = base64String
+            }
+        }
     }
 }
