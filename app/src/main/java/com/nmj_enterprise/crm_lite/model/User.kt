@@ -18,10 +18,6 @@ class User(
     val btwNumber: String = "", // (belastingsnummer)
     val ibanNumber: String = "",
     val licenseKey: String = "",
-    val logoUrl: String = "") {
-
-    override fun toString(): String {
-        return "User(id='$id', adminId='$adminId', companyName='$companyName', email='$email', password='$password', phone='$phone', website='$website', street='$street', houseNumber='$houseNumber', place='$place', postalCode='$postalCode', country='$country', kvkNumber='$kvkNumber', btwNumber='$btwNumber', ibanNumber='$ibanNumber', licenseKey=$licenseKey, logoUrl='$logoUrl')"
-    }
-
+    val logoUrl: String = "",
+    val isAdmin: Boolean = false) {
 }
