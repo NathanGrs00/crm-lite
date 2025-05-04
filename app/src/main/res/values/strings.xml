@@ -25,17 +25,6 @@
     <string name="title_support">Contact</string>
     <string name="title_users">Gebruikers</string>
     <string name="title_welcome">Welkom</string>
-    <string name="title_login">Login</string>
-    <string name="title_product">Product</string>
-    <string name="title_description">Omschrijving</string>
-
-    <string name="description_profile_button">Profile Icon</string>
-    <string name="description_profile_image">Profile Picture</string>
-    <string name="description_loading">De applicatie wordt geladen.</string>
-    <string name="description_logo">Logo</string>
-    <string name="description_product_price">Prijs per stuk</string>
-    <string name="description_search_bar">Zoekbalk</string>
-
 
     <!-- Descriptions -->
     <string name="description_add_products">Producten toevoegen</string>
@@ -44,6 +33,7 @@
     <string name="description_companyinfo">Bedrijfsgegevens</string>
     <string name="description_contactinfo">Contactgegevens</string>
     <string name="description_delete_product">Producten verwijderen</string>
+    <string name="description_delete_quote">Offerte verwijderen</string>
     <string name="description_document_icon">Pdf icon</string>
     <string name="description_document_name">Pdf name</string>
     <string name="description_dropdown_button">Dropdown knop</string>
@@ -103,15 +93,11 @@
     <string name="placeholder_website">Website</string>
 
     <!-- Buttons -->
-    <string name="buttontext_add_customer">Nieuwe klant</string>
     <string name="buttontext_add_product">Nieuw product</string>
-    <string name="buttontext_add_user">Nieuwe gebruiker</string>
     <string name="buttontext_contact">Neem contact op</string>
     <string name="buttontext_edit_product">Bewerken</string>
     <string name="buttontext_add_customer">Nieuwe klant</string>
-    <string name="buttontext_select_customer">Openen</string>
 
-    <string name="hint_search_bar">Zoek klant</string>
     <string name="buttontext_login">Login</string>
     <string name="buttontext_new_product">Nieuw product</string>
     <string name="buttontext_add_user">Nieuwe gebruiker</string>
@@ -124,7 +110,6 @@
     <string name="buttontext_to_customerdetails">Contactgegevens</string>
 
     <!-- Hints -->
-    <string name="hint_product_description">Omschrijving</string>
     <string name="hint_product_name">Naam </string>
     <string name="hint_product_price">Prijs</string>
     <string name="hint_search_bar">Zoek klant</string>

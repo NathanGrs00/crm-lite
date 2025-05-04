@@ -51,7 +51,6 @@ class UserProfileActivity : AppCompatActivity() {
                 findViewById<TextView>(R.id.tv_ibannumber).text = user.ibanNumber
                 findViewById<TextView>(R.id.tv_license).text = user.licenseKey
                 if (user.logoUrl.isEmpty()) {
-
                     ivUserLogo.setImageDrawable(ResourcesCompat.getDrawable(resources,
                         R.drawable.test_image_user, null))
                 } else {
@@ -60,6 +59,7 @@ class UserProfileActivity : AppCompatActivity() {
                         Glide.with(this).load(it).into(ivUserLogo)
                     }
                 }
+                loadingDialog.dismiss()
             }.onFailure { exception ->
                 Toast.makeText(this, "Er is een fout opgetreden bij het ophalen van de gebruiker: ${exception.message}", Toast.LENGTH_SHORT).show()
                 loadingDialog.dismiss()

@@ -7,7 +7,6 @@ import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.controller.ProductController
 import com.nmj_enterprise.crm_lite.databinding.ActivityProductEditBinding
 import com.nmj_enterprise.crm_lite.model.Product
-import com.nmj_enterprise.crm_lite.repository.ProductRepository
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 
 
@@ -55,7 +54,7 @@ class ProductEditActivity : AppCompatActivity() {
                 currentProduct = product
                 binding.etProductName.setText(product.name)
                 binding.etProductPrice.setText(product.price.toString())
-                binding.etProductTax.setText(product.tax.toString())
+                binding.etProductTax.setText(product.taxPercent.toString())
                 binding.etDescriptionInfo.setText(product.description)
                 loadingDialog.dismiss()
             }.onFailure { exception ->
@@ -69,10 +68,11 @@ class ProductEditActivity : AppCompatActivity() {
     private fun saveProduct() {
         loadingDialog = LoadingScreenService()
         loadingDialog.show(supportFragmentManager, "loading")
-        val name = binding.etProductName.text.toString()
-        val price = binding.etProductPrice.text.toString().toDoubleOrNull() ?: 0.0
-        val description = binding.etDescriptionInfo.text.toString()
-        val taxString = binding.etProductTax.text.toString()
+        val name = binding.etProductName.text.toString().trim()
+        val priceString = binding.etProductPrice.text.toString().replace(",",".").trim()
+        val price = priceString.toDoubleOrNull() ?: 0.0
+        val description = binding.etDescriptionInfo.text.toString().trim()
+        val taxString = binding.etProductTax.text.toString().trim()
         val taxDouble = taxString.toDoubleOrNull() ?: 0.0
 
         val userId = FirebaseAuth.getInstance().uid
@@ -90,8 +90,7 @@ class ProductEditActivity : AppCompatActivity() {
             product.name = name
             product.price = price
             product.description = description
-            product.tax = taxDouble
-            println(product)
+            product.taxPercent = taxDouble
 
             if (product.id.isEmpty()) {
                 // Nieuw product aanmaken

@@ -7,8 +7,14 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.model.Quote
+import com.nmj_enterprise.crm_lite.repository.QuoteRepository
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 class QuoteAdapter(
     private val context: Context,
@@ -26,10 +32,37 @@ class QuoteAdapter(
             .inflate(R.layout.list_item_profile, parent, false)
 
         val quote = quoteList[position]
+        val deleteButton = view.findViewById<ImageView>(R.id.iv_delete_button)
+
+        deleteButton.visibility = if (position == selectedPosition) View.VISIBLE else View.GONE
+        deleteButton.setOnClickListener {
+            onQuoteSelected(null) // Deselect the item
+            AlertDialog.Builder(context)
+                .setTitle("Bevestiging")
+                .setMessage("Weet u zeker dat u deze offerte wilt verwijderen?")
+                .setPositiveButton("Ja") { _, _ ->
+                    // Call a method to delete the quote
+                    deleteQuote(quote)
+                }
+                .setNegativeButton("Nee", null)
+                .show()
+        }
+
+        val customerController = CustomerController()
+        customerController.getCustomerById(quote.customerId) { result ->
+            result.onSuccess { customer ->
+                val formattedDate = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault()).format(quote.createdDate.toDate())
+                val quoteName = "Offerte_${customer?.fullName ?: "Onbekend"}_$formattedDate"
+
+                // Update the UI with the fetched name
+                view.findViewById<TextView>(R.id.tv_doc_title).text = quoteName
+            }.onFailure {
+                view.findViewById<TextView>(R.id.tv_doc_title).text = "Onbekende_Offerte"
+            }
+        }
 
         // Toon PDF icoon en bestandsnaam
         view.findViewById<ImageView>(R.id.iv_doc_icon).setImageResource(R.drawable.ic_pdf)
-        view.findViewById<TextView>(R.id.tv_doc_title).text = getFileNameFromUrl(quote.id)
 
         // Selectie weergeven
         if (position == selectedPosition) {
@@ -49,16 +82,19 @@ class QuoteAdapter(
         return view
     }
 
-    private fun getFileNameFromUrl(url: String): String {
-        return url.ifEmpty { "Offerte" }
-    }
-
     private fun getSelectedQuote(): Quote? {
         return if (selectedPosition != -1) quoteList[selectedPosition] else null
     }
-}
 
-    // Functie om de naam van het bestand uit de URL te halen.
-    private fun getFileNameFromUrl(url: String): String {
-        return url.substringAfterLast("/")
+    private fun deleteQuote(quote: Quote) {
+        val quoteRepository = QuoteRepository()
+        quoteRepository.deleteQuote(quote.id) { result ->
+            result.onSuccess {
+                Toast.makeText(context, "Offerte verwijderd", Toast.LENGTH_SHORT).show()
+                notifyDataSetChanged() // Refresh the list
+            }.onFailure { exception ->
+                Toast.makeText(context, "Fout bij verwijderen: ${exception.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
+}

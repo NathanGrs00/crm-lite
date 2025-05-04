@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/primary_white"
     android:orientation="vertical"
-    android:weightSum="12"
+    android:weightSum="11"
     tools:context=".ui.home.HomeFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -85,7 +85,6 @@
             android:id="@+id/et_product_name"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:layout_marginTop="10dp"
             android:background="@drawable/bg_inputfield"
             android:fontFamily="@font/montserrat"
             android:hint="@string/hint_product_name"
@@ -125,7 +124,6 @@
                 android:id="@+id/et_product_price"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:layout_marginTop="10dp"
                 android:background="@drawable/bg_inputfield"
                 android:fontFamily="@font/montserrat"
                 android:hint="@string/hint_product_price"
@@ -145,11 +143,12 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:layout_weight="1.5"
+        android:gravity="center_vertical"
         android:orientation="vertical">
 
         <TextView
             android:id="@+id/tv_product_tax"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/montserrat"
             android:text="@string/hint_product_tax"
@@ -158,14 +157,14 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="horizontal">
 
             <EditText
                 android:id="@+id/et_product_tax"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:layout_marginTop="10dp"
+                android:layout_gravity="center_vertical"
                 android:background="@drawable/bg_inputfield"
                 android:fontFamily="@font/montserrat"
                 android:hint="@string/hint_product_tax"

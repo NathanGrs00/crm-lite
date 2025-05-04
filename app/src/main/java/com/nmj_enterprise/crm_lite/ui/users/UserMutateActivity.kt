@@ -18,7 +18,6 @@ import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.UserController
 import com.nmj_enterprise.crm_lite.repository.UserRepository
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
-import kotlin.math.log
 import com.nmj_enterprise.crm_lite.service.ImagePickerService
 
 class UserMutateActivity : AppCompatActivity() {
@@ -73,6 +72,8 @@ class UserMutateActivity : AppCompatActivity() {
         // Vul de velden in als we in de bewerkmodus zijn
         if (editMode && userId != null) {
             fetchUserInfo(userId)
+        } else {
+            loadingDialog.dismiss()
         }
 
         findViewById<TextView>(R.id.tv_changephoto).setOnClickListener {
@@ -200,7 +201,6 @@ class UserMutateActivity : AppCompatActivity() {
         UserRepository().getUserById(userId) { result ->
             // Als het ophalen van de gebruiker is gelukt, vul de invoervelden in
             result.onSuccess { user ->
-                println(user)
                 etName.setText(user.companyName)
                 etPhone.setText(user.phone)
                 etEmail.setText(user.email)

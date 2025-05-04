@@ -1,6 +1,7 @@
 package com.nmj_enterprise.crm_lite.controller
 
 import android.content.Context
+import android.util.Log
 import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
@@ -21,6 +22,7 @@ class PdfController {
         quote: Quote,
         productMap: Map<String, Product>
     ) {
+        Log.d("PdfController", "Customer ID: ${customer.id}")
         // Roep de HTMLBuilder aan om de HTML-inhoud te genereren, stuur de benodigde gegevens mee
         val htmlContent = HTMLBuilder().buildQuoteHTML(
             customer = customer,

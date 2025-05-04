@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.ListView
+import android.widget.NumberPicker
 import android.widget.PopupWindow
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -19,7 +20,6 @@ import com.nmj_enterprise.crm_lite.controller.ProductController
 import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.databinding.ActivityQuoteCreateBinding
 import com.nmj_enterprise.crm_lite.model.Product
-import com.nmj_enterprise.crm_lite.model.QuoteLine
 import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.repository.UserRepository
@@ -35,7 +35,7 @@ class QuoteCreateActivity : AppCompatActivity() {
     private var availableProducts: List<Product> = emptyList()
     private var selectedProducts: BooleanArray = BooleanArray(0)
     private var currentCustomer: Customer? = null
-    private var selectedQuoteLines: MutableList<QuoteLine> = mutableListOf()
+    private var productQuantities: MutableMap<String, Int> = mutableMapOf()
     private lateinit var loadingDialog: LoadingScreenService
     val userId = FirebaseAuth.getInstance().currentUser?.uid
 
@@ -96,19 +96,44 @@ class QuoteCreateActivity : AppCompatActivity() {
     }
 
     private fun showProductsPopup() {
-        val productNames =
-            availableProducts.map { "${it.name} - €${"%.2f".format(it.price)}" }.toTypedArray()
+        val inflater = LayoutInflater.from(this)
+        val popupView = inflater.inflate(R.layout.popup_product_list, null)
+        val listView = popupView.findViewById<ListView>(R.id.product_list_popup)
+
+        val productNames = availableProducts.map { it.name }.toTypedArray()
+        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, productNames)
+        listView.adapter = adapter
+
+        val selectedQuantities = mutableMapOf<String, Int>()
+
+        listView.setOnItemClickListener { _, _, position, _ ->
+            val product = availableProducts[position]
+            val dialogView = inflater.inflate(R.layout.dialog_quantity_picker, null)
+            val numberPicker = dialogView.findViewById<NumberPicker>(R.id.number_picker)
+
+            numberPicker.minValue = 1
+            numberPicker.maxValue = 50
+            numberPicker.value = selectedQuantities[product.id] ?: 1
+
+            AlertDialog.Builder(this)
+                .setTitle("Selecteer aantal voor: ${product.name}")
+                .setView(dialogView)
+                .setPositiveButton("OK") { _, _ ->
+                    selectedQuantities[product.id] = numberPicker.value
+                    updateSelectedProducts(selectedQuantities)
+                }
+                .setNegativeButton("Annuleer", null)
+                .show()
+        }
 
         AlertDialog.Builder(this)
             .setTitle("Selecteer producten")
-            .setMultiChoiceItems(productNames, selectedProducts) { _, which, isChecked ->
-                selectedProducts[which] = isChecked
-            }
-            .setPositiveButton("Opslaan") { dialog, _ ->
+            .setView(popupView)
+            .setPositiveButton("Klaar") { dialog, _ ->
                 dialog.dismiss()
-                updateSelectedProducts()
+                updateProductsListView()
             }
-            .setNegativeButton("Annuleren") { dialog, _ ->
+            .setNegativeButton("Annuleer") { dialog, _ ->
                 dialog.dismiss()
             }
             .show()
@@ -161,6 +186,7 @@ class QuoteCreateActivity : AppCompatActivity() {
                     loadingDialog.dismiss()
                 } else {
                     Toast.makeText(this, "Geen klanten gevonden.", Toast.LENGTH_SHORT).show()
+                    loadingDialog.dismiss()
                 }
             }.onFailure {
                 Toast.makeText(
@@ -173,29 +199,18 @@ class QuoteCreateActivity : AppCompatActivity() {
         }
     }
 
-    private fun updateSelectedProducts() {
-        selectedQuoteLines.clear()
-        availableProducts.forEachIndexed { index, product ->
-            if (selectedProducts[index]) {
-                selectedQuoteLines.add(
-                    QuoteLine(
-                        productId = product.id,
-                        quantity = 1,
-                        unitPrice = product.price,
-                        taxPercent = product.tax
-                    )
-                )
-            }
-        }
+    private fun updateSelectedProducts(selectedQuantities: Map<String, Int>) {
+        productQuantities.clear()
+        productQuantities.putAll(selectedQuantities)
         updateProductsListView()
     }
 
     private fun updateProductsListView() {
         productsAdapter.clear()
-        selectedQuoteLines.forEach { line ->
-            val product = availableProducts.find { it.id == line.productId }
+        productQuantities.forEach { (productId, quantity) ->
+            val product = availableProducts.find { it.id == productId }
             product?.let {
-                productsAdapter.add("${it.name} - €${"%.2f".format(it.price)}")
+                productsAdapter.add("${it.name} - €${"%.2f".format(it.price)} x $quantity")
             }
         }
         productsAdapter.notifyDataSetChanged()
@@ -224,7 +239,7 @@ class QuoteCreateActivity : AppCompatActivity() {
             return
         }
 
-        if (selectedQuoteLines.isEmpty()) {
+        if (productQuantities.isEmpty()) {
             AlertDialog.Builder(this)
                 .setTitle("Oeps!")
                 .setMessage("Kies minstens 1 product.")
@@ -233,14 +248,20 @@ class QuoteCreateActivity : AppCompatActivity() {
             loadingDialog.dismiss()
             return
         }
+
+        val productPrices = availableProducts.associate { it.id to it.price }
+        val productTaxes = availableProducts.associate { it.id to it.taxPercent }
+
         val createdDate = Timestamp.now()
 
         quoteController.addQuote(
             userId,
             customerId,
-            "Standard",
+            "Standaard",
             createdDate,
-            selectedQuoteLines
+            productQuantities,
+            productPrices,
+            productTaxes
         ) { result ->
             result.onSuccess { savedQuote ->
                 AlertDialog.Builder(this)

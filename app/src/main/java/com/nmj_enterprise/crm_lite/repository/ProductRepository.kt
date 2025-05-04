@@ -136,4 +136,29 @@ class ProductRepository {
                 callback(Result.failure(exception))
             }
     }
+
+    fun getProductsByIds(productIds: Set<String>, callback: (Result<List<Product>>) -> Unit) {
+        if (productIds.isEmpty()) {
+            callback(Result.success(emptyList()))
+            return
+        }
+
+        fbDatabase.collection("product")
+            .get()
+            .addOnSuccessListener { result ->
+                val products = result.mapNotNull { document ->
+                    if (productIds.contains(document.id)) {
+                        val product = document.toObject(Product::class.java)
+                        product.id = document.id
+                        product
+                    } else {
+                        null
+                    }
+                }
+                callback(Result.success(products))
+            }
+            .addOnFailureListener { exception ->
+                callback(Result.failure(exception))
+            }
+    }
 }

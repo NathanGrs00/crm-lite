@@ -11,9 +11,9 @@ import androidx.navigation.fragment.findNavController
 import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.controller.PdfController
+import com.nmj_enterprise.crm_lite.controller.ProductController
 import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.databinding.FragmentQuoteBinding
-import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.repository.UserRepository
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
@@ -66,33 +66,46 @@ class QuoteFragment : Fragment() {
 
                 val userRepository = UserRepository()
                 val customerController = CustomerController()
+                val productController = ProductController()
 
                 // Fetch the user
                 userRepository.getUserById(userId) { userResult ->
                     userResult.onSuccess { user ->
                         // Fetch the customer
                         customerController.getCustomerById(quote.customerId) { customerResult ->
-                            customerResult.onSuccess { customer ->
+                            customerResult.onSuccess customerResult@ { customer ->
                                 if (customer == null) {
                                     Toast.makeText(
                                         requireContext(),
                                         "Geen klant gevonden",
                                         Toast.LENGTH_SHORT
                                     ).show()
-                                    return@onSuccess
+                                    return@customerResult
                                 }
 
-                                // Generate and send the quote
-                                val pdfController = PdfController()
-                                val productMap =
-                                    mutableMapOf<String, Product>() // Populate this as needed
-                                pdfController.generateAndSendQuote(
-                                    requireContext(),
-                                    customer,
-                                    user,
-                                    quote,
-                                    productMap
-                                )
+                                // Fetch products for the quote
+                                val productIds = quote.productQuantities.keys
+                                productController.getProductsByIds(productIds) { productResult ->
+                                    productResult.onSuccess { products ->
+                                        val productMap = products.associateBy { it.id }
+
+                                        // Generate and send the quote
+                                        val pdfController = PdfController()
+                                        pdfController.generateAndSendQuote(
+                                            requireContext(),
+                                            customer,
+                                            user,
+                                            quote,
+                                            productMap
+                                        )
+                                    }.onFailure { exception ->
+                                        Toast.makeText(
+                                            requireContext(),
+                                            "Fout bij het ophalen van producten: ${exception.message}",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
+                                }
                             }.onFailure { exception ->
                                 Toast.makeText(
                                     requireContext(),
@@ -127,7 +140,6 @@ class QuoteFragment : Fragment() {
         val quoteController = QuoteController()
         quoteController.getQuoteList(userId) { result ->
             result.onSuccess { quotes ->
-                println(quotes)
                 quoteList.clear()
                 quoteList.addAll(quotes)
                 adapter.notifyDataSetChanged()
