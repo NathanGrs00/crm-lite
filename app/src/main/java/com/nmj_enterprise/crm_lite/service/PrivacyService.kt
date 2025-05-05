@@ -70,6 +70,7 @@ class PrivacyService(private val activity: Activity) {
             Toast.makeText(activity, "U moet akkoord gaan met het privacybeleid om verder te gaan.", Toast.LENGTH_SHORT).show()
         }
 
+        // Toon de dialoog.
         dialog.show()
     }
 }

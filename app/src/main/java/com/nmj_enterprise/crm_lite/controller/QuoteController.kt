@@ -3,6 +3,7 @@ package com.nmj_enterprise.crm_lite.controller
 import com.google.firebase.Timestamp
 import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.repository.QuoteRepository
+import com.nmj_enterprise.crm_lite.utils.CalculationsUtils
 import java.util.Calendar
 
 class QuoteController {
@@ -40,17 +41,9 @@ class QuoteController {
         callback: (Result<Quote>) -> Unit
     ) {
         // Bereken het subtotaal, door de hoeveelheid te vermenigvuldigen met de prijs.
-        // entries.sumOf(), telt de waarden van de Map op.
-        val subtotal = productQuantities.entries.sumOf { (productId, quantity) ->
-            quantity * (productPrices[productId] ?: 0.0) // Als de prijs niet bestaat, gebruik 0.0
-        }
+        val subtotal = CalculationsUtils.calculateSubtotal(productQuantities, productPrices)
         // Bereken het totaal, door de hoeveelheid te vermenigvuldigen met de prijs en de btw.
-        val total = productQuantities.entries.sumOf { (productId, quantity) ->
-            // Als de prijs of btw niet bestaat, gebruik 0.0
-            // De berekening is als volgt: Je vermenigvuldigt de hoeveelheid producten met de prijs
-            // en vervolgens ook met het btw percentage / 100, want procenten.
-            quantity * (productPrices[productId] ?: 0.0) * (1 + (productTaxes[productId] ?: 0.0) / 100)
-        }
+        val total = CalculationsUtils.calculateTotal(productQuantities, productPrices, productTaxes)
 
         // Hier wordt de vervaldatum van de offerte berekend in een aparte methode.
         val expirationDate = getExpirationDate(createdDate)
