@@ -3,6 +3,7 @@ package com.nmj_enterprise.crm_lite.model
 import com.google.firebase.Timestamp
 
 // Klasse die de gegevens van een offerte representeert
+// Dit is een data class, omdat we later de copy() functie willen gebruiken.
 
 data class Quote(var id: String = "", // Unieke identificatie (Firebase maakt een String aan, geen Int als ID).
             var userId: String = "", // Referentie ID's om de offerte te koppelen aan de maker en de klant.

@@ -13,11 +13,6 @@ class Customer (var id : String = "", // Unieke identificatie. (Firebase maakt e
                 var country: String = "",
                 var kvkNumber: String? = "", // Optionele kvk-nummer optie (voor bedrijfsmatige klanten)
                 var paymentMethod: String = "", // Betalingsmanier (Requirement van opdrachtgever)
-                var notes: String = "",
-                var logoUrl: String = ""){   //Notities opgeslagen in een string.
-
-    override fun toString(): String {
-        return "Customer(id='$id', userId='$userId', fullName='$fullName', email='$email', phone='$phone', street='$street', houseNumber='$houseNumber', place='$place', postalCode='$postalCode', country='$country', kvkNumber=$kvkNumber, paymentMethod='$paymentMethod', notes='$notes', logoUrl='$logoUrl')"
-    }
-
+                var notes: String = "", //Notities opgeslagen in een string.
+                var logoUrl: String = ""){
 }

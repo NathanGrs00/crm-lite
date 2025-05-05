@@ -8,20 +8,25 @@ class CustomerRepository {
     // Referentie naar de Firestore-database
     private val fbDatabase = Firebase.firestore
 
-    // Functie om een klant toe te voegen aan de database
+    // Functie om een lijst van klanten op te halen op basis van userId
     fun getCustomerList(userId: String, callback: (Result<List<Customer>>) -> Unit) {
         // Hier wordt de collectie "customer" opgevraagd
         fbDatabase.collection("customer")
-            // Hier wordt de collectie "customer" opgevraagd en gefilterd op basis van userId
+            // En gefilterd op basis van userId
             .whereEqualTo("userId", userId)
-            // Hier wordt de gegevens van de collectie opgehaald
+            // Hier worden de gegevens van de collectie opgehaald
             .get()
             // Als het ophalen succesvol is,
             .addOnSuccessListener { result ->
                 // Dan worden de gegevens omgezet naar een lijst van Customer-objecten
                 val customerList = result.map { document ->
+                    // Hier wordt elke regel omgezet naar een Customer-object
                     val customer = document.toObject(Customer::class.java)
+                    // Hier wordt de id van het document aan het Customer-object toegevoegd
+                    // Dit is nodig om later de klant te kunnen updaten of verwijderen
                     customer.id = document.id
+                    // En wordt het Customer-object teruggegeven
+                    // Dit is geen return, want anders zou hij proberen getCustomerList te returnen
                     customer
                 }
                 // En wordt het resultaat teruggegeven via de callback
@@ -34,6 +39,7 @@ class CustomerRepository {
             }
     }
 
+    // Functie om een klant toe te voegen aan de database
     fun addCustomer(customer: Customer, callback: (Result<Boolean>) -> Unit) {
         // Hier wordt de collectie "customer" opgevraagd
         fbDatabase.collection("customer")
@@ -52,6 +58,7 @@ class CustomerRepository {
             }
     }
 
+    // Functie om een klant te updaten in de database
     fun updateCustomer(customer: Customer, callback: (Result<Boolean>) -> Unit) {
         // Hier wordt de collectie "customer" opgevraagd
         fbDatabase.collection("customer")
@@ -71,6 +78,7 @@ class CustomerRepository {
             }
     }
 
+    // Functie om een klant te verwijderen uit de database
     fun deleteCustomer(customerId: String, callback: (Result<Boolean>) -> Unit) {
         // Hier wordt de collectie "customer" opgevraagd
         fbDatabase.collection("customer")
@@ -90,8 +98,11 @@ class CustomerRepository {
             }
     }
 
+    // Functie om een klant op te halen uit de database op basis van klant-id
     fun getCustomerById(customerId: String, callback: (Result<Customer>) -> Unit) {
+        // Kijk of de klant-id niet leeg is
         if (customerId.isEmpty()) {
+            // Als de klant-id leeg is, wordt er een fout teruggegeven via de callback
             throw IllegalArgumentException("Customer ID mag niet leeg zijn")
         }
         // Hier wordt de collectie "customer" opgevraagd
@@ -102,50 +113,22 @@ class CustomerRepository {
             .get()
             // Als het ophalen succesvol is,
             .addOnSuccessListener { document ->
-                // Dan wordt er gecontroleerd of het document bestaat
-                if (document.exists()) {
-                    // Als het document bestaat, wordt het omgezet naar een Customer-object
-                    val customer = document.toObject(Customer::class.java)
-                    // Als het Customer-object niet null is,
-                    if (customer != null) {
-                        customer.id = document.id
-                        // En wordt het resultaat teruggegeven via de callback
-                        callback(Result.success(customer))
-                    } else {
-                        // Als het Customer-object null is, wordt er een fout teruggegeven via de callback
-                        callback(Result.failure(Exception("Klant niet kunnen ophalen")))
-                    }
+                // Zet de gegevens omgezet naar een Customer-object
+                val customer = document.toObject(Customer::class.java)
+                // Controleer of het document bestaat en de klant bestaat
+                if (document.exists() && customer != null) {
+                    // Hier wordt de id van het document aan het Customer-object toegevoegd
+                    customer.id = document.id
+                    // En wordt het resultaat teruggegeven via de callback
+                    callback(Result.success(customer))
                 } else {
-                    // Als het document niet bestaat, wordt er een fout teruggegeven via de callback
-                    callback(Result.failure(Exception("Klant niet gevonden")))
+                    // Als het Customer-object null is, wordt er een fout teruggegeven via de callback
+                    callback(Result.failure(Exception("Klant niet kunnen ophalen")))
                 }
             }
             // Als er een fout optreedt,
             .addOnFailureListener { exception ->
                 // Wordt er een fout teruggegeven via de callback
-                callback(Result.failure(exception))
-            }
-    }
-
-    fun getCustomerByName(name: String, userId: String, callback: (Result<List<Customer>>) -> Unit) {
-        // Hier wordt de collectie "customer" opgevraagd
-        fbDatabase.collection("customer")
-            // Filteren op basis van userId
-            .whereEqualTo("userId", userId)
-            // Filteren op basis van naam
-            .whereEqualTo("name", name)
-            // Hier wordt de gegevens van de collectie opgehaald
-            .get()
-            // Als het ophalen succesvol is,
-            .addOnSuccessListener { result ->
-                // Dan worden de gegevens omgezet naar een lijst van Customer-objecten
-                val customerList = result.map { it.toObject(Customer::class.java) }
-                // En wordt het resultaat teruggegeven via de callback
-                callback(Result.success(customerList))
-            }
-            // Als er een fout optreedt, wordt het resultaat met de fout teruggegeven
-            .addOnFailureListener { exception ->
-                // Hier wordt de fout gelogd
                 callback(Result.failure(exception))
             }
     }

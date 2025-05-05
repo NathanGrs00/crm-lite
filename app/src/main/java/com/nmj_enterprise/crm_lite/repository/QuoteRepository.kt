@@ -19,9 +19,14 @@ class QuoteRepository {
             .get()
             // Als het ophalen van de offertes is gelukt
             .addOnSuccessListener { result ->
+                // Maak een lijst aan en vul deze met de offertes
                 val quoteList = result.map { document ->
+                    // Elk document in de lijst wordt omgezet naar een Quote object
                     val quote = document.toObject(Quote::class.java)
+                    // Voeg het document ID toe aan het Quote object
+                    // Dit is belangrijk voor het updaten en verwijderen van de offerte
                     quote.id = document.id
+                    // Geef het Quote object terug
                     quote
                 }
                 // Geeft de lijst van offertes terug
@@ -47,15 +52,14 @@ class QuoteRepository {
             .get()
             // Als het ophalen van de offertes is gelukt
             .addOnSuccessListener { result ->
-                if (result.isEmpty) {
-                    Log.d("QuoteRepository", "No quotes found for userId: $userId and customerId: $customerId")
-                } else {
-                    Log.d("QuoteRepository", "Quotes found: ${result.documents}")
-                }
                 // Maakt een lijst aan en vult deze met de offertes
                 val quoteList = result.map { document ->
+                    // Elk document in de lijst wordt omgezet naar een Quote object
                     val quote = document.toObject(Quote::class.java)
+                    // Voeg het document ID toe aan het Quote object
+                    // Dit is belangrijk voor het updaten en verwijderen van de offerte
                     quote.id = document.id
+                    // Geef het Quote object terug
                     quote
                 }
                 // Geeft de lijst van offertes terug
@@ -75,8 +79,10 @@ class QuoteRepository {
             .add(newQuote)
             // Als het toevoegen van de offerte is gelukt
             .addOnSuccessListener { result ->
-                // Geeft de nieuwe offerte terug
+                // zet de ID van het resultaat in de nieuwe offerte
+                // Dit is belangrijk voor het updaten en verwijderen van de offerte
                 newQuote.id = result.id
+                // Geeft de nieuwe offerte terug
                 callback(Result.success(newQuote))
             }
             // Als het toevoegen van de offerte is mislukt
@@ -86,27 +92,13 @@ class QuoteRepository {
             }
     }
 
-    // Update een bestaande offerte in de database
-    fun updateQuote(quote: Quote, callback: (Result<Boolean>) -> Unit) {
-        // Update een bestaande offerte in de database
-        fbDatabase.collection("quote").document(quote.id)
-            .set(quote)
-            // Als het updaten van de offerte is gelukt
-            .addOnSuccessListener {
-                // Geeft true terug als het updaten is gelukt
-                callback(Result.success(true))
-            }
-            // Als het updaten van de offerte is mislukt
-            .addOnFailureListener { exception ->
-                // Geeft false terug als het updaten is mislukt
-                callback(Result.failure(exception))
-            }
-    }
-
     // Verwijder een offerte uit de database
     fun deleteQuote(quoteId: String, callback: (Result<Boolean>) -> Unit) {
-        // Verwijder een offerte uit de database
-        fbDatabase.collection("quote").document(quoteId)
+        // Haal de collectie "quote" op uit de database
+        fbDatabase.collection("quote")
+            // Specificeer het document dat je wilt verwijderen
+            .document(quoteId)
+            // Verwijder het document
             .delete()
             // Als het verwijderen van de offerte is gelukt
             .addOnSuccessListener {
@@ -116,56 +108,6 @@ class QuoteRepository {
             // Als het verwijderen van de offerte is mislukt
             .addOnFailureListener { exception ->
                 // Geeft false terug als het verwijderen is mislukt
-                callback(Result.failure(exception))
-            }
-    }
-
-    // Haal een offerte op uit de database op basis van het ID
-    fun getQuoteById(quoteId: String, callback: (Result<Quote>) -> Unit) {
-        // Haal een offerte op uit de database op basis van het ID
-        fbDatabase.collection("quote").document(quoteId)
-            .get()
-            // Als het ophalen van de offerte is gelukt
-            .addOnSuccessListener { document ->
-                // Geeft de offerte terug
-                val quote = document.toObject(Quote::class.java)
-                if (quote != null) {
-                    callback(Result.success(quote))
-                } else {
-                    callback(Result.failure(Exception("Offerte niet gevonden")))
-                }
-            }
-            // Als het ophalen van de offerte is mislukt
-            .addOnFailureListener { exception ->
-                // Geeft een foutmelding terug
-                callback(Result.failure(exception))
-            }
-    }
-
-    // Haal een offerte op uit de database op basis van de naam (voor zoekfunctie)
-    fun getQuoteByName(quoteName: String, callback: (Result<Quote>) -> Unit) {
-        // Haal de collectie "quote" op uit de database
-        fbDatabase.collection("quote")
-            // Vergelijkt de naam met de naam in de database
-            .whereEqualTo("name", quoteName)
-            // Haal de offerte op
-            .get()
-            // Als het ophalen van de offerte is gelukt
-            .addOnSuccessListener { result ->
-                if (result.isEmpty) {
-                    callback(Result.failure(Exception("Offerte niet gevonden")))
-                } else {
-                    val quote = result.documents[0].toObject(Quote::class.java)
-                    if (quote != null) {
-                        callback(Result.success(quote))
-                    } else {
-                        callback(Result.failure(Exception("Offerte niet gevonden")))
-                    }
-                }
-            }
-            // Als het ophalen van de offerte is mislukt
-            .addOnFailureListener { exception ->
-                // Geeft een foutmelding terug
                 callback(Result.failure(exception))
             }
     }
