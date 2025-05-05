@@ -29,7 +29,7 @@ class QuoteCreateActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityQuoteCreateBinding
     private lateinit var productsAdapter: ArrayAdapter<String>
-    private val productController = ProductController()
+    private val productController = ProductController(this)
     private val quoteController = QuoteController()
 
     private var availableProducts: List<Product> = emptyList()
@@ -145,7 +145,7 @@ class QuoteCreateActivity : AppCompatActivity() {
         val popupView = LayoutInflater.from(this).inflate(R.layout.popup_customer_list, null)
         val listView = popupView.findViewById<ListView>(R.id.customer_list_popup)
 
-        val customerController = CustomerController()
+        val customerController = CustomerController(this)
         if (userId == null) {
             AlertDialog.Builder(this)
                 .setTitle("Foutmelding")

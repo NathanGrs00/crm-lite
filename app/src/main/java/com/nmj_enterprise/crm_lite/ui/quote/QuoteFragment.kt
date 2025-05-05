@@ -65,8 +65,8 @@ class QuoteFragment : Fragment() {
                 }
 
                 val userRepository = UserRepository()
-                val customerController = CustomerController()
-                val productController = ProductController()
+                val customerController = CustomerController(requireContext())
+                val productController = ProductController(requireContext())
 
                 // Fetch the user
                 userRepository.getUserById(userId) { userResult ->

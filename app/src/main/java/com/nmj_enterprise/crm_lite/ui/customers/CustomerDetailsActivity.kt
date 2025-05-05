@@ -21,7 +21,7 @@ class CustomerDetailsActivity : AppCompatActivity() {
         loadingDialog.show(supportFragmentManager, "loading")
         setContentView(R.layout.activity_customer_details)
 
-        val customerController = CustomerController()
+        val customerController = CustomerController(this)
         val customerId = intent.getStringExtra("customerId") ?: ""
 
         customerController.getCustomerById(customerId) { result ->

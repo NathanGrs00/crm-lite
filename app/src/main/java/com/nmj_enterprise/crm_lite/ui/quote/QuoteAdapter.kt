@@ -13,7 +13,6 @@ import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.model.Quote
-import com.nmj_enterprise.crm_lite.repository.QuoteRepository
 import java.text.SimpleDateFormat
 import java.util.Locale
 
@@ -49,7 +48,7 @@ class QuoteAdapter(
                 .show()
         }
 
-        val customerController = CustomerController()
+        val customerController = CustomerController(this.context)
         customerController.getCustomerById(quote.customerId) { result ->
             result.onSuccess { customer ->
                 val formattedDate = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault()).format(quote.createdDate.toDate())

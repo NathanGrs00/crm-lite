@@ -59,7 +59,7 @@ class CustomersFragment : Fragment() {
         val userId = FirebaseAuth.getInstance().uid ?: // Als er geen gebruiker is ingelogd, stop de uitvoering
             return
 
-        val customerController = CustomerController()
+        val customerController = CustomerController(requireContext())
         customerController.getCustomerList(userId) { result ->
             if (result.isSuccess) {
                 val customerList = result.getOrNull()

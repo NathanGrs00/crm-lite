@@ -15,7 +15,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import com.bumptech.glide.Glide
-import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.CustomerController
@@ -35,7 +34,7 @@ class CustomerProfileActivity : AppCompatActivity() {
     private var customer: Customer? = null
     private lateinit var loadingDialog: LoadingScreenService
     private val imagePickerService = ImagePickerService()
-    private val customerController = CustomerController()
+    private val customerController = CustomerController(this)
 
     override fun onCreate( savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -88,7 +87,6 @@ class CustomerProfileActivity : AppCompatActivity() {
                 "2",
                 "5",
                 "pdf",
-                Timestamp.now(),
                 "https://mag.wcoomd.org/uploads/2018/05/blank.pdf"
             ),
             Document(
@@ -96,7 +94,6 @@ class CustomerProfileActivity : AppCompatActivity() {
                 "2",
                 "5",
                 "docx",
-                Timestamp.now(),
                 "https://mag.wcoomd.org/uploads/2018/05/blank.docx"
             )
         )
@@ -120,7 +117,7 @@ class CustomerProfileActivity : AppCompatActivity() {
                 val quoteAdapter = QuoteAdapter(this, quotes) { quote ->
                     if (quote != null) {
                         val userRepository = UserRepository()
-                        val productController = ProductController()
+                        val productController = ProductController(this)
 
                         // Fetch the user
                         userRepository.getUserById(userId) { userResult ->

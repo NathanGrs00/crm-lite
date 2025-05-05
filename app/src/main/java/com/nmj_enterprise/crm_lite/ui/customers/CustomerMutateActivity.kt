@@ -104,7 +104,7 @@ class CustomerMutateActivity : AppCompatActivity(){
     private fun saveCustomerData(editMode: Boolean, customerId: String?) {
         loadingDialog = LoadingScreenService()
         loadingDialog.show(supportFragmentManager, "loading")
-        val customerController = CustomerController()
+        val customerController = CustomerController(this)
 
         // Verkrijg de waarden van de EditText velden.
         val fullName = etName.text.toString()
@@ -183,7 +183,7 @@ class CustomerMutateActivity : AppCompatActivity(){
     private fun fetchCustomerData(customerId: String) {
         loadingDialog = LoadingScreenService()
         loadingDialog.show(supportFragmentManager, "loading")
-        val customerController = CustomerController()
+        val customerController = CustomerController(this)
         customerController.getCustomerById(customerId) { result ->
             result.onSuccess { customer ->
                 if (customer != null) {

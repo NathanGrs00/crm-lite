@@ -13,7 +13,7 @@ import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 class ProductEditActivity : AppCompatActivity() {
     private lateinit var binding: ActivityProductEditBinding
     private var currentProduct: Product? = null
-    private val productController = ProductController()
+    private val productController = ProductController(this)
     private lateinit var loadingDialog: LoadingScreenService
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -12,11 +12,9 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.MainActivity
 import com.nmj_enterprise.crm_lite.R
-import com.nmj_enterprise.crm_lite.controller.UserController
 import com.nmj_enterprise.crm_lite.model.User
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 import com.nmj_enterprise.crm_lite.repository.UserRepository
-import kotlinx.coroutines.selects.select
 import java.util.Locale
 
 class UserListActivity : AppCompatActivity() {
@@ -37,7 +35,6 @@ class UserListActivity : AppCompatActivity() {
 
         loadingDialog = LoadingScreenService()
         loadingDialog.show(supportFragmentManager, "loading")
-        //TODO: Add dismiss after list is loaded.
 
         initViews()
         setupUserList()
@@ -74,6 +71,7 @@ class UserListActivity : AppCompatActivity() {
                 filteredUsers.clear()
                 filteredUsers.addAll(originalUsers)
                 adapter.notifyDataSetChanged()
+                loadingDialog.dismiss()
             }
             result.onFailure {
                 Toast.makeText(
@@ -81,6 +79,7 @@ class UserListActivity : AppCompatActivity() {
                     "Er is iets misgegaan bij het ophalen van de gebruikers.",
                     Toast.LENGTH_SHORT
                 ).show()
+                loadingDialog.dismiss()
             }
 
             // gebruiker selecteren - geselecteerde persoon tonen
