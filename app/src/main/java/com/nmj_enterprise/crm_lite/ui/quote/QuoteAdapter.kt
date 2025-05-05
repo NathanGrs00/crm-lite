@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.CustomerController
+import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.repository.QuoteRepository
 import java.text.SimpleDateFormat
@@ -87,8 +88,8 @@ class QuoteAdapter(
     }
 
     private fun deleteQuote(quote: Quote) {
-        val quoteRepository = QuoteRepository()
-        quoteRepository.deleteQuote(quote.id) { result ->
+        val quoteController = QuoteController()
+        quoteController.deleteQuote(quote.id) { result ->
             result.onSuccess {
                 Toast.makeText(context, "Offerte verwijderd", Toast.LENGTH_SHORT).show()
                 notifyDataSetChanged() // Refresh the list
