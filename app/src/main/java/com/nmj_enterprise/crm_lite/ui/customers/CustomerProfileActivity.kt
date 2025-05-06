@@ -46,7 +46,8 @@ class CustomerProfileActivity : AppCompatActivity() {
             ?: // Als er geen gebruiker is ingelogd, stop de uitvoering
             return
 
-        // Haal de klantId op uit de intent.
+        // Haal de klantId op uit de intent. Dit kan niet null zijn,
+        // omdat deze altijd wordt meegegeven vanuit de vorige activiteit.
         val customerId = intent.getStringExtra("customerId")!!
         // Haal de klant op uit de database.
         customerController.getCustomerById(customerId) { result ->
@@ -73,6 +74,20 @@ class CustomerProfileActivity : AppCompatActivity() {
             val intent = Intent(this, CustomerDetailsActivity::class.java)
             intent.putExtra("customerId", customerId)
             startActivity(intent)
+        }
+
+        val btnCustomerNotes = findViewById<Button>(R.id.btn_notes_save)
+        btnCustomerNotes.setOnClickListener{
+            val savedNotes = findViewById<EditText>(R.id.et_notesfield)
+            val customerController = CustomerController(this)
+            customer?.notes = savedNotes.text.toString()
+            customerController.updateCustomer(customer!!) { result ->
+                result.onSuccess {
+                    Toast.makeText(this, "Notities opgeslagen", Toast.LENGTH_SHORT).show()
+                }.onFailure {
+                    Toast.makeText(this, "Fout bij het opslaan van notities", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
 
         // ListView voor documenten

@@ -1,6 +1,7 @@
 package com.nmj_enterprise.crm_lite.utils
 
 import android.content.Context
+import android.util.Patterns
 import android.widget.Toast
 
 object ValidationUtils {
@@ -27,7 +28,7 @@ object ValidationUtils {
                 validateEmail(context, email) &&
                 validatePassword(context, password, editMode) &&
                 validateWebsite(context, website) &&
-                validateKvK(context, kvk) &&
+                validateUserKvK(context, kvk) &&
                 validateAddress(context, address) &&
                 validateHouseNumber(context, houseNumber) &&
                 validatePostalCode(context, postalCode) &&
@@ -73,7 +74,7 @@ object ValidationUtils {
                 validatePlace(context, place) &&
                 validatePostalCode(context, postalCode) &&
                 validateCountry(context, country) &&
-                validateKvK(context, kvkNumber) &&
+                validateCustomerKvK(context, kvkNumber) &&
                 validatePaymentMethod(context, paymentMethod) &&
                 validateNotes(context, notes) &&
                 validateLogoUrl(context, logoUrl)
@@ -113,9 +114,9 @@ object ValidationUtils {
         }
     }
 
-    private fun validateKvK(context: Context, kvkNumber: String?): Boolean {
+    private fun validateCustomerKvK(context: Context, kvkNumber: String?): Boolean {
         return when {
-            kvkNumber.isNullOrBlank() -> true // Optional field
+            kvkNumber.isNullOrBlank() -> true
             !kvkNumber.matches(Regex("^[0-9]{8}$")) -> {
                 showError(context, "Ongeldig KVK-nummer")
                 false
@@ -308,7 +309,7 @@ object ValidationUtils {
         }
     }
 
-    fun validateKvK(context: Context, kvk: String): Boolean {
+    fun validateUserKvK(context: Context, kvk: String): Boolean {
         return when {
             kvk.isEmpty() -> {
                 showError(context, "KVK-nummer is verplicht")
@@ -327,16 +328,16 @@ object ValidationUtils {
     }
 
     private fun validateLogoUrl(context: Context, logoUrl: String): Boolean {
+        if (logoUrl.isEmpty()) {
+            return true
+        }
+
         return when {
-            logoUrl.isEmpty() -> {
-                showError(context, "Logo-URL is verplicht")
-                false
-            }
             logoUrl.length > 200 -> {
                 showError(context, "Logo-URL is te lang")
                 false
             }
-            !android.util.Patterns.WEB_URL.matcher(logoUrl).matches() -> {
+            !Patterns.WEB_URL.matcher(logoUrl).matches() -> {
                 showError(context, "Ongeldige URL")
                 false
             }
