@@ -13,10 +13,10 @@ import com.nmj_enterprise.crm_lite.model.Product
 class ProductAdapter(
     private val ctx: Context,
     private var products: MutableList<Product>,
-    private val onProductSelected: (Product?) -> Unit
+    private val onProductSelected: (Product?) -> Unit // Callback voor geselecteerd product
 ) : ArrayAdapter<Product>(ctx, R.layout.item_product, products) {
 
-    private var selectedPosition: Int = -1
+    private var selectedPosition: Int = -1 // -1 betekent geen selectie
 
     fun updateList(newProducts: List<Product>) {
         products.clear()
@@ -25,6 +25,7 @@ class ProductAdapter(
     }
 
     fun getSelectedProduct(): Product? {
+        // Als het geselecteerde product niet -1 is, geef het product op die positie terug
         return if (selectedPosition != -1) products[selectedPosition] else null
     }
 
@@ -49,9 +50,13 @@ class ProductAdapter(
             view.setBackgroundColor(purpleColor)
         }
 
+        // Wanneer de view is geklikt, wordt de geselecteerde positie bijgewerkt
         view.setOnClickListener {
+            // Als de gebruiker klikt op dezelfde positie, deselecteer dan
+            // anders selecteer de nieuwe positie
             selectedPosition = if (position == selectedPosition) -1 else position
             notifyDataSetChanged()
+            // Roep de callback aan met het geselecteerde product
             onProductSelected(getSelectedProduct())
         }
 

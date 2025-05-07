@@ -66,24 +66,35 @@ class ProductEditActivity : AppCompatActivity() {
     }
 
     private fun saveProduct() {
+        // Start het laadscherm
         loadingDialog = LoadingScreenService()
         loadingDialog.show(supportFragmentManager, "loading")
+        // Pak de waarden uit de invoervelden, .trim om spaties te verwijderen
         val name = binding.etProductName.text.toString().trim()
-        val priceString = binding.etProductPrice.text.toString().replace(",",".").trim()
+        // Vervang komma's door punten in de prijsinvoer, voor berekeningen
+        val priceString = binding.etProductPrice.text
+            .toString()
+            .replace(",",".")
+            .trim()
+        // toDoubleOrNull() om te controleren of de invoer een geldig getal is
         val price = priceString.toDoubleOrNull() ?: 0.0
         val description = binding.etDescriptionInfo.text.toString().trim()
         val taxString = binding.etProductTax.text.toString().trim()
         val taxDouble = taxString.toDoubleOrNull() ?: 0.0
 
+        // Haal de gebruikers-ID op
         val userId = FirebaseAuth.getInstance().uid
 
+        // Als de gebruikers-ID null is, geef een foutmelding weer
         if (userId == null) {
             Toast.makeText(this, "Fout bij het ophalen van de gebruiker", Toast.LENGTH_SHORT).show()
             return
         }
 
         currentProduct?.let { product ->
+            // Haal het product-ID op uit de intent
             val productId = intent.getStringExtra("product_id")
+            // Als het productId niet leeg is, stel het in
             if (productId != null) {
                 product.id = productId
             }

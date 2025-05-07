@@ -33,7 +33,7 @@ class HomeFragment : Fragment() {
     // exceptions te voorkomen.
     private val binding get() = _binding!!
 
-    // Dit is de constructor van de klasse. Het is een fragment, dus het heeft geen constructorparameters.
+    // Dit wordt uitgevoerd wanneer het fragment wordt gemaakt.
     // Inflate is een functie die de layout van het fragment laadt.
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -56,10 +56,14 @@ class HomeFragment : Fragment() {
         val ivProfileIcon = binding.ivProfileButton
         val ivProfilePicture = binding.ivProfilePicture
 
-        val userId = FirebaseAuth.getInstance().uid ?: return
-        // Zet de afbeelding van de gebruiker in de imageview.
+        // Krijg de gebruiker ID van de ingelogde gebruiker.
+        val userId = FirebaseAuth.getInstance().uid!!
+
+        // Haal de gebruiker op uit de database met behulp van de UserRepository.
         UserRepository().getUserById(userId) { result ->
+            // Als de gebruiker succesvol is opgehaald,
             result.onSuccess { user ->
+                // Als de gebruiker geen logoUrl heeft, gebruik dan een standaard afbeelding.
                 if (user.logoUrl.isEmpty()) {
                     ivProfilePicture.setImageDrawable(
                         ResourcesCompat.getDrawable(
@@ -69,8 +73,11 @@ class HomeFragment : Fragment() {
                         )
                     )
                 } else {
+                    // Als de gebruiker een logoUrl heeft, zet de base64 om in een bitmap.
                     val bitmap = ImagePickerService().loadImageFromBase64(user.logoUrl)
+                    // Als er een bitmap is, laad deze dan in de ImageView.
                     bitmap?.let {
+                        // Gebruik Glide om de afbeelding in de ImageView te laden.
                         Glide.with(this).load(it).into(ivProfilePicture)
                     }
                 }
@@ -79,6 +86,7 @@ class HomeFragment : Fragment() {
 
         // Uitlogknop.
         ivLogOut.setOnClickListener{
+            // Log de gebruiker uit en stuur ze naar de inlogpagina.
             FirebaseAuth.getInstance().signOut()
             val sendTo = Intent(context, LoginChoiceActivity::class.java)
             startActivity(sendTo)
@@ -93,8 +101,8 @@ class HomeFragment : Fragment() {
         }
 
         // --- Navigatie knoppen ---
-        // De knoppen in de layout zijn ingesteld om de gebruiker naar de verschillende pagina's van de app
-        // te navigeren.
+        // De knoppen in de layout zijn ingesteld om de gebruiker naar de verschillende pagina's
+        // van de app te navigeren.
         // binding wordt gebruikt om toegang te krijgen tot de views in de layout.
         // Navigeren naar de klantenpagina.
         val btnCustomers: Button = binding.btnCustomers

@@ -39,7 +39,10 @@ class ProductsFragment : Fragment() {
         loadingDialog = LoadingScreenService()
         loadingDialog.show(parentFragmentManager, "loading")
 
+        // Initialiseer de adapter met een lege lijst
+        // De callback krijgt het geselecteerde product mee
         adapter = ProductAdapter(requireContext(), mutableListOf()) { selectedProduct ->
+            // Als er geen product is geselecteerd, geef een melding weer
             if (selectedProduct == null) {
                 Toast.makeText(context, "Geen product geselecteerd", Toast.LENGTH_SHORT).show()
             }
@@ -156,6 +159,7 @@ class ProductsFragment : Fragment() {
         loadProducts() // Herlaad de producten wanneer het fragment wordt hervat
     }
 
+    // Zorg ervoor dat de binding wordt opgeruimd om geheugenlekken te voorkomen
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
