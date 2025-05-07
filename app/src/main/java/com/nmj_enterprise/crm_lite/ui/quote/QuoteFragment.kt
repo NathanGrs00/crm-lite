@@ -84,7 +84,7 @@ class QuoteFragment : Fragment() {
                                 }
 
                                 // Fetch products for the quote
-                                val productIds = quote.productQuantities.keys
+                                val productIds = quote.productQuantities.keys.map { it.id }.toSet()
                                 productController.getProductsByIds(productIds) { productResult ->
                                     productResult.onSuccess { products ->
                                         val productMap = products.associateBy { it.id }

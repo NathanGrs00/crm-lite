@@ -192,7 +192,8 @@ class CustomerProfileActivity : AppCompatActivity() {
 
                         // Haal de producten op uit de offerte.
                         // Haal eerst de ids uit de Keys van de productQuantities. (Key, Value)
-                        val productIds = quote.productQuantities.keys
+                        // De Keys zijn de producten, dus de id van het product moet worden opgehaald.
+                        val productIds = quote.productQuantities.keys.map { it.id }.toSet()
                         // Gebruik de ids om de producten op te halen.
                         productController.getProductsByIds(productIds) { productResult ->
                             productResult.onFailure { exception ->

@@ -19,39 +19,31 @@ class HTMLBuilder {
         productMap: Map<String, Product>
         // Hij geeft een string terug, die de HTML code bevat
     ): String {
-        // productPrices is een map van productId's naar prijzen
-        // mapValues is een functie die een nieuwe map maakt van de originele map, maar met een andere waarde
-        // it refereert naar de waarde van de map, dus het Product object
-        val productPrices = productMap.mapValues { it.value.price }
-        // productTaxes is een map van productId's naar btw percentages
-        val productTaxes = productMap.mapValues { it.value.taxPercent }
-
         // Reken de subtotaal, totaalBtw en totaal van de offerte uit, met util object methodes.
-        val subtotal = CalculationsUtils.calculateSubtotal(quote.productQuantities, productPrices)
-        val totalTax = CalculationsUtils.calculateTotalTax(quote.productQuantities, productPrices, productTaxes)
-        val total = CalculationsUtils.calculateTotal(quote.productQuantities, productPrices, productTaxes)
+        val subtotal = CalculationsUtils.calculateSubtotal(quote.productQuantities)
+        val totalTax = CalculationsUtils.calculateTotalTax(quote.productQuantities)
+        val total = CalculationsUtils.calculateTotal(quote.productQuantities)
 
         // Rows zijn alle productregels in de offerte, die worden samengevoegd tot een enkele string
         // Voor elk product in de offerte, wordt de productId en hoeveelheid opgehaald
         // joinToString() voegt de strings samen met een lege string als scheidingsteken
-        val rows = quote.productQuantities.entries.joinToString("") { (productId, quantity) ->
+        val rows = quote.productQuantities.entries.joinToString("") { (product, quantity) ->
             // Voor elke productregel in de offerte, wordt het product opgehaald uit de productMap
             // Dit is nodig om de productinformatie op te halen, zoals naam, prijs, etc.
-            val product = productMap[productId]
             // De benodigde informatie wordt berekend.
-            val unitPrice = product?.price ?: 0.0
+            val unitPrice = product.price
             val lineNet = unitPrice * quantity
-            val lineTax = lineNet * (product?.taxPercent ?: 0.0) / 100
+            val lineTax = lineNet * (product.taxPercent) / 100
             val lineGross = lineNet + lineTax
             // De HTML code voor de productregel wordt gemaakt
             // "%.2f" is een format voor de prijs, zodat deze altijd met 2 decimalen wordt weergegeven
             """
             <tr>
-                <td>${product?.name}</td>
-                <td>${product?.description}</td>
+                <td>${product.name}</td>
+                <td>${product.description}</td>
                 <td>${quantity}</td>
                 <td>${"%.2f".format(unitPrice)}</td>
-                <td>${"%.2f".format(product?.taxPercent ?: 0.0)}</td>
+                <td>${"%.2f".format(product.taxPercent)}</td>
                 <td>${"%.2f".format(lineGross)}</td>
             </tr>
             """

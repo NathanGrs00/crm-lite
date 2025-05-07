@@ -1,34 +1,31 @@
 package com.nmj_enterprise.crm_lite.utils
 
+import com.nmj_enterprise.crm_lite.model.Product
+
 object CalculationsUtils {
     fun calculateSubtotal(
-        productQuantities: Map<String, Int>,
-        productPrices: Map<String, Double>
+        productQuantities: Map<Product, Int>
     ): Double {
-        return productQuantities.entries.sumOf { (productId, quantity) ->
-            quantity * (productPrices[productId] ?: 0.0)
+        return productQuantities.entries.sumOf { (product, quantity) ->
+            quantity * product.price
         }
     }
 
     fun calculateTotalTax(
-        productQuantities: Map<String, Int>,
-        productPrices: Map<String, Double>,
-        productTaxes: Map<String, Double>
+        productQuantities: Map<Product, Int>,
     ): Double {
-        return productQuantities.entries.sumOf { (productId, quantity) ->
-            val unitPrice = productPrices[productId] ?: 0.0
-            val taxPercent = productTaxes[productId] ?: 0.0
+        return productQuantities.entries.sumOf { (product, quantity) ->
+            val unitPrice = product.price
+            val taxPercent = product.taxPercent
             quantity * unitPrice * taxPercent / 100
         }
     }
 
     fun calculateTotal(
-        productQuantities: Map<String, Int>,
-        productPrices: Map<String, Double>,
-        productTaxes: Map<String, Double>
+        productQuantities: Map<Product, Int>,
     ): Double {
-        val subtotal = calculateSubtotal(productQuantities, productPrices)
-        val totalTax = calculateTotalTax(productQuantities, productPrices, productTaxes)
+        val subtotal = calculateSubtotal(productQuantities)
+        val totalTax = calculateTotalTax(productQuantities)
         return subtotal + totalTax
     }
 }

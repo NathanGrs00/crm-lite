@@ -1,6 +1,7 @@
 package com.nmj_enterprise.crm_lite.controller
 
 import com.google.firebase.Timestamp
+import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.repository.QuoteRepository
 import com.nmj_enterprise.crm_lite.utils.CalculationsUtils
@@ -31,19 +32,14 @@ class QuoteController {
         customerId: String, // De ID van de klant waarvoor de offerte is
         template: String, // De sjabloon die voor de offerte wordt gebruikt
         createdDate: Timestamp, // De datum waarop de offerte is aangemaakt
-        productQuantities: Map<String, Int>, // Een Map met de hoeveelheden van de producten
-        // <ID, hoeveelheid>
-        productPrices: Map<String, Double>, // Een Map met de prijzen van de producten
-        // <ID, prijs>
-        productTaxes: Map<String, Double>, // Een Map met de btw percentages van de producten
-        // <ID, percentage>
-        // Deze Maps zijn nodig om de subtotalen en totalen van de offerte te berekenen
+        productQuantities: Map<Product, Int>, // Een Map met de hoeveelheden van de producten
+        // <Product, hoeveelheid>
         callback: (Result<Quote>) -> Unit
     ) {
         // Bereken het subtotaal, door de hoeveelheid te vermenigvuldigen met de prijs.
-        val subtotal = CalculationsUtils.calculateSubtotal(productQuantities, productPrices)
+        val subtotal = CalculationsUtils.calculateSubtotal(productQuantities)
         // Bereken het totaal, door de hoeveelheid te vermenigvuldigen met de prijs en de btw.
-        val total = CalculationsUtils.calculateTotal(productQuantities, productPrices, productTaxes)
+        val total = CalculationsUtils.calculateTotal(productQuantities)
 
         // Hier wordt de vervaldatum van de offerte berekend in een aparte methode.
         val expirationDate = getExpirationDate(createdDate)
