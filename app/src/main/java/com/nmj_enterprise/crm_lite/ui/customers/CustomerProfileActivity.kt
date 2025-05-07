@@ -30,58 +30,80 @@ import com.nmj_enterprise.crm_lite.ui.documents.DocumentAdapter
 import com.nmj_enterprise.crm_lite.ui.quote.QuoteAdapter
 import com.nmj_enterprise.crm_lite.ui.quote.QuoteCreateActivity
 
+// Deze activiteit toont het profiel van een klant.
 class CustomerProfileActivity : AppCompatActivity() {
+    // Globale variabelen
     private var customer: Customer? = null
     private lateinit var loadingDialog: LoadingScreenService
     private val imagePickerService = ImagePickerService()
     private val customerController = CustomerController(this)
 
+    // De onCreate() functie wordt aangeroepen wanneer de activiteit wordt gemaakt.
     override fun onCreate( savedInstanceState: Bundle?) {
+        // Haal de staat van de activiteit op, toen hij was afgesloten met Bundle?.
         super.onCreate(savedInstanceState)
+        // Laat het laadscherm zien terwijl de klantgegevens worden opgehaald.
         loadingDialog = LoadingScreenService()
         loadingDialog.show(supportFragmentManager, "loading")
+        // Stel de lay-out in voor deze activiteit.
         setContentView(R.layout.activity_customer_profile)
 
-        val userId = FirebaseAuth.getInstance().uid
-            ?: // Als er geen gebruiker is ingelogd, stop de uitvoering
-            return
-
+        // Haal de gebruiker op uit Firebase Auth.
+        val userId = FirebaseAuth.getInstance().uid!!
         // Haal de klantId op uit de intent. Dit kan niet null zijn,
         // omdat deze altijd wordt meegegeven vanuit de vorige activiteit.
         val customerId = intent.getStringExtra("customerId")!!
+
         // Haal de klant op uit de database.
         customerController.getCustomerById(customerId) { result ->
+            // Als de methode succesvol is uitgevoerd, wordt de klant opgehaald.
             result.onSuccess { fetchedCustomer ->
-                if (fetchedCustomer != null) {
+                // Controleer of de klant niet null is.
+                if (fetchedCustomer == null) {
+                    // De klant is niet gevonden, geef een foutmelding weer.
+                    Toast.makeText(this, "Klant niet gevonden", Toast.LENGTH_SHORT).show()
+                    // Laadscherm sluiten.
+                    loadingDialog.dismiss()
+                    // Sluit de activiteit af.
+                    finish()
+                } else {
+                    // De klant is gevonden, laad de klantgegevens in de UI.
                     customer = fetchedCustomer
                     loadCustomerData()
                     loadingDialog.dismiss()
-                } else {
-                    // De klant is niet gevonden, geef een foutmelding weer.
-                    Toast.makeText(this, "Klant niet gevonden", Toast.LENGTH_SHORT).show()
-                    loadingDialog.dismiss()
-                    finish()
                 }
             }.onFailure {
+                // Er is een fout opgetreden bij het ophalen van de klantgegevens.
                 Toast.makeText(this, "Fout bij het ophalen van klantgegevens", Toast.LENGTH_SHORT).show()
                 loadingDialog.dismiss()
                 finish()
             }
         }
 
+        // Knop om naar de klantdetails te gaan.
         val btnCustomerDetails = findViewById<Button>(R.id.btn_customerdetails)
         btnCustomerDetails.setOnClickListener {
+            // Stuur naar het detailscherm van de klant.
             val intent = Intent(this, CustomerDetailsActivity::class.java)
+            // Stuur de klantId mee naar de volgende activiteit.
             intent.putExtra("customerId", customerId)
             startActivity(intent)
         }
 
+        // Opslaan van de notities over de klant.
         val btnCustomerNotes = findViewById<Button>(R.id.btn_notes_save)
         btnCustomerNotes.setOnClickListener{
+            // savedNotes is de EditText waar de notities in staan.
             val savedNotes = findViewById<EditText>(R.id.et_notesfield)
+            // customerController is de controller die de klantgegevens opslaat.
             val customerController = CustomerController(this)
+
+            // Zet de nieuwe notities gelijk aan de notities van de klant.
             customer?.notes = savedNotes.text.toString()
+            // Sla vervolgens de klant op in de database.
+            // customer!!, want de klant mag op dit punt niet null zijn.
             customerController.updateCustomer(customer!!) { result ->
+                // Succesmeldingen en foutmeldingen op basis van de uitkomst van de update.
                 result.onSuccess {
                     Toast.makeText(this, "Notities opgeslagen", Toast.LENGTH_SHORT).show()
                 }.onFailure {
@@ -117,6 +139,7 @@ class CustomerProfileActivity : AppCompatActivity() {
         val documentAdapter = DocumentAdapter(this, documentsList)
         lvDocuments.adapter = documentAdapter
 
+        // Knop om een nieuw document te selecteren.
         val btnNewDocument = findViewById<Button>(R.id.btn_document_new)
         btnNewDocument.setOnClickListener {
             // Gaat naar functie, die "*/*" documenten kan ophalen.
@@ -127,66 +150,75 @@ class CustomerProfileActivity : AppCompatActivity() {
         // Zorgen dat de listview de juiste data heeft, maakt gebruik van de QuoteAdapter.
         val lvQuotes: ListView = findViewById(R.id.lv_quotes)
         val quoteController = QuoteController()
+        // Haal de offertes op van de klant.
         quoteController.getQuoteListByCustomerId(userId, customerId) { result ->
             result.onSuccess { quotes ->
+                // De callback van QuoteAdapter is de geselecteerde quote.
                 val quoteAdapter = QuoteAdapter(this, quotes) { quote ->
-                    if (quote != null) {
-                        val userRepository = UserRepository()
-                        val productController = ProductController(this)
+                    // Als de quote null is, stop met uitvoeren.
+                    if (quote == null) {
+                        return@QuoteAdapter
+                    }
 
-                        // Fetch the user
-                        userRepository.getUserById(userId) { userResult ->
-                            userResult.onSuccess { user ->
-                                // Fetch the customer
-                                customerController.getCustomerById(quote.customerId) { customerResult ->
-                                    customerResult.onSuccess customerOnSuccess@{ customer ->
-                                        if (customer == null) {
-                                            Toast.makeText(
-                                                this,
-                                                "Geen klant gevonden",
-                                                Toast.LENGTH_SHORT
-                                            ).show()
-                                            return@customerOnSuccess
-                                        }
+                    // Om de offerte te openen, hebben we de klant, gebruiker en de producten nodig.
+                    val userRepository = UserRepository()
+                    val productController = ProductController(this)
 
-                                        // Fetch products for the quote
-                                        val productIds = quote.productQuantities.keys
-                                        productController.getProductsByIds(productIds) { productResult ->
-                                            productResult.onSuccess { products ->
-                                                val productMap = products.associateBy { it.id }
+                    // Haal de gebruiker op uit de database.
+                    userRepository.getUserById(userId) { userResult ->
+                        // Als de gebruiker null is, stop met uitvoeren.
+                        userResult.onFailure { exception ->
+                            Toast.makeText(
+                                this,
+                                "Fout bij het ophalen van de gebruiker: ${exception.message}",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                            return@onFailure
+                        }
 
-                                                // Generate and send the quote
-                                                val pdfController = PdfController()
-                                                pdfController.generateAndSendQuote(
-                                                    this,
-                                                    customer,
-                                                    user,
-                                                    quote,
-                                                    productMap
-                                                )
-                                            }.onFailure { exception ->
-                                                Toast.makeText(
-                                                    this,
-                                                    "Fout bij het ophalen van producten: ${exception.message}",
-                                                    Toast.LENGTH_SHORT
-                                                ).show()
-                                            }
-                                        }
-                                    }.onFailure { exception ->
-                                        Toast.makeText(
-                                            this,
-                                            "Fout bij het ophalen van de klant: ${exception.message}",
-                                            Toast.LENGTH_SHORT
-                                        ).show()
-                                    }
-                                }
-                            }.onFailure { exception ->
+                        // Maak een gebruiker variabele aan.
+                        // Als de gebruiker null is; stop met uitvoeren.
+                        val user = userResult.getOrNull() ?: return@getUserById
+
+                        // Als de klant op een of andere manier null is, stop met uitvoeren.
+                        if (customer == null) {
+                            Toast.makeText(
+                                this,
+                                "Geen klant gevonden",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                            return@getUserById
+                        }
+
+                        // Haal de producten op uit de offerte.
+                        // Haal eerst de ids uit de Keys van de productQuantities. (Key, Value)
+                        val productIds = quote.productQuantities.keys
+                        // Gebruik de ids om de producten op te halen.
+                        productController.getProductsByIds(productIds) { productResult ->
+                            productResult.onFailure { exception ->
                                 Toast.makeText(
                                     this,
-                                    "Fout bij het ophalen van de gebruiker: ${exception.message}",
+                                    "Fout bij het ophalen van producten: ${exception.message}",
                                     Toast.LENGTH_SHORT
                                 ).show()
+                                return@getProductsByIds
                             }
+
+                            // De producten zijn het resultaat, als het null is, stop met uitvoeren.
+                            val products = productResult.getOrNull() ?: return@getProductsByIds
+                            // Maak een Map aan van (Key, Value) = (productId, Product)
+                            // associateBy() maakt een map van de producten met de productId als key.
+                            val productMap = products.associateBy { it.id }
+
+                            // Genereer de offerte en stuur deze naar de gebruiker.
+                            val pdfController = PdfController()
+                            pdfController.generateAndSendQuote(
+                                this,
+                                customer!!,
+                                user,
+                                quote,
+                                productMap
+                            )
                         }
                     }
                 }
@@ -260,4 +292,6 @@ class CustomerProfileActivity : AppCompatActivity() {
             Toast.makeText(this, "Geen document geselecteerd", Toast.LENGTH_SHORT).show()
         }
     }
+
+
 }

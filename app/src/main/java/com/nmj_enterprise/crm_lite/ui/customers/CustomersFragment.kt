@@ -26,52 +26,72 @@ class CustomersFragment : Fragment() {
     private lateinit var loadingDialog: LoadingScreenService
 
     override fun onCreateView(
+        // inflater is nodig om de xml layout te kunnen omzetten naar een View
         inflater: LayoutInflater,
+        // container is de ViewGroup waarin de fragment wordt geplaatst
         container: ViewGroup?,
+        // savedInstanceState is een Bundle die de status van de fragment bevat
         savedInstanceState: Bundle?
-
     ): View {
+        // Neemt de xml layout en zet deze om naar een View
+        // Dit zorgt ervoor dat je de layout kan gebruiken in de fragment
+        // zonder elke keer findViewById te hoeven gebruiken
         _binding = FragmentCustomersBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        // Laadscherm tonen, parentFragmentManager in plaats van supportFragmentManager
+        // omdat we in een fragment zijn
         loadingDialog = LoadingScreenService()
         loadingDialog.show(parentFragmentManager, "loading")
 
+        // Open een klantenprofiel nadat de knop is ingedrukt
         binding.btnSelectCustomer.setOnClickListener {
+            // Haal de geselecteerde klant op uit de adapter
             val selectedCustomer = adapter.getSelectedCustomer()
+            // Als er een klant is geselecteerd, open het klantenprofiel
             if (selectedCustomer != null) {
                 val intent = Intent(requireContext(), CustomerProfileActivity::class.java)
+                // Stuur de klant ID mee naar de CustomerProfileActivity
                 intent.putExtra("customerId", selectedCustomer.id)
                 startActivity(intent)
             } else {
+                // Als er geen klant is geselecteerd, geef een foutmelding weer
                 Toast.makeText(requireContext(), "Selecteer een klant", Toast.LENGTH_SHORT).show()
             }
         }
 
+        // Nieuwe klant toevoegen knop
         binding.btnAddCustomer.setOnClickListener {
+            // Stuur de gebruiker naar de CustomerMutateActivity, zonder een klant ID
             val intent = Intent(requireContext(), CustomerMutateActivity::class.java)
             startActivity(intent)
         }
 
-        val userId = FirebaseAuth.getInstance().uid ?: // Als er geen gebruiker is ingelogd, stop de uitvoering
-            return
+        // Haal de huidige gebruiker op
+        val userId = FirebaseAuth.getInstance().uid!!
 
+        // Dynamisch de lijst met klanten ophalen
         val customerController = CustomerController(requireContext())
+        // haal de lijst met klanten op
         customerController.getCustomerList(userId) { result ->
-            if (result.isSuccess) {
+            // Als de lijst met klanten is opgehaald
+            result.onSuccess{
+                // getOrNull geeft de waarde of null terug
                 val customerList = result.getOrNull()
+                // Als de lijst met klanten niet null is
                 if (customerList != null) {
                     originalCustomers.clear()
                     originalCustomers.addAll(customerList)
                     displayedCustomers.clear()
                     displayedCustomers.addAll(originalCustomers)
+                    // Zet de adapter voor de listview
                     adapter.notifyDataSetChanged()
                     loadingDialog.dismiss()
                 }
-            } else {
+            }.onFailure {
                 // Foutafhandeling
                 Toast.makeText(requireContext(),
                     "Lijst met klanten kan niet worden opgehaald.",
@@ -81,13 +101,8 @@ class CustomersFragment : Fragment() {
         }
 
         // Lijst met namen tonen in de listview
-        adapter = CustomerListAdapter(requireContext(), displayedCustomers) { selectedCustomer ->
-            if (selectedCustomer != null) {
-                Toast.makeText(requireContext(), "Klant geselecteerd: ${selectedCustomer.fullName}", Toast.LENGTH_SHORT).show()
-            } else {
-                Toast.makeText(requireContext(), "Geen klant geselecteerd", Toast.LENGTH_SHORT).show()
-            }
-        }
+        // Zet de adapter voor de listview
+        adapter = CustomerListAdapter(requireContext(), displayedCustomers) {}
         binding.lvCustomerList.adapter = adapter
 
         setupUiListeners()
@@ -164,6 +179,8 @@ class CustomersFragment : Fragment() {
         adapter.notifyDataSetChanged()
     }
 
+    // Wanneer de fragment wordt vernietigd, maak de binding null
+    // dit voorkomt memoryleaks
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
