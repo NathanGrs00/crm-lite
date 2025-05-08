@@ -167,7 +167,7 @@ object ValidationUtils {
                 showError(context, "E-mailadres is te lang")
                 false
             }
-            !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches() -> {
+            !Patterns.EMAIL_ADDRESS.matcher(email).matches() -> {
                 showError(context, "Ongeldig e-mailadresformaat")
                 false
             }
@@ -191,7 +191,7 @@ object ValidationUtils {
 
     fun validateWebsite(context: Context, website: String): Boolean {
         return when {
-            !android.util.Patterns.WEB_URL.matcher(website).matches() -> {
+            !Patterns.WEB_URL.matcher(website).matches() -> {
                 showError(context, "Ongeldig telefoonnummerformaat")
                 false
             }

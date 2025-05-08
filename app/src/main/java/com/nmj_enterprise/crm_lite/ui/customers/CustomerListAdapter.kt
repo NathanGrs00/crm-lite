@@ -7,11 +7,13 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
-import com.bumptech.glide.Glide
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.service.ImagePickerService
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 
 class CustomerListAdapter(
     context: Context,
@@ -21,7 +23,7 @@ class CustomerListAdapter(
 ) : ArrayAdapter<Customer>(context, 0, customers) {
 
     // Standaard is dit -1, om aan te geven dat er geen klant is geselecteerd
-    private var selectedPostition: Int = -1
+    private var selectedPosition: Int = -1
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val view = convertView ?: LayoutInflater.from(context)
@@ -56,7 +58,7 @@ class CustomerListAdapter(
 
         // Als de positie die is meegegeven gelijk is aan de geselecteerde positie,
         // stel dan de achtergrond in op de geselecteerde kleur
-        if (position == selectedPostition) {
+        if (position == selectedPosition) {
             view.setBackgroundResource(R.drawable.selected_border)
         } else
             // Anders stel de achtergrond in op de standaard kleur
@@ -65,13 +67,30 @@ class CustomerListAdapter(
         // Als er een item is geselecteerd,
         view.setOnClickListener{
             // zet de positie op de selectedPosition.
-            selectedPostition = position
+            selectedPosition = position
             // Dit is nodig om de UI bij te werken.
             notifyDataSetChanged()
             // Roep de callback aan met de geselecteerde klant
             onCustomerSelected(getSelectedCustomer())
         }
 
+        // Verwijdericon
+        val deleteButton = view.findViewById<ImageView>(R.id.iv_delete_button)
+        // Verander de zichtbaarheid van de verwijderknop op basis van de geselecteerde positie
+        deleteButton.visibility = if (position == selectedPosition) View.VISIBLE else View.GONE
+        deleteButton.setOnClickListener {
+            onCustomerSelected(null) // Deselecteer de klant
+            // Toon een bevestigingsdialoog
+            AlertDialog.Builder(context)
+                .setTitle("Bevestiging")
+                .setMessage("Weet u zeker dat u deze klant wilt verwijderen?")
+                .setPositiveButton("Ja") { _, _ ->
+                    // Verwijder de klant
+                    deleteCustomer(customer)
+                }
+                .setNegativeButton("Nee", null)
+                .show()
+        }
         return view
     }
 
@@ -79,6 +98,20 @@ class CustomerListAdapter(
     fun getSelectedCustomer(): Customer? {
         // Als de geselecteerde positie niet -1 is, haal dan het item op
         // getItem hoort bij de ArrayAdapter class.
-        return if (selectedPostition != -1) getItem(selectedPostition) else null
+        return if (selectedPosition != -1) getItem(selectedPosition) else null
+    }
+
+    private fun deleteCustomer(customer: Customer) {
+        val customerController = CustomerController(context)
+        // Verwijder de klant via de customerController, met de klant ID
+        customerController.deleteCustomer(customer.id) { result ->
+            result.onSuccess {
+                ToastMakerUtils.showShortToast(context, "Klant verwijderd")
+                notifyDataSetChanged() // Vernieuw de lijst
+            }.onFailure { exception ->
+                ToastMakerUtils.showShortToast(context,
+                    "Fout bij verwijderen: ${exception.message}")
+            }
+        }
     }
 }

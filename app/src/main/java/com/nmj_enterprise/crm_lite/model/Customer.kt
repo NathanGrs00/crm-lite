@@ -14,5 +14,4 @@ class Customer (var id : String = "", // Unieke identificatie. (Firebase maakt e
                 var kvkNumber: String? = "", // Optionele kvk-nummer optie (voor bedrijfsmatige klanten)
                 var paymentMethod: String = "", // Betalingsmanier (Requirement van opdrachtgever)
                 var notes: String = "", //Notities opgeslagen in een string.
-                var logoUrl: String = ""){
-}
+                var logoUrl: String = "")
