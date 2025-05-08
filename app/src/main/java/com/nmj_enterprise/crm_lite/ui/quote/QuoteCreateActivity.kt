@@ -9,7 +9,6 @@ import android.widget.ArrayAdapter
 import android.widget.ListView
 import android.widget.NumberPicker
 import android.widget.PopupWindow
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
@@ -24,6 +23,7 @@ import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.repository.UserRepository
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 
 class QuoteCreateActivity : AppCompatActivity() {
 
@@ -234,16 +234,13 @@ class QuoteCreateActivity : AppCompatActivity() {
                     loadingDialog.dismiss()
                 } else {
                     // Als er geen klanten zijn gevonden, geef dan een foutmelding weer
-                    Toast.makeText(this, "Geen klanten gevonden.", Toast.LENGTH_SHORT).show()
+                    ToastMakerUtils.showShortToast(this, "Geen klanten gevonden.")
                     // Sluit het laadvenster
                     loadingDialog.dismiss()
                 }
             }.onFailure { // Als er een fout optreedt, geef dan een foutmelding weer
-                Toast.makeText(
-                    this,
-                    "Er is iets fout gegaan bij het laden van de klanten.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                ToastMakerUtils.showShortToast(this,
+                    "Er is iets fout gegaan bij het laden van de klanten.")
                 loadingDialog.dismiss()
             }
         }
@@ -268,7 +265,6 @@ class QuoteCreateActivity : AppCompatActivity() {
             // Voeg het product toe aan de adapter met de naam, prijs en hoeveelheid
             // "%.2f" formatteert de prijs naar 2 decimalen
             productsAdapter.add("${product.name} - €${"%.2f".format(product.price)} x $quantity")
-
         }
         productsAdapter.notifyDataSetChanged()
     }

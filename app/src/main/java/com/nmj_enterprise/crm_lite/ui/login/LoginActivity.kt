@@ -5,13 +5,13 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.nmj_enterprise.crm_lite.MainActivity
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.repository.UserRepository
 import com.nmj_enterprise.crm_lite.ui.users.UserListActivity
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 
 class LoginActivity: AppCompatActivity() {
     // Variabelen
@@ -40,9 +40,8 @@ class LoginActivity: AppCompatActivity() {
 
             // Controleer of de velden leeg zijn
             if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this,
-                    "Vul een e-mailadres en wachtwoord in",
-                    Toast.LENGTH_SHORT).show()
+                ToastMakerUtils.showShortToast(this,
+                    "Vul een e-mailadres en wachtwoord in")
                 // Stop de functie hier
                 return@setOnClickListener
             } else {
@@ -85,11 +84,9 @@ class LoginActivity: AppCompatActivity() {
                     }
                 } else {
                     // Als de login mislukt, geef een foutmelding weer
-                    Toast.makeText(
+                    ToastMakerUtils.showShortToast(
                         this,
-                        "Login mislukt. ${task.exception?.message}",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                        "Login mislukt. ${task.exception?.message}")
                 }
             }
     }
@@ -115,7 +112,8 @@ class LoginActivity: AppCompatActivity() {
                 // Sluit de LoginActivity
                 finish()
             }.onFailure { exception ->
-                Toast.makeText(this, "Ophalen van de gebruiker mislukt: $exception", Toast.LENGTH_SHORT).show()
+                ToastMakerUtils.showShortToast(this,
+                    "Ophalen van de gebruiker mislukt: $exception")
             }
         }
     }

@@ -29,10 +29,12 @@ import com.nmj_enterprise.crm_lite.service.ImagePickerService
 import com.nmj_enterprise.crm_lite.ui.documents.DocumentAdapter
 import com.nmj_enterprise.crm_lite.ui.quote.QuoteAdapter
 import com.nmj_enterprise.crm_lite.ui.quote.QuoteCreateActivity
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 
 // Deze activiteit toont het profiel van een klant.
 class CustomerProfileActivity : AppCompatActivity() {
     // Globale variabelen
+    private var toast = ToastMakerUtils
     private var customer: Customer? = null
     private lateinit var loadingDialog: LoadingScreenService
     private val imagePickerService = ImagePickerService()
@@ -61,7 +63,7 @@ class CustomerProfileActivity : AppCompatActivity() {
                 // Controleer of de klant niet null is.
                 if (fetchedCustomer == null) {
                     // De klant is niet gevonden, geef een foutmelding weer.
-                    Toast.makeText(this, "Klant niet gevonden", Toast.LENGTH_SHORT).show()
+                    toast.showShortToast(this, "Klant niet gevonden")
                     // Laadscherm sluiten.
                     loadingDialog.dismiss()
                     // Sluit de activiteit af.
@@ -74,7 +76,7 @@ class CustomerProfileActivity : AppCompatActivity() {
                 }
             }.onFailure {
                 // Er is een fout opgetreden bij het ophalen van de klantgegevens.
-                Toast.makeText(this, "Fout bij het ophalen van klantgegevens", Toast.LENGTH_SHORT).show()
+                toast.showShortToast(this, "Fout bij het ophalen van klantgegevens")
                 loadingDialog.dismiss()
                 finish()
             }
@@ -105,9 +107,9 @@ class CustomerProfileActivity : AppCompatActivity() {
             customerController.updateCustomer(customer!!) { result ->
                 // Succesmeldingen en foutmeldingen op basis van de uitkomst van de update.
                 result.onSuccess {
-                    Toast.makeText(this, "Notities opgeslagen", Toast.LENGTH_SHORT).show()
+                    toast.showShortToast(this, "Notities opgeslagen")
                 }.onFailure {
-                    Toast.makeText(this, "Fout bij het opslaan van notities", Toast.LENGTH_SHORT).show()
+                    toast.showShortToast(this, "Fout bij het opslaan van notities")
                 }
             }
         }
@@ -168,11 +170,8 @@ class CustomerProfileActivity : AppCompatActivity() {
                     userRepository.getUserById(userId) { userResult ->
                         // Als de gebruiker null is, stop met uitvoeren.
                         userResult.onFailure { exception ->
-                            Toast.makeText(
-                                this,
-                                "Fout bij het ophalen van de gebruiker: ${exception.message}",
-                                Toast.LENGTH_SHORT
-                            ).show()
+                            toast.showShortToast(this,
+                                "Fout bij het ophalen van de gebruiker: ${exception.message}")
                             return@onFailure
                         }
 
@@ -182,11 +181,8 @@ class CustomerProfileActivity : AppCompatActivity() {
 
                         // Als de klant op een of andere manier null is, stop met uitvoeren.
                         if (customer == null) {
-                            Toast.makeText(
-                                this,
-                                "Geen klant gevonden",
-                                Toast.LENGTH_SHORT
-                            ).show()
+                            toast.showShortToast(this,
+                                "Geen klant gevonden")
                             return@getUserById
                         }
 
@@ -197,11 +193,8 @@ class CustomerProfileActivity : AppCompatActivity() {
                         // Gebruik de ids om de producten op te halen.
                         productController.getProductsByIds(productIds) { productResult ->
                             productResult.onFailure { exception ->
-                                Toast.makeText(
-                                    this,
-                                    "Fout bij het ophalen van producten: ${exception.message}",
-                                    Toast.LENGTH_SHORT
-                                ).show()
+                                toast.showShortToast(this,
+                                    "Fout bij het ophalen van producten: ${exception.message}")
                                 return@getProductsByIds
                             }
 
@@ -225,7 +218,7 @@ class CustomerProfileActivity : AppCompatActivity() {
                 }
                 lvQuotes.adapter = quoteAdapter
             }.onFailure {
-                Toast.makeText(this, "Fout bij het ophalen van offertes", Toast.LENGTH_SHORT).show()
+                toast.showShortToast(this, "Fout bij het ophalen van offertes")
             }
         }
 
@@ -287,12 +280,10 @@ class CustomerProfileActivity : AppCompatActivity() {
         // uri is de URI van het geselecteerde document.
         if(uri != null) {
             // Toast zorgt ervoor dat de gebruiker een melding krijgt dat het document is toegevoegd.
-            Toast.makeText(this, "Document toegevoegd: $uri", Toast.LENGTH_SHORT).show()
+            toast.showShortToast(this, "Document toegevoegd: $uri")
             // TODO: Voeg document toe aan de klant. Met DocumentController.
         } else {
-            Toast.makeText(this, "Geen document geselecteerd", Toast.LENGTH_SHORT).show()
+            toast.showShortToast(this, "Geen document geselecteerd")
         }
     }
-
-
 }

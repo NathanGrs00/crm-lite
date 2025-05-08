@@ -19,9 +19,11 @@ import com.nmj_enterprise.crm_lite.controller.UserController
 import com.nmj_enterprise.crm_lite.repository.UserRepository
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 import com.nmj_enterprise.crm_lite.service.ImagePickerService
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 
 class UserMutateActivity : AppCompatActivity() {
     // UI elementen
+    private var toast = ToastMakerUtils
     private lateinit var ivProfilePicture: ImageView
     private lateinit var etName: EditText
     private lateinit var etPhone: EditText
@@ -123,7 +125,8 @@ class UserMutateActivity : AppCompatActivity() {
         )
 
         if (user == null) {
-            Toast.makeText(this, "Vul alle velden in", Toast.LENGTH_SHORT).show()
+            toast.showShortToast(this,
+                "Vul alle velden in")
             return
         }
 
@@ -142,17 +145,20 @@ class UserMutateActivity : AppCompatActivity() {
                 UserRepository().addUser(user) { result ->
                     // Toon een succes- of foutmelding
                     result.onSuccess {
-                        Toast.makeText(this, "Gebruiker succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                        toast.showShortToast(this,
+                            "Gebruiker succesvol opgeslagen")
                         // Ga terug naar het hoofdscherm
                         val intent = Intent(this, MainActivity::class.java)
                         startActivity(intent)
                     }.onFailure {
-                        Toast.makeText(this, "Opslaan mislukt: ${it.message}", Toast.LENGTH_SHORT).show()
+                        toast.showShortToast(this,
+                            "Opslaan mislukt: ${it.message}")
                     }
                 }
             }
             .addOnFailureListener {
-                Toast.makeText(this, "Registratie gefaald: ${it.message}", Toast.LENGTH_SHORT).show()
+                toast.showShortToast(this,
+                    "Registratie gefaald: ${it.message}")
             }
     }
 
@@ -187,11 +193,12 @@ class UserMutateActivity : AppCompatActivity() {
         if (user != null) {
             UserRepository().updateUser(user) { result ->
                 result.onSuccess {
-                    Toast.makeText(this, "Gebruiker succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                    toast.showShortToast(this,
+                        "Gebruiker succesvol opgeslagen")
                     val intent = Intent(this, MainActivity::class.java)
                     startActivity(intent)
                 }.onFailure {
-                    Toast.makeText(this, "Opslaan mislukt: ${it.message}", Toast.LENGTH_SHORT).show()
+                    toast.showShortToast(this, "Opslaan mislukt: ${it.message}")
                 }
             }
         }
@@ -229,7 +236,7 @@ class UserMutateActivity : AppCompatActivity() {
                 }
                 loadingDialog.dismiss()
             }.onFailure {
-                Toast.makeText(this, "Niet gelukt om gebruiker op te halen.", Toast.LENGTH_SHORT).show()
+                toast.showShortToast(this, "Niet gelukt om gebruiker op te halen.")
                 loadingDialog.dismiss()
             }
         }

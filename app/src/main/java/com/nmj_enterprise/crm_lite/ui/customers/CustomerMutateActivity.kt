@@ -9,7 +9,6 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.Spinner
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
@@ -20,10 +19,11 @@ import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 import com.nmj_enterprise.crm_lite.service.ImagePickerService
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 
 // Klasse om de klantgegevens te muteren (toevoegen of bewerken).
 class CustomerMutateActivity : AppCompatActivity(){
-
+    private var toast = ToastMakerUtils
     // Initialiseer de variabelen met een lateinit keyword.
     // Dit is gedaan om de velden niet gelijk te hoeven initialiseren.
     private lateinit var ivProfilePicture: ImageView
@@ -167,14 +167,16 @@ class CustomerMutateActivity : AppCompatActivity(){
                 // Controleer of de update succesvol was.
                 result.onSuccess {
                     // Klantgegevens zijn succesvol opgeslagen.
-                    Toast.makeText(this, "Klantgegevens zijn succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                    toast.showShortToast(this,
+                        "Klantgegevens zijn succesvol opgeslagen")
                     // Sluit het laadscherm en de activiteit.
                     loadingDialog.dismiss()
                     // Sluit de activiteit en ga terug naar het vorige scherm.
                     finish()
                 }.onFailure {
                     // Fout bij het opslaan van klantgegevens.
-                    Toast.makeText(this, "Fout bij het opslaan van klantgegevens: ${it.message}", Toast.LENGTH_SHORT).show()
+                    toast.showShortToast(this,
+                        "Fout bij het opslaan van klantgegevens: ${it.message}")
                     // Sluit het laadscherm.
                     loadingDialog.dismiss()
                 }
@@ -199,14 +201,16 @@ class CustomerMutateActivity : AppCompatActivity(){
             ) { result -> // Callback voor het resultaat van het toevoegen van de klant.
                 result.onSuccess {
                     // Klantgegevens zijn succesvol opgeslagen.
-                    Toast.makeText(this, "Klantgegevens zijn succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                    toast.showShortToast(this,
+                        "Klantgegevens zijn succesvol opgeslagen")
                     // Sluit het laadscherm en de activiteit.
                     loadingDialog.dismiss()
                     // Sluit de activiteit en ga terug naar het vorige scherm.
                     finish()
                 }.onFailure { exception ->
                     // Fout bij het opslaan van klantgegevens.
-                    Toast.makeText(this, "Fout bij het opslaan van klantgegevens: ${exception.message}", Toast.LENGTH_SHORT).show()
+                    toast.showShortToast(this,
+                        "Fout bij het opslaan van klantgegevens: ${exception.message}")
                     // Sluit het laadscherm.
                     loadingDialog.dismiss()
                 }
@@ -275,10 +279,8 @@ class CustomerMutateActivity : AppCompatActivity(){
             }
         }.onFailure {
             // Fout bij het ophalen van klantgegevens.
-            Toast.makeText(this,
-                "Fout bij het ophalen van klantgegevens: ${it.message}",
-                Toast.LENGTH_SHORT)
-                .show()
+            toast.showShortToast(this,
+                "Fout bij het ophalen van klantgegevens: ${it.message}")
                 // Sluit het laadscherm.
                 loadingDialog.dismiss()
             }

@@ -2,21 +2,20 @@ package com.nmj_enterprise.crm_lite.ui.customers
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
-import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 
 // Scherm om de klantgegevens weer te geven.
 class CustomerDetailsActivity : AppCompatActivity() {
+    private var toast = ToastMakerUtils
     // Dit is de class om een laadscherm weer te geven.
     // Dit is een lateinit variabele, omdat we deze later in de onCreate() functie initialiseren.
     private lateinit var loadingDialog: LoadingScreenService
@@ -53,13 +52,13 @@ class CustomerDetailsActivity : AppCompatActivity() {
                     loadCustomerDetails(customer)
                 } else {
                     // De klant is niet gevonden, geef een foutmelding weer.
-                    Toast.makeText(this, "Klant niet gevonden", Toast.LENGTH_SHORT).show()
+                    toast.showShortToast(this, "Klant niet gevonden")
                     // Dit is nodig om het laadscherm te sluiten.
                     loadingDialog.dismiss()
                 }
                 // De klant is niet gevonden, geef een foutmelding weer.
                 }.onFailure {
-                Toast.makeText(this, "Klant niet gevonden", Toast.LENGTH_SHORT).show()
+                toast.showShortToast(this, "Klant niet gevonden")
                 // Dit is nodig om het laadscherm te sluiten.
                 loadingDialog.dismiss()
             }

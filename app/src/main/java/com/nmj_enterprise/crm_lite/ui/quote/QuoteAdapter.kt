@@ -7,12 +7,12 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.ImageView
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.model.Quote
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 import java.text.SimpleDateFormat
 
 class QuoteAdapter(
@@ -100,10 +100,11 @@ class QuoteAdapter(
         // Verwijder de offerte via de QuoteController, met de offerte ID
         quoteController.deleteQuote(quote.id) { result ->
             result.onSuccess {
-                Toast.makeText(context, "Offerte verwijderd", Toast.LENGTH_SHORT).show()
+                ToastMakerUtils.showShortToast(context, "Offerte verwijderd")
                 notifyDataSetChanged() // Vernieuw de lijst
             }.onFailure { exception ->
-                Toast.makeText(context, "Fout bij verwijderen: ${exception.message}", Toast.LENGTH_SHORT).show()
+                ToastMakerUtils.showShortToast(context,
+                    "Fout bij verwijderen: ${exception.message}")
             }
         }
     }

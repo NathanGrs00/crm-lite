@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.google.firebase.auth.FirebaseAuth
@@ -19,9 +18,11 @@ import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.model.User
 import com.nmj_enterprise.crm_lite.repository.UserRepository
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 
 class QuoteFragment : Fragment() {
 
+    private var toast = ToastMakerUtils
     private var _binding: FragmentQuoteBinding? = null
     private val binding get() = _binding ?: throw IllegalStateException("Binding cannot be null")
     private var selectedQuote: Quote? = null
@@ -80,7 +81,6 @@ class QuoteFragment : Fragment() {
             if (!validateInputs(userId)) {
                 return@setOnClickListener
             }
-
             fetchUser(selectedQuote!!, userId!!)
         }
     }
@@ -93,7 +93,8 @@ class QuoteFragment : Fragment() {
                 // Haal de klant op
                 fetchCustomer(quote, user)
             }.onFailure { exception ->
-                toastMaker("Fout bij het ophalen van de gebruiker: ${exception.message}")
+                toast.showShortToast(requireContext(),
+                    "Fout bij het ophalen van de gebruiker: ${exception.message}")
             }
         }
     }
@@ -104,13 +105,14 @@ class QuoteFragment : Fragment() {
             customerResult.onSuccess{ customer ->
                 // Als de klant null is, geef een foutmelding
                 if (customer == null) {
-                    toastMaker("Geen klant gevonden")
+                    toast.showShortToast(requireContext(),"Geen klant gevonden")
                     return@onSuccess
                 }
                 // Haal de producten op
                 fetchProducts(quote, user, customer)
             }.onFailure { exception ->
-                toastMaker("Fout bij het ophalen van de klant: ${exception.message}")
+                toast.showShortToast(requireContext(),
+                    "Fout bij het ophalen van de klant: ${exception.message}")
             }
         }
     }
@@ -134,7 +136,8 @@ class QuoteFragment : Fragment() {
                     productMap
                 )
             }.onFailure { exception ->
-                toastMaker("Fout bij het ophalen van producten: ${exception.message}")
+                toast.showShortToast(requireContext(),
+                    "Fout bij het ophalen van producten: ${exception.message}")
             }
         }
     }
@@ -143,7 +146,7 @@ class QuoteFragment : Fragment() {
     private fun loadQuotes() {
         // Als de userId null is, geef een foutmelding
         if (userId == null) {
-            toastMaker("Geen gebruiker gevonden")
+            toast.showShortToast(requireContext(),"Geen gebruiker gevonden")
             loadingDialog.dismiss()
             return
         }
@@ -157,7 +160,8 @@ class QuoteFragment : Fragment() {
                 adapter.notifyDataSetChanged()
                 loadingDialog.dismiss()
             }.onFailure { exception ->
-                toastMaker("Fout bij het ophalen van offertes: ${exception.message}")
+                toast.showShortToast(requireContext(),
+                    "Fout bij het ophalen van offertes: ${exception.message}")
                 loadingDialog.dismiss()
             }
         }
@@ -172,19 +176,14 @@ class QuoteFragment : Fragment() {
     // functie om de invoer te valideren
     private fun validateInputs(userId: String?): Boolean {
         if (selectedQuote == null) {
-            toastMaker("Selecteer eerst een offerte")
+            toast.showShortToast(requireContext(),"Selecteer eerst een offerte")
             return false
         }
         if (userId == null) {
-            toastMaker("Geen gebruiker gevonden")
+            toast.showShortToast(requireContext(),"Geen gebruiker gevonden")
             return false
         }
         return true
-    }
-
-    // functie om een toast te maken
-    private fun toastMaker(message: String) {
-        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
     }
 
     // functie om de view te vernietigen

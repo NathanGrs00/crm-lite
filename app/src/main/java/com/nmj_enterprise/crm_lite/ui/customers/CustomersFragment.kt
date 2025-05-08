@@ -13,6 +13,7 @@ import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.databinding.FragmentCustomersBinding
 import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 import java.util.Locale
 
 class CustomersFragment : Fragment() {
@@ -59,7 +60,7 @@ class CustomersFragment : Fragment() {
                 startActivity(intent)
             } else {
                 // Als er geen klant is geselecteerd, geef een foutmelding weer
-                Toast.makeText(requireContext(), "Selecteer een klant", Toast.LENGTH_SHORT).show()
+                ToastMakerUtils.showShortToast(requireContext(), "Selecteer een klant")
             }
         }
 
@@ -93,9 +94,8 @@ class CustomersFragment : Fragment() {
                 }
             }.onFailure {
                 // Foutafhandeling
-                Toast.makeText(requireContext(),
-                    "Lijst met klanten kan niet worden opgehaald.",
-                    Toast.LENGTH_SHORT).show()
+                ToastMakerUtils.showShortToast(requireContext(),
+                    "Lijst met klanten kan niet worden opgehaald.")
                 loadingDialog.dismiss()
             }
         }
@@ -116,7 +116,6 @@ class CustomersFragment : Fragment() {
             } else {
                 requireActivity().supportFragmentManager.popBackStack()
             }
-
         }
 
         // Zoekknop functionaliteit

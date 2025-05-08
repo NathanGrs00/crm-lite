@@ -6,7 +6,6 @@ import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.ListView
-import android.widget.Toast
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
@@ -15,10 +14,13 @@ import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.model.User
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 import com.nmj_enterprise.crm_lite.repository.UserRepository
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 import java.util.Locale
 
+// Lijst van gebruikers, voor de admin
 class UserListActivity : AppCompatActivity() {
 
+    // Globale variabelen
     private lateinit var adapter: UserListAdapter
     private lateinit var originalUsers: List<User>
     private val filteredUsers = mutableListOf<User>()
@@ -29,27 +31,34 @@ class UserListActivity : AppCompatActivity() {
     private lateinit var loadingDialog: LoadingScreenService
     private var selectedUser: User? = null
 
+    // OnCreate functie, wordt aangeroepen bij het starten van de activity
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Zet de layout voor deze activity
         setContentView(R.layout.activity_user_list)
 
+        // Initialiseer het laadscherm
         loadingDialog = LoadingScreenService()
         loadingDialog.show(supportFragmentManager, "loading")
 
+        // Laad de gebruikerslijst.
         initViews()
         setupUserList()
         setupSearchFunctionality()
 
+        // Knop om een nieuwe gebruiker toe te voegen
         val btnNewUser = findViewById<Button>(R.id.btn_add_user)
         btnNewUser.setOnClickListener {
             val intent = Intent(this, UserMutateActivity::class.java)
             startActivity(intent)
         }
+        // Knop om in te loggen als geselecteerde gebruiker
         val btnEditUser = findViewById<Button>(R.id.btn_select_user)
         btnEditUser.setOnClickListener {
+            // wordt uitgevoerd als er een gebruiker is geselecteerd
             selectedUser?.let { user ->
                 loginAsUser(user)
-            } ?: Toast.makeText(this, "Selecteer een gebruiker", Toast.LENGTH_SHORT).show()
+            } ?: ToastMakerUtils.showShortToast(this, "Selecteer een gebruiker")
         }
     }
 
@@ -65,8 +74,12 @@ class UserListActivity : AppCompatActivity() {
         adapter = UserListAdapter(this, filteredUsers)
         listView.adapter = adapter
 
+        // Krijg de gebruikerslijst van de repository
+        // adminId is hardcoded naar 1
+        // Als er later meerdere admins komen, moet dit dynamisch worden.
         userRepository.getUserListByAdminId("1") { result ->
             result.onSuccess { users ->
+                // Zet de lijst in de variabele.
                 originalUsers = users
                 filteredUsers.clear()
                 filteredUsers.addAll(originalUsers)
@@ -74,16 +87,14 @@ class UserListActivity : AppCompatActivity() {
                 loadingDialog.dismiss()
             }
             result.onFailure {
-                Toast.makeText(
-                    this,
-                    "Er is iets misgegaan bij het ophalen van de gebruikers.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                // Als er een fout is, laat het weten aan de gebruiker.
+                ToastMakerUtils.showShortToast(this,
+                    "Er is iets misgegaan bij het ophalen van de gebruikers.")
                 loadingDialog.dismiss()
             }
 
             // gebruiker selecteren - geselecteerde persoon tonen
-            listView.setOnItemClickListener { parent, view, position, id ->
+            listView.setOnItemClickListener { parent, view, position, _ ->
                 selectedUser = filteredUsers[position]
                 // Reset vorige selectie
                 for (i in 0 until parent.childCount) {
@@ -167,11 +178,10 @@ class UserListActivity : AppCompatActivity() {
                     startActivity(intent)
                     finish()
                 } else {
-                    Toast.makeText(
+                    ToastMakerUtils.showShortToast(
                         this,
-                        "Failed to log in as ${user.companyName}: ${task.exception?.message}",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                        "Failed to log in as ${user.companyName}: ${task.exception?.message}"
+                    )
                 }
             }
     }

@@ -13,6 +13,7 @@ import com.nmj_enterprise.crm_lite.R
 import com.nmj_enterprise.crm_lite.repository.UserRepository
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 import com.nmj_enterprise.crm_lite.service.ImagePickerService
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 
 class UserProfileActivity : AppCompatActivity() {
     private lateinit var loadingDialog: LoadingScreenService
@@ -61,7 +62,8 @@ class UserProfileActivity : AppCompatActivity() {
                 }
                 loadingDialog.dismiss()
             }.onFailure { exception ->
-                Toast.makeText(this, "Er is een fout opgetreden bij het ophalen van de gebruiker: ${exception.message}", Toast.LENGTH_SHORT).show()
+                ToastMakerUtils.showShortToast(this,
+                    "Er is een fout opgetreden bij het ophalen van de gebruiker: ${exception.message}")
                 loadingDialog.dismiss()
             }
         }
