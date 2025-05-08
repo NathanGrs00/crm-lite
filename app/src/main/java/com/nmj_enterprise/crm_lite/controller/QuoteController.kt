@@ -32,14 +32,14 @@ class QuoteController {
         customerId: String, // De ID van de klant waarvoor de offerte is
         template: String, // De sjabloon die voor de offerte wordt gebruikt
         createdDate: Timestamp, // De datum waarop de offerte is aangemaakt
-        productQuantities: Map<Product, Int>, // Een Map met de hoeveelheden van de producten
-        // <Product, hoeveelheid>
+        productQuantities: Map<String, Int>, // Een Map met de hoeveelheden van de producten
+        productMap: Map<String, Product>, // Een Map met de producten
         callback: (Result<Quote>) -> Unit
     ) {
         // Bereken het subtotaal, door de hoeveelheid te vermenigvuldigen met de prijs.
-        val subtotal = CalculationsUtils.calculateSubtotal(productQuantities)
+        val subtotal = CalculationsUtils.calculateSubtotal(productQuantities, productMap)
         // Bereken het totaal, door de hoeveelheid te vermenigvuldigen met de prijs en de btw.
-        val total = CalculationsUtils.calculateTotal(productQuantities)
+        val total = CalculationsUtils.calculateTotal(productQuantities, productMap)
 
         // Hier wordt de vervaldatum van de offerte berekend in een aparte methode.
         val expirationDate = getExpirationDate(createdDate)

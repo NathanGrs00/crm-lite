@@ -100,9 +100,35 @@ class UserMutateActivity : AppCompatActivity() {
     private fun registerUser() {
         val email = etEmail.text.toString()
         val password = etPassword.text.toString()
+        val logoUrl = ivProfilePicture.tag?.toString() ?: ""
+
+        // Maak een nieuwe gebruiker aan met de gegevens uit de invoervelden
+        val user = userController.createUserFromInput(
+            context = this,
+            editMode = editMode,
+            name = etName.text.toString(),
+            phone = etPhone.text.toString(),
+            email = email,
+            password = password,
+            website = etWebsite.text.toString(),
+            kvk = etKVK.text.toString(),
+            address = etAddress.text.toString(),
+            houseNumber = etHouseNumber.text.toString(),
+            postalCode = etPostalCode.text.toString(),
+            place = etPlace.text.toString(),
+            country = etCountry.text.toString(),
+            iban = etIBAN.text.toString(),
+            btw = etBTW.text.toString(),
+            logoUrl = logoUrl
+        )
+
+        if (user == null) {
+            Toast.makeText(this, "Vul alle velden in", Toast.LENGTH_SHORT).show()
+            return
+        }
+
 
         val auth = FirebaseAuth.getInstance()
-
         // Maakt een nieuwe gebruiker aan met het e-mailadres en wachtwoord in FirebaseAuth
         auth.createUserWithEmailAndPassword(email, password)
             .addOnSuccessListener { authResult ->
@@ -110,42 +136,18 @@ class UserMutateActivity : AppCompatActivity() {
                 // ?: voert iets uit als de waarde null is, in dit geval return@addOnSuccessListener
                 // Dit zorgt ervoor dat de code niet verder gaat als de userId null is
                 val userId = authResult.user?.uid ?: return@addOnSuccessListener
-
-                val logoUrl = ivProfilePicture.tag?.toString() ?: ""
-
-                // Maak een nieuwe gebruiker aan met de gegevens uit de invoervelden
-                val user = userController.createUserFromInput(
-                    context = this,
-                    editMode = editMode,
-                    id = userId,
-                    name = etName.text.toString(),
-                    phone = etPhone.text.toString(),
-                    email = email,
-                    password = password,
-                    website = etWebsite.text.toString(),
-                    kvk = etKVK.text.toString(),
-                    address = etAddress.text.toString(),
-                    houseNumber = etHouseNumber.text.toString(),
-                    postalCode = etPostalCode.text.toString(),
-                    place = etPlace.text.toString(),
-                    country = etCountry.text.toString(),
-                    iban = etIBAN.text.toString(),
-                    btw = etBTW.text.toString(),
-                    logoUrl = logoUrl
-                )
+                user.id = userId
 
                 // Sla de gebruiker op in de database
-                if (user != null) {
-                    UserRepository().addUser(user) { result ->
-                        // Toon een succes- of foutmelding
-                        result.onSuccess {
-                            Toast.makeText(this, "Gebruiker succesvol opgeslagen", Toast.LENGTH_SHORT).show()
-                            // Ga terug naar het hoofdscherm
-                            val intent = Intent(this, MainActivity::class.java)
-                            startActivity(intent)
-                        }.onFailure {
-                            Toast.makeText(this, "Opslaan mislukt: ${it.message}", Toast.LENGTH_SHORT).show()
-                        }
+                UserRepository().addUser(user) { result ->
+                    // Toon een succes- of foutmelding
+                    result.onSuccess {
+                        Toast.makeText(this, "Gebruiker succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                        // Ga terug naar het hoofdscherm
+                        val intent = Intent(this, MainActivity::class.java)
+                        startActivity(intent)
+                    }.onFailure {
+                        Toast.makeText(this, "Opslaan mislukt: ${it.message}", Toast.LENGTH_SHORT).show()
                     }
                 }
             }

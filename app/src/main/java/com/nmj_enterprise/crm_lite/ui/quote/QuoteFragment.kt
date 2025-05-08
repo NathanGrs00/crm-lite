@@ -14,7 +14,9 @@ import com.nmj_enterprise.crm_lite.controller.PdfController
 import com.nmj_enterprise.crm_lite.controller.ProductController
 import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.databinding.FragmentQuoteBinding
+import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.Quote
+import com.nmj_enterprise.crm_lite.model.User
 import com.nmj_enterprise.crm_lite.repository.UserRepository
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 
@@ -27,6 +29,19 @@ class QuoteFragment : Fragment() {
     private lateinit var adapter: QuoteAdapter
     private lateinit var loadingDialog: LoadingScreenService
 
+    // by lazy voor de controllers en repository, om ze pas te initialiseren als ze nodig zijn
+    // Het verschil met lateinit is dat je bij by lazy geen nullability hoeft te gebruiken
+    // Deze hoeven ook niet geinitialiseerd te worden, om een null pointer exception te voorkomen
+    private val userRepository by lazy { UserRepository() }
+    private val customerController by lazy { CustomerController(requireContext()) }
+    private val productController by lazy { ProductController(requireContext()) }
+    private val pdfController by lazy { PdfController() }
+    private val quoteController by lazy { QuoteController() }
+
+    // userId is nullable omdat het kan zijn dat de gebruiker niet ingelogd is
+    private var userId: String? = null
+
+    // onCreateView wordt aangeroepen als de view van de fragment wordt aangemaakt
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -36,10 +51,15 @@ class QuoteFragment : Fragment() {
         return binding.root
     }
 
+    // Wanneer de view is aangemaakt, wordt onViewCreated aangeroepen
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        // Initialiseer het laadscherm
         loadingDialog = LoadingScreenService()
         loadingDialog.show(parentFragmentManager, "loading")
+
+        // Haal de userId op van de ingelogde gebruiker
+        userId = FirebaseAuth.getInstance().currentUser?.uid
 
         initViews()
         loadQuotes()
@@ -56,100 +76,88 @@ class QuoteFragment : Fragment() {
         }
 
         binding.btnQuoteOpen.setOnClickListener {
-            selectedQuote?.let { quote ->
-                val userId = FirebaseAuth.getInstance().currentUser?.uid
-                if (userId == null) {
-                    Toast.makeText(requireContext(), "Geen gebruiker gevonden", Toast.LENGTH_SHORT)
-                        .show()
-                    return@let
-                }
+            // Controleer of de gebruiker is ingelogd en of er een offerte is geselecteerd
+            if (!validateInputs(userId)) {
+                return@setOnClickListener
+            }
 
-                val userRepository = UserRepository()
-                val customerController = CustomerController(requireContext())
-                val productController = ProductController(requireContext())
+            fetchUser(selectedQuote!!, userId!!)
+        }
+    }
 
-                // Fetch the user
-                userRepository.getUserById(userId) { userResult ->
-                    userResult.onSuccess { user ->
-                        // Fetch the customer
-                        customerController.getCustomerById(quote.customerId) { customerResult ->
-                            customerResult.onSuccess customerResult@ { customer ->
-                                if (customer == null) {
-                                    Toast.makeText(
-                                        requireContext(),
-                                        "Geen klant gevonden",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                    return@customerResult
-                                }
-
-                                // Fetch products for the quote
-                                val productIds = quote.productQuantities.keys.map { it.id }.toSet()
-                                productController.getProductsByIds(productIds) { productResult ->
-                                    productResult.onSuccess { products ->
-                                        val productMap = products.associateBy { it.id }
-
-                                        // Generate and send the quote
-                                        val pdfController = PdfController()
-                                        pdfController.generateAndSendQuote(
-                                            requireContext(),
-                                            customer,
-                                            user,
-                                            quote,
-                                            productMap
-                                        )
-                                    }.onFailure { exception ->
-                                        Toast.makeText(
-                                            requireContext(),
-                                            "Fout bij het ophalen van producten: ${exception.message}",
-                                            Toast.LENGTH_SHORT
-                                        ).show()
-                                    }
-                                }
-                            }.onFailure { exception ->
-                                Toast.makeText(
-                                    requireContext(),
-                                    "Fout bij het ophalen van de klant: ${exception.message}",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            }
-                        }
-                    }.onFailure { exception ->
-                        Toast.makeText(
-                            requireContext(),
-                            "Fout bij het ophalen van de gebruiker: ${exception.message}",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    }
-                }
-            } ?: run {
-                Toast.makeText(requireContext(), "Selecteer eerst een offerte", Toast.LENGTH_SHORT)
-                    .show()
+    // functie om de gebruiker op te halen
+    private fun fetchUser(quote: Quote, userId: String) {
+        // Haal de gebruiker op
+        userRepository.getUserById(userId) { userResult ->
+            userResult.onSuccess { user ->
+                // Haal de klant op
+                fetchCustomer(quote, user)
+            }.onFailure { exception ->
+                toastMaker("Fout bij het ophalen van de gebruiker: ${exception.message}")
             }
         }
     }
 
+    // functie om de klant op te halen
+    private fun fetchCustomer(quote: Quote, user: User) {
+        customerController.getCustomerById(quote.customerId) { customerResult ->
+            customerResult.onSuccess{ customer ->
+                // Als de klant null is, geef een foutmelding
+                if (customer == null) {
+                    toastMaker("Geen klant gevonden")
+                    return@onSuccess
+                }
+                // Haal de producten op
+                fetchProducts(quote, user, customer)
+            }.onFailure { exception ->
+                toastMaker("Fout bij het ophalen van de klant: ${exception.message}")
+            }
+        }
+    }
+
+    // functie om de producten op te halen
+    private fun fetchProducts(quote: Quote, user: User, customer: Customer) {
+        // productIds is een set van de productId's van de producten in de offerte
+        val productIds = quote.productQuantities.keys
+        // Gebruik de set om de producten op te halen
+        productController.getProductsByIds(productIds) { productResult ->
+            productResult.onSuccess { products ->
+                // Voor alle producten, maak een map van de productId naar het product
+                val productMap = products.associateBy { it.id }
+
+                // Gebruik de klant, gebruiker en producten om de offerte te genereren
+                pdfController.generateAndSendQuote(
+                    requireContext(),
+                    customer,
+                    user,
+                    quote,
+                    productMap
+                )
+            }.onFailure { exception ->
+                toastMaker("Fout bij het ophalen van producten: ${exception.message}")
+            }
+        }
+    }
+
+    // functie om de offertes op te halen
     private fun loadQuotes() {
-        val userId = FirebaseAuth.getInstance().currentUser?.uid
+        // Als de userId null is, geef een foutmelding
         if (userId == null) {
-            Toast.makeText(requireContext(), "Geen gebruiker gevonden", Toast.LENGTH_SHORT).show()
+            toastMaker("Geen gebruiker gevonden")
             loadingDialog.dismiss()
             return
         }
 
-        val quoteController = QuoteController()
-        quoteController.getQuoteList(userId) { result ->
+        // Haal de offertes op van de gebruiker
+        quoteController.getQuoteList(userId!!) { result ->
             result.onSuccess { quotes ->
+                // Voeg de offertes toe aan de lijst
                 quoteList.clear()
                 quoteList.addAll(quotes)
                 adapter.notifyDataSetChanged()
                 loadingDialog.dismiss()
             }.onFailure { exception ->
-                Toast.makeText(
-                    requireContext(),
-                    "Fout bij het ophalen van offertes: ${exception.message}",
-                    Toast.LENGTH_SHORT
-                ).show()
+                toastMaker("Fout bij het ophalen van offertes: ${exception.message}")
                 loadingDialog.dismiss()
             }
         }
@@ -161,6 +169,25 @@ class QuoteFragment : Fragment() {
         binding.lvQuotes.adapter = adapter
     }
 
+    // functie om de invoer te valideren
+    private fun validateInputs(userId: String?): Boolean {
+        if (selectedQuote == null) {
+            toastMaker("Selecteer eerst een offerte")
+            return false
+        }
+        if (userId == null) {
+            toastMaker("Geen gebruiker gevonden")
+            return false
+        }
+        return true
+    }
+
+    // functie om een toast te maken
+    private fun toastMaker(message: String) {
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+    }
+
+    // functie om de view te vernietigen
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

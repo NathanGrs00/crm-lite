@@ -16,16 +16,21 @@ import com.nmj_enterprise.crm_lite.ui.users.UserListActivity
 class LoginActivity: AppCompatActivity() {
     // Variabelen
     private var auth: FirebaseAuth = FirebaseAuth.getInstance()
-    private var etEmail: EditText = findViewById(R.id.et_email)
-    private var etPassword: EditText = findViewById(R.id.et_password)
-    private var btnLogin: Button = findViewById(R.id.btn_login)
-    private var ivBack: ImageView = findViewById(R.id.iv_back)
+    private lateinit var etEmail: EditText
+    private lateinit var etPassword: EditText
+    private lateinit var btnLogin: Button
+    private lateinit var ivBack: ImageView
 
     // onCreate() is de eerste functie die wordt aangeroepen wanneer de activiteit wordt gemaakt
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Stel de layout in voor deze activiteit
         setContentView(R.layout.activity_login)
+
+        etEmail = findViewById(R.id.et_email)
+        etPassword = findViewById(R.id.et_password)
+        btnLogin = findViewById(R.id.btn_login)
+        ivBack = findViewById(R.id.iv_back)
 
         // Login knop functionaliteit
         btnLogin.setOnClickListener {

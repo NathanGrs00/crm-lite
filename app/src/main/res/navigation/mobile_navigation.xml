@@ -17,7 +17,7 @@
 
     <fragment
         android:id="@+id/navigation_support"
-        android:name="com.nmj_enterprise.crm_lite.ui.customers.SupportFragment"
+        android:name="com.nmj_enterprise.crm_lite.ui.support.SupportFragment"
         tools:layout="@layout/fragment_support"/>
 
     <fragment

@@ -315,6 +315,7 @@ class QuoteCreateActivity : AppCompatActivity() {
 
         // Pak de huidige datum
         val createdDate = Timestamp.now()
+        val productQuantitiesById = productQuantities.mapKeys { it.key.id }
 
         // Roep de controllerfunctie aan om de offerte op te slaan
         // Geef de benodigde parameters door
@@ -323,7 +324,8 @@ class QuoteCreateActivity : AppCompatActivity() {
             customerId,
             "Standaard", // Offerte type is standaard, in de toekomst kan dit dynamisch worden.
             createdDate,
-            productQuantities
+            productQuantitiesById,
+            availableProducts.associateBy { it.id }
         ) { result ->
             result.onSuccess { savedQuote ->
                 // Als het opslaan lukt, geef dan een succesmelding weer

@@ -14,7 +14,6 @@ import com.nmj_enterprise.crm_lite.controller.CustomerController
 import com.nmj_enterprise.crm_lite.controller.QuoteController
 import com.nmj_enterprise.crm_lite.model.Quote
 import java.text.SimpleDateFormat
-import java.util.Locale
 
 class QuoteAdapter(
     private val context: Context,

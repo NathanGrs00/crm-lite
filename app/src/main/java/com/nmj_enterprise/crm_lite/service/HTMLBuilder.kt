@@ -20,17 +20,18 @@ class HTMLBuilder {
         // Hij geeft een string terug, die de HTML code bevat
     ): String {
         // Reken de subtotaal, totaalBtw en totaal van de offerte uit, met util object methodes.
-        val subtotal = CalculationsUtils.calculateSubtotal(quote.productQuantities)
-        val totalTax = CalculationsUtils.calculateTotalTax(quote.productQuantities)
-        val total = CalculationsUtils.calculateTotal(quote.productQuantities)
+        val subtotal = CalculationsUtils.calculateSubtotal(quote.productQuantities, productMap)
+        val totalTax = CalculationsUtils.calculateTotalTax(quote.productQuantities, productMap)
+        val total = CalculationsUtils.calculateTotal(quote.productQuantities, productMap)
 
         // Rows zijn alle productregels in de offerte, die worden samengevoegd tot een enkele string
         // Voor elk product in de offerte, wordt de productId en hoeveelheid opgehaald
         // joinToString() voegt de strings samen met een lege string als scheidingsteken
-        val rows = quote.productQuantities.entries.joinToString("") { (product, quantity) ->
+        val rows = quote.productQuantities.entries.joinToString("") { (productId, quantity) ->
             // Voor elke productregel in de offerte, wordt het product opgehaald uit de productMap
             // Dit is nodig om de productinformatie op te halen, zoals naam, prijs, etc.
             // De benodigde informatie wordt berekend.
+            val product = productMap[productId] ?: throw IllegalArgumentException("Product niet gevonden")
             val unitPrice = product.price
             val lineNet = unitPrice * quantity
             val lineTax = lineNet * (product.taxPercent) / 100
