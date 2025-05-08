@@ -10,7 +10,6 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.ListView
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
@@ -236,46 +235,69 @@ class CustomerProfileActivity : AppCompatActivity() {
         }
     }
 
+    // Deze functie laadt de klantgegevens in de UI.
     private fun loadCustomerData() {
+        // Haal de naam van de klant op uit de lay-out.
         val tvCustomerName = findViewById<TextView>(R.id.tv_customerprofile_name)
-        // Laadt de profielfoto van de klant in de ImageView.
+        // Haal de profielfoto van de klant op uit de lay-out.
         val ivProfilePicture = findViewById<ImageView>(R.id.iv_profile_picture)
+        // Haal de notities van de klant op uit de lay-out.
         val notes = findViewById<EditText>(R.id.et_notesfield)
 
         // --- Notitieveld ---
+        // Zet de notities van de klant in het notitieveld.
         notes.setText(customer?.notes)
+        // Zorg ervoor dat de notities kunnen scrollen.
         notes.movementMethod = ScrollingMovementMethod()
 
+        // Als er een klant is, voer deze code uit.
         customer?.let {
+            // Zet de naam van de klant in de TextView.
             tvCustomerName.text = it.fullName
+            // Als de klant geen profielfoto heeft, gebruik dan een standaard afbeelding.
             if (it.logoUrl.isEmpty()) {
                 ivProfilePicture.setImageDrawable(
                     ResourcesCompat.getDrawable(resources, R.drawable.test_image_user, null)
                 )
+            // Als de klant wel een profielfoto heeft, laad deze dan in de ImageView.
             } else {
+                // een bitmap ophalen van de base64 string.
                 val bitmap = imagePickerService.loadImageFromBase64(it.logoUrl)
+                // Als de bitmap niet null is, laad deze dan in de ImageView.
                 bitmap?.let { bmp ->
+                    // Gebruik daarvoor Glide, dit is een library die afbeeldingen kan laden.
                     Glide.with(this).load(bmp).into(ivProfilePicture)
                 }
             }
         }
+        // Zorg ervoor dat de notities kunnen scrollen.
         setupNotesScrolling(notes)
     }
 
+    // Dit is nodig om te kunnen scrollen in de notities,
+    // anders scroll je namelijk in de hele layout.
     private fun setupNotesScrolling(notes: EditText) {
-        notes.setOnTouchListener { v, event ->
-            v.parent.requestDisallowInterceptTouchEvent(true)
+        // Luistert of een gebruiker de notities aanraakt.
+        notes.setOnTouchListener { view, event ->
+            // view is de EditText waar de notities in staan.
+            // event is de actie die de gebruiker uitvoert.
+            // requestDisallowInterceptTouchEvent(true) zorgt ervoor dat de parent view niet kan scrollen.
+            view.parent.requestDisallowInterceptTouchEvent(true)
+            // Als de gebruiker zijn vinger omhoog haalt,
             if (event.action == MotionEvent.ACTION_UP) {
-                v.parent.requestDisallowInterceptTouchEvent(false)
-                v.performClick()
+                // de parent view kan weer scrollen.
+                view.parent.requestDisallowInterceptTouchEvent(false)
+                // performClick() zorgt ervoor dat de EditText geklikt wordt.
+                view.performClick()
             }
             false
         }
     }
 
     // Deze functie haalt een document op van de telefoon.
-    // registerForActivityResult() registreert een activiteit die een resultaat teruggeeft.
+    // registerForActivityResult() zorgt er voor dat er een externe actie iets terug kan geven.
     // ActivityResultContracts.GetContent() krijgt "*/*" als parameter en kan elk type document ophalen.
+    // Een Uri wordt teruggegeven, dit is de locatie van het document op de telefoon
     private val pickDocument = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         // uri is de URI van het geselecteerde document.
         if(uri != null) {
