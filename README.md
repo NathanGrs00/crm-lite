@@ -98,6 +98,8 @@ Planned features for future releases:
 - [ ] Multi-language support  
 - [ ] Offline mode with local caching  
 - [ ] Personalization of quotes
+- [ ] Removing hardcoded admin ID
+- [ ] Saving documents in Firebase Storage, instead of locally or in Firestore
 
 ---
 
