@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
 import com.google.firebase.auth.FirebaseAuth
@@ -13,6 +12,7 @@ import com.nmj_enterprise.crm_lite.databinding.FragmentProductsBinding
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.repository.ProductRepository
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 import java.util.Locale
 
 class ProductsFragment : Fragment() {
@@ -39,9 +39,13 @@ class ProductsFragment : Fragment() {
         loadingDialog = LoadingScreenService()
         loadingDialog.show(parentFragmentManager, "loading")
 
+        // Initialiseer de adapter met een lege lijst
+        // De callback krijgt het geselecteerde product mee
         adapter = ProductAdapter(requireContext(), mutableListOf()) { selectedProduct ->
+            // Als er geen product is geselecteerd, geef een melding weer
             if (selectedProduct == null) {
-                Toast.makeText(context, "Geen product geselecteerd", Toast.LENGTH_SHORT).show()
+                ToastMakerUtils.showShortToast(requireContext(),
+                    "Geen product geselecteerd")
             }
         }
         binding.lvProducts.adapter = adapter
@@ -93,7 +97,8 @@ class ProductsFragment : Fragment() {
                 intent.putExtra("product_id", selectedProduct.id)
                 startActivity(intent)
             } else {
-                Toast.makeText(context, "Selecteer eerst een product", Toast.LENGTH_SHORT).show()
+                ToastMakerUtils.showShortToast(requireContext(),
+                    "Selecteer eerst een product")
             }
         }
     }
@@ -133,7 +138,8 @@ class ProductsFragment : Fragment() {
     private fun loadProducts() {
         val userId = FirebaseAuth.getInstance().uid
         if (userId == null) {
-            Toast.makeText(context, "Fout bij het ophalen van de gebruiker", Toast.LENGTH_SHORT).show()
+            ToastMakerUtils.showShortToast(requireContext(),
+                "Fout bij het ophalen van de gebruiker")
             return
         }
         productRepository.getProductList(userId) { result ->
@@ -145,7 +151,8 @@ class ProductsFragment : Fragment() {
                 adapter.updateList(originalProducts) // Gebruik updateList om de initiële lijst te laden
                 loadingDialog.dismiss()
             }.onFailure { exception ->
-                Toast.makeText(context, "Fout bij het laden van producten: ${exception.message}", Toast.LENGTH_SHORT).show()
+                ToastMakerUtils.showShortToast(requireContext(),
+                    "Fout bij het laden van producten: ${exception.message}")
                 loadingDialog.dismiss()
             }
         }
@@ -156,6 +163,7 @@ class ProductsFragment : Fragment() {
         loadProducts() // Herlaad de producten wanneer het fragment wordt hervat
     }
 
+    // Zorg ervoor dat de binding wordt opgeruimd om geheugenlekken te voorkomen
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

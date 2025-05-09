@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.net.toUri
 import com.nmj_enterprise.crm_lite.R
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 
 class PrivacyService(private val activity: Activity) {
     // Functie om een privacybeleid bevestigingsdialoog weer te geven.
@@ -67,9 +68,10 @@ class PrivacyService(private val activity: Activity) {
         // Als de gebruiker niet akkoord gaat, wordt de dialoog gesloten en een melding weergegeven.
         btnDecline.setOnClickListener {
             dialog.dismiss()
-            Toast.makeText(activity, "U moet akkoord gaan met het privacybeleid om verder te gaan.", Toast.LENGTH_SHORT).show()
+            ToastMakerUtils.showShortToast(activity, "U moet akkoord gaan met het privacybeleid om verder te gaan.")
         }
 
+        // Toon de dialoog.
         dialog.show()
     }
 }

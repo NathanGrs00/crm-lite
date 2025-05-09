@@ -1,9 +1,129 @@
 package com.nmj_enterprise.crm_lite.utils
 
 import android.content.Context
+import android.util.Patterns
 import android.widget.Toast
 
 object ValidationUtils {
+
+    fun checkUserInput(
+        context: Context,
+        editMode: Boolean,
+        name: String,
+        phone: String,
+        email: String,
+        password: String,
+        website: String,
+        kvk: String,
+        address: String,
+        houseNumber: String,
+        postalCode: String,
+        place: String,
+        country: String,
+        iban: String,
+        btw: String
+    ): Boolean {
+        return validateName(context, name) &&
+                validatePhone(context, phone) &&
+                validateEmail(context, email) &&
+                validatePassword(context, password, editMode) &&
+                validateWebsite(context, website) &&
+                validateUserKvK(context, kvk) &&
+                validateAddress(context, address) &&
+                validateHouseNumber(context, houseNumber) &&
+                validatePostalCode(context, postalCode) &&
+                validatePlace(context, place) &&
+                validateCountry(context, country) &&
+                validateIban(context, iban) &&
+                validateBtw(context, btw)
+    }
+
+    fun validateProduct(
+        context: Context,
+        name: String,
+        description: String,
+        price: Double,
+        tax: Double
+    ): Boolean {
+        return validateProductName(context, name) &&
+                validateProductDescription(context, description) &&
+                validateProductPrice(context, price) &&
+                validateProductTax(context, tax)
+    }
+
+    fun validateCustomer(
+        context: Context,
+        name: String,
+        email: String,
+        phone: String,
+        street: String,
+        houseNumber: String,
+        place: String,
+        postalCode: String,
+        country: String,
+        kvkNumber: String?,
+        paymentMethod: String,
+        notes: String,
+        logoUrl: String
+    ): Boolean {
+        return validateName(context, name) &&
+                validateEmail(context, email) &&
+                validatePhone(context, phone) &&
+                validateStreet(context, street) &&
+                validateHouseNumber(context, houseNumber) &&
+                validatePlace(context, place) &&
+                validatePostalCode(context, postalCode) &&
+                validateCountry(context, country) &&
+                validateCustomerKvK(context, kvkNumber) &&
+                validatePaymentMethod(context, paymentMethod) &&
+                validateNotes(context, notes) &&
+                validateLogoUrl(context, logoUrl)
+    }
+
+    private fun validateStreet(context: Context, street: String): Boolean {
+        return when {
+            street.isEmpty() -> {
+                showError(context, "Straat is verplicht")
+                false
+            }
+            street.length > 50 -> {
+                showError(context, "Straat is te lang")
+                false
+            }
+            else -> true
+        }
+    }
+
+    private fun validatePaymentMethod(context: Context, paymentMethod: String): Boolean {
+        return when {
+            paymentMethod.isEmpty() -> {
+                showError(context, "Betaalmethode is verplicht")
+                false
+            }
+            else -> true
+        }
+    }
+
+    private fun validateNotes(context: Context, notes: String): Boolean {
+        return when {
+            notes.length > 400 -> {
+                showError(context, "Notities mogen maximaal 400 tekens bevatten")
+                false
+            }
+            else -> true
+        }
+    }
+
+    private fun validateCustomerKvK(context: Context, kvkNumber: String?): Boolean {
+        return when {
+            kvkNumber.isNullOrBlank() -> true
+            !kvkNumber.matches(Regex("^[0-9]{8}$")) -> {
+                showError(context, "Ongeldig KVK-nummer")
+                false
+            }
+            else -> true
+        }
+    }
 
     fun validateName(context: Context, name: String): Boolean {
         return when {
@@ -47,7 +167,7 @@ object ValidationUtils {
                 showError(context, "E-mailadres is te lang")
                 false
             }
-            !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches() -> {
+            !Patterns.EMAIL_ADDRESS.matcher(email).matches() -> {
                 showError(context, "Ongeldig e-mailadresformaat")
                 false
             }
@@ -71,7 +191,7 @@ object ValidationUtils {
 
     fun validateWebsite(context: Context, website: String): Boolean {
         return when {
-            !android.util.Patterns.WEB_URL.matcher(website).matches() -> {
+            !Patterns.WEB_URL.matcher(website).matches() -> {
                 showError(context, "Ongeldig telefoonnummerformaat")
                 false
             }
@@ -189,7 +309,7 @@ object ValidationUtils {
         }
     }
 
-    fun validateKvK(context: Context, kvk: String): Boolean {
+    fun validateUserKvK(context: Context, kvk: String): Boolean {
         return when {
             kvk.isEmpty() -> {
                 showError(context, "KVK-nummer is verplicht")
@@ -207,18 +327,62 @@ object ValidationUtils {
         }
     }
 
-    fun validateLogoUrl(context: Context, logoUrl: String): Boolean {
+    private fun validateLogoUrl(context: Context, logoUrl: String): Boolean {
+        if (logoUrl.isEmpty()) {
+            return true
+        }
+
         return when {
-            logoUrl.isEmpty() -> {
-                showError(context, "Logo-URL is verplicht")
-                false
-            }
             logoUrl.length > 200 -> {
                 showError(context, "Logo-URL is te lang")
                 false
             }
-            !android.util.Patterns.WEB_URL.matcher(logoUrl).matches() -> {
+            !Patterns.WEB_URL.matcher(logoUrl).matches() -> {
                 showError(context, "Ongeldige URL")
+                false
+            }
+            else -> true
+        }
+    }
+
+    private fun validateProductName(context: Context, name: String): Boolean {
+        return when {
+            name.isBlank() -> {
+                showError(context, "Productnaam is verplicht")
+                false
+            }
+            name.length > 20 -> {
+                showError(context, "Productnaam mag maximaal 20 tekens bevatten")
+                false
+            }
+            else -> true
+        }
+    }
+
+    private fun validateProductDescription(context: Context, description: String): Boolean {
+        return when {
+            description.length > 50 -> {
+                showError(context, "Beschrijving mag maximaal 50 tekens bevatten")
+                false
+            }
+            else -> true
+        }
+    }
+
+    private fun validateProductPrice(context: Context, price: Double): Boolean {
+        return when {
+            price < 0 -> {
+                showError(context, "Prijs mag niet negatief zijn")
+                false
+            }
+            else -> true
+        }
+    }
+
+    private fun validateProductTax(context: Context, tax: Double): Boolean {
+        return when {
+            tax < 0 -> {
+                showError(context, "Belastingpercentage mag niet negatief zijn")
                 false
             }
             else -> true

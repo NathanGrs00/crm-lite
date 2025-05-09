@@ -7,7 +7,6 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
@@ -19,9 +18,11 @@ import com.nmj_enterprise.crm_lite.controller.UserController
 import com.nmj_enterprise.crm_lite.repository.UserRepository
 import com.nmj_enterprise.crm_lite.service.LoadingScreenService
 import com.nmj_enterprise.crm_lite.service.ImagePickerService
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 
 class UserMutateActivity : AppCompatActivity() {
     // UI elementen
+    private var toast = ToastMakerUtils
     private lateinit var ivProfilePicture: ImageView
     private lateinit var etName: EditText
     private lateinit var etPhone: EditText
@@ -100,9 +101,36 @@ class UserMutateActivity : AppCompatActivity() {
     private fun registerUser() {
         val email = etEmail.text.toString()
         val password = etPassword.text.toString()
+        val logoUrl = ivProfilePicture.tag?.toString() ?: ""
+
+        // Maak een nieuwe gebruiker aan met de gegevens uit de invoervelden
+        val user = userController.createUserFromInput(
+            context = this,
+            editMode = editMode,
+            name = etName.text.toString(),
+            phone = etPhone.text.toString(),
+            email = email,
+            password = password,
+            website = etWebsite.text.toString(),
+            kvk = etKVK.text.toString(),
+            address = etAddress.text.toString(),
+            houseNumber = etHouseNumber.text.toString(),
+            postalCode = etPostalCode.text.toString(),
+            place = etPlace.text.toString(),
+            country = etCountry.text.toString(),
+            iban = etIBAN.text.toString(),
+            btw = etBTW.text.toString(),
+            logoUrl = logoUrl
+        )
+
+        if (user == null) {
+            toast.showShortToast(this,
+                "Vul alle velden in")
+            return
+        }
+
 
         val auth = FirebaseAuth.getInstance()
-
         // Maakt een nieuwe gebruiker aan met het e-mailadres en wachtwoord in FirebaseAuth
         auth.createUserWithEmailAndPassword(email, password)
             .addOnSuccessListener { authResult ->
@@ -110,47 +138,26 @@ class UserMutateActivity : AppCompatActivity() {
                 // ?: voert iets uit als de waarde null is, in dit geval return@addOnSuccessListener
                 // Dit zorgt ervoor dat de code niet verder gaat als de userId null is
                 val userId = authResult.user?.uid ?: return@addOnSuccessListener
-
-                val logoUrl = ivProfilePicture.tag?.toString() ?: ""
-
-                // Maak een nieuwe gebruiker aan met de gegevens uit de invoervelden
-                val user = userController.createUserFromInput(
-                    context = this,
-                    editMode = editMode,
-                    id = userId,
-                    name = etName.text.toString(),
-                    phone = etPhone.text.toString(),
-                    email = email,
-                    password = password,
-                    website = etWebsite.text.toString(),
-                    kvk = etKVK.text.toString(),
-                    address = etAddress.text.toString(),
-                    houseNumber = etHouseNumber.text.toString(),
-                    postalCode = etPostalCode.text.toString(),
-                    place = etPlace.text.toString(),
-                    country = etCountry.text.toString(),
-                    iban = etIBAN.text.toString(),
-                    btw = etBTW.text.toString(),
-                    logoUrl = logoUrl
-                )
+                user.id = userId
 
                 // Sla de gebruiker op in de database
-                if (user != null) {
-                    UserRepository().addUser(user) { result ->
-                        // Toon een succes- of foutmelding
-                        result.onSuccess {
-                            Toast.makeText(this, "Gebruiker succesvol opgeslagen", Toast.LENGTH_SHORT).show()
-                            // Ga terug naar het hoofdscherm
-                            val intent = Intent(this, MainActivity::class.java)
-                            startActivity(intent)
-                        }.onFailure {
-                            Toast.makeText(this, "Opslaan mislukt: ${it.message}", Toast.LENGTH_SHORT).show()
-                        }
+                UserRepository().addUser(user) { result ->
+                    // Toon een succes- of foutmelding
+                    result.onSuccess {
+                        toast.showShortToast(this,
+                            "Gebruiker succesvol opgeslagen")
+                        // Ga terug naar het hoofdscherm
+                        val intent = Intent(this, MainActivity::class.java)
+                        startActivity(intent)
+                    }.onFailure {
+                        toast.showShortToast(this,
+                            "Opslaan mislukt: ${it.message}")
                     }
                 }
             }
             .addOnFailureListener {
-                Toast.makeText(this, "Registratie gefaald: ${it.message}", Toast.LENGTH_SHORT).show()
+                toast.showShortToast(this,
+                    "Registratie gefaald: ${it.message}")
             }
     }
 
@@ -185,11 +192,12 @@ class UserMutateActivity : AppCompatActivity() {
         if (user != null) {
             UserRepository().updateUser(user) { result ->
                 result.onSuccess {
-                    Toast.makeText(this, "Gebruiker succesvol opgeslagen", Toast.LENGTH_SHORT).show()
+                    toast.showShortToast(this,
+                        "Gebruiker succesvol opgeslagen")
                     val intent = Intent(this, MainActivity::class.java)
                     startActivity(intent)
                 }.onFailure {
-                    Toast.makeText(this, "Opslaan mislukt: ${it.message}", Toast.LENGTH_SHORT).show()
+                    toast.showShortToast(this, "Opslaan mislukt: ${it.message}")
                 }
             }
         }
@@ -227,7 +235,7 @@ class UserMutateActivity : AppCompatActivity() {
                 }
                 loadingDialog.dismiss()
             }.onFailure {
-                Toast.makeText(this, "Niet gelukt om gebruiker op te halen.", Toast.LENGTH_SHORT).show()
+                toast.showShortToast(this, "Niet gelukt om gebruiker op te halen.")
                 loadingDialog.dismiss()
             }
         }

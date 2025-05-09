@@ -4,6 +4,7 @@ import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.Product
 import com.nmj_enterprise.crm_lite.model.Quote
 import com.nmj_enterprise.crm_lite.model.User
+import com.nmj_enterprise.crm_lite.utils.CalculationsUtils
 import java.text.SimpleDateFormat
 import java.util.Locale
 
@@ -18,43 +19,43 @@ class HTMLBuilder {
         productMap: Map<String, Product>
         // Hij geeft een string terug, die de HTML code bevat
     ): String {
+        // Reken de subtotaal, totaalBtw en totaal van de offerte uit, met util object methodes.
+        val subtotal = CalculationsUtils.calculateSubtotal(quote.productQuantities, productMap)
+        val totalTax = CalculationsUtils.calculateTotalTax(quote.productQuantities, productMap)
+        val total = CalculationsUtils.calculateTotal(quote.productQuantities, productMap)
+
         // Rows zijn alle productregels in de offerte, die worden samengevoegd tot een enkele string
+        // Voor elk product in de offerte, wordt de productId en hoeveelheid opgehaald
+        // joinToString() voegt de strings samen met een lege string als scheidingsteken
         val rows = quote.productQuantities.entries.joinToString("") { (productId, quantity) ->
             // Voor elke productregel in de offerte, wordt het product opgehaald uit de productMap
-            val product = productMap[productId]
+            // Dit is nodig om de productinformatie op te halen, zoals naam, prijs, etc.
             // De benodigde informatie wordt berekend.
-            val unitPrice = product?.price ?: 0.0
+            val product = productMap[productId] ?: throw IllegalArgumentException("Product niet gevonden")
+            val unitPrice = product.price
             val lineNet = unitPrice * quantity
-            val lineTax = lineNet * (product?.taxPercent ?: 0.0) / 100
+            val lineTax = lineNet * (product.taxPercent) / 100
             val lineGross = lineNet + lineTax
             // De HTML code voor de productregel wordt gemaakt
+            // "%.2f" is een format voor de prijs, zodat deze altijd met 2 decimalen wordt weergegeven
             """
             <tr>
-                <td>${product?.name}</td>
-                <td>${product?.description}</td>
+                <td>${product.name}</td>
+                <td>${product.description}</td>
                 <td>${quantity}</td>
                 <td>${"%.2f".format(unitPrice)}</td>
-                <td>${"%.2f".format(product?.taxPercent ?: 0.0)}</td>
+                <td>${"%.2f".format(product.taxPercent)}</td>
                 <td>${"%.2f".format(lineGross)}</td>
             </tr>
             """
         }
 
-        // Hier worden de subtotalen en totaalbedragen berekend
-        val subtotal = quote.productQuantities.entries.sumOf { (productId, quantity) ->
-            val unitPrice = productMap[productId]?.price ?: 0.0
-            unitPrice * quantity
-        }
-        val totalTax = quote.productQuantities.entries.sumOf { (productId, quantity) ->
-            val unitPrice = productMap[productId]?.price ?: 0.0
-            val taxPercent = productMap[productId]?.taxPercent ?: 0.0
-            unitPrice * quantity * taxPercent / 100
-        }
-        val total = subtotal + totalTax
-
+        // De datum van de offerte wordt geformatteerd naar een leesbaar formaat
         val dateFormatter = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+        // Gebruik het format om de datum te formatteren.
         val formattedDate = dateFormatter.format(quote.createdDate.toDate())
 
+        // Als de gebruiker een logo heeft, wordt deze in de HTML code gezet
         val userImageHtml = if (user.logoUrl.isNotEmpty()) {
             """<img src="data:image/jpeg;base64,${user.logoUrl}" alt="User Image" style="width: 100px; height: auto; float: left; margin-right: 20px;" />"""
         } else ""

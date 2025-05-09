@@ -3,10 +3,10 @@ package com.nmj_enterprise.crm_lite.service
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.widget.Toast
 import androidx.core.content.FileProvider
 import com.nmj_enterprise.crm_lite.model.Customer
 import com.nmj_enterprise.crm_lite.model.User
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 import java.io.File
 
 // Deze klasse is verantwoordelijk voor het verzenden van e-mails
@@ -16,9 +16,15 @@ class EmailSender(private val context: Context) {
                     user: User,
                     pdfFile: File
     ){
+        // Maak een URI voor het PDF-bestand met behulp van FileProvider
+        // Dit is nodig om toegang te krijgen tot het bestand vanuit een andere applicatie
+        // Zie het als een soort "link" naar het bestand dat we willen verzenden
         val pdfUri: Uri = FileProvider.getUriForFile(
+            // Context om resources te verkrijgen
             context,
+            // Dit is de naam van de FileProvider die we hebben gedefinieerd in het manifest
             "${context.packageName}.fileprovider",
+            // Het bestand dat we willen verzenden
             pdfFile
         )
         // Maak een intent aan om een e-mail te verzenden
@@ -54,7 +60,7 @@ class EmailSender(private val context: Context) {
             context.startActivity(Intent.createChooser(intent, "Verzend offerte via..."))
         } else {
             // Als er geen applicatie is gevonden, geef een melding weer
-            Toast.makeText(context, "Geen e-mail applicatie gevonden", Toast.LENGTH_SHORT).show()
+            ToastMakerUtils.showShortToast(context, "Geen e-mail applicatie gevonden")
         }
     }
 }

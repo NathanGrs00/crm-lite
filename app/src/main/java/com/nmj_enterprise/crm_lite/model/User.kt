@@ -3,7 +3,7 @@ package com.nmj_enterprise.crm_lite.model
 // Klasse die de gegevens van een gebruiker representeert
 class User(
     var id: String = "",
-    val adminId: String = "", // Om een gebruiker te koppelen aan) een super-admin account{
+    val adminId: String = "", // Om een gebruiker te koppelen aan een super-admin account
     val companyName: String = "",
     val email: String = "",
     val password: String = "", // (mogelijk later nog hashen)
@@ -19,5 +19,6 @@ class User(
     val ibanNumber: String = "",
     val licenseKey: String = "",
     val logoUrl: String = "",
-    val isAdmin: Boolean = false) {
+    val isAdmin: Boolean = false) { // Geeft aan of de gebruiker een admin is, standaard false
+    // Dit betekent dat de Firebase admin zelf handmatig de gebruiker moet omzetten in een admin.
 }

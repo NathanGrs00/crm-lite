@@ -16,7 +16,7 @@ class PDFGenerator {
         // omdat we geen geschiedenis willen bijhouden van de geladen pagina.
         webView.loadDataWithBaseURL(null, html, "text/HTML", "UTF-8", null)
 
-        // webViewClient is een callback die wordt aangeroepen wanneer de pagina is geladen
+        // webViewClient is een klasse die verantwoordelijk is voor het afhandelen van gebeurtenissen in de WebView
         webView.webViewClient = object : WebViewClient() {
             // Als de pagina is geladen, wordt deze functie aangeroepen
             override fun onPageFinished(view: WebView?, url: String?) {

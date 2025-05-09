@@ -7,5 +7,4 @@ class Product(
     var name: String = "", // Naam van het product.
     var description: String = "", // Omschrijving van het product.
     var price: Double = 0.0,  // Prijs en btw percentage, allebei in Double, om later mee te kunnen rekenen.
-    var taxPercent: Double = 0.0) {
-}
+    var taxPercent: Double = 0.0)
