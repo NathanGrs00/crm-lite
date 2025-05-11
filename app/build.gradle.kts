@@ -5,8 +5,6 @@ plugins {
     id("com.google.gms.google-services") version "4.4.2"
 }
 
-
-
 android {
     namespace = "com.nmj_enterprise.crm_lite"
     compileSdk = 35
@@ -75,6 +73,7 @@ dependencies {
     implementation(libs.core.ktx)
     implementation(libs.firebase.storage.ktx)
     testImplementation(libs.junit)
+    testImplementation(libs.junit.jupiter)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 }
