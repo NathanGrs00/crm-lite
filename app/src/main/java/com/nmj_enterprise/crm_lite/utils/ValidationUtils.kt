@@ -301,10 +301,6 @@ object ValidationUtils {
                 showError(context, "BTW-nummer is te lang")
                 false
             }
-            btw.any { it.isLetter() } -> {
-                showError(context, "BTW-nummer mag geen letters bevatten")
-                false
-            }
             else -> true
         }
     }
