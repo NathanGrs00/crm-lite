@@ -1,116 +1,129 @@
-# Code Contract for CRM-Lite App (Kotlin)
+# CRM Lite
 
-This Code Contract outlines the standards and guidelines for the team working on the CRM Quote Generation App.  
-All members of the team are expected to follow these guidelines to ensure consistent code quality, readability, and collaboration.
+## 📋 Project Overview
 
-## Team Members
-- Member 1: Nathan
-- Member 2: Mesut
-- Member 3: Joris
+**CRM Lite** is a lightweight customer relationship management (CRM) application built in Kotlin for Android. It allows users to efficiently manage:
 
----
+- Their own user account  
+- A list of customers  
+- A product catalog  
+- Quotes, each linked to a customer and including multiple products  
 
-## 1. **Naming Conventions**
-- **PascalCase** will be used for class names, interfaces.
-    - Example: `QuoteGenerator`, `CustomerDetails`
-- **camelCase** will be used for variable names, method parameters and functions/methods.
-    - Example: `customerName`, `quoteDetails`, `quoteDetails()`
-
-## 2. **Naming Styles**
-- **Lowercase with underscores** for database IDs and fields.
-    - Example: `customer_id`, `quote_total`
-- **camelCase** for variable names and function parameters.
-    - Example: `customerEmail`, `quoteAmount`
-
-## 3. **GIT & Project Structure**
-### Branching Strategy:
-- **Master Branch:** `master`
-    - This is the production-ready branch. Only stable and tested code should be merged into this branch.
-    - Don't push to the master-branch if the application is not a working product.
-- **Development Branch:** `develop`
-    - This branch holds the latest development code, including features in progress.
-- **Feature Branches:** 
-    - Feature branches will be named following the pattern: `feature/[feature_name]`
-    - Example: `feature/screens/home`
-    - Don't push from the feature-branch to the master-branch.
-### Cooperation:
-- A pull-request needs a minimal of one other member to look at the suggested pull-request.
-  - This member can accept or decline the suggested pull-request, based on the styleguide, class diagram, ERD diagram or wireframes.
-
-### Project Structure:
-- Kotlin packages should be organized according to functionality.
-    - Example:
-      ```
-      src/
-        └── main/
-            ├── kotlin/
-                └── com/
-                    └── crm/
-                        ├── model/
-                        ├── service/
-                        ├── ui/
-                        └── utils/
-      ```
-
-## 4. **Design Principles**
-- **Lazy Initialization** should be used unless there's a clear reason to use static initialization. 
-    - Kotlin's `by lazy` should be preferred for lazy loading of variables.
-    - Example:
-      ```kotlin
-      val quoteDetails by lazy { loadQuoteDetails() }
-      ```
-    - Only use by lazy if you know the properties won't change later in the application.
-  
-## 5. **Language & Comments**
-- All code must be written in **English** (variable names, method names, etc.).
-- **Code comments must be written in Dutch.**
-    - Example:
-      ```kotlin
-      // Dit is de functie voor het genereren van een offerte
-      fun generateQuote() { 
-          // Logica om offerte te genereren
-      }
-      ```
-- Use comments for any complex or non-obvious logic to ensure maintainability.
-
-## 6. **Indentation**
-- **Tabs** must be used for indentation instead of spaces.
-    - Example:
-      ```kotlin
-      fun calculateTotal() {
-		    if (quoteAmount > 1000) {
-			    // extra korting
-		    }
-      }
-      ```
-
-## 7. **White Lines**
-- **Single-line whitespace** between functions/methods and around logic blocks.
-    - Example:
-      ```kotlin
-      fun calculateDiscount() {
-          // Bereken korting
-      }
-
-      fun generateInvoice() {
-          // Genereer factuur
-      }
-      ```
-
-## 8. **Maximum Line Length**
-- The maximum line length should not exceed **79 characters**. If a line exceeds this limit, it should be wrapped in a way that makes the code readable and maintainable.
-    - Example:
-      ```kotlin
-      val longString = "This is a long string that needs to be split into two " +
-                       "lines because it exceeds the 79 character limit."
-      ```
-    - All code that exceeds the white line in the code editor should be on a new line.
+Built on Firebase, CRM Lite provides storage, making it ideal for small businesses and freelancers looking for a simple yet powerful mobile CRM solution.
 
 ---
 
-## Additional Guidelines
-- Always aim for **readable, maintainable code**. Keep functions small and focused on a single task.
-- Use Kotlin’s built-in features for immutability, null safety, and extension functions wherever possible.
-- Ensure that tests are written for new features or code changes.
+## 📦 Installation Instructions
 
-By following these guidelines, we ensure that our CRM-Lite App's codebase remains clean, understandable, and easy to maintain.
+You can install CRM Lite in two ways:
+
+### 📱 Option 1: Install via APK
+
+1. Download the latest `.apk` file from the [Releases](https://github.com/AdA-Informatica/crm-lite-t-nmj-enterprise/releases) section of this repository.  
+2. On your Android device, allow installation from unknown sources (**Settings > Security**).  
+3. Open the `.apk` file and follow the prompts to install the app.
+
+### 💻 Option 2: Build from Source (GitHub)
+
+#### Requirements
+
+- Android Studio (Meerkat recommended)  
+- Kotlin (bundled with Android Studio)  
+- Firebase project with Firestore enabled  
+
+#### Steps
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/yourusername/crm-lite.git
+   cd crm-lite
+   ### Open the project in Android Studio
+   ```
+
+1. **Add your Firebase configuration:**
+
+   - Go to [Firebase Console](https://console.firebase.google.com/)
+   - Create a new project (or use an existing one)
+   - Register your Android app and download the `google-services.json` file
+   - Place `google-services.json` in the `app/` directory
+
+2. **Sync the project with Gradle files** and run the app on your emulator or physical device.
+
+---
+
+## 🛠 Configuration
+
+CRM Lite uses Firebase for backend services. To connect your own Firebase project:
+
+- Set up **Firestore** and enable **authentication** (email/password or anonymous).
+- Add your `google-services.json` file to the `app/` directory.
+- Adjust **Firebase security rules** as needed.
+  > **Note:** For development, open rules may be acceptable, but secure them before going to production.
+
+---
+
+## 🚀 Usage Guide
+
+### Basic Workflow
+
+#### 🔐 Register/Login
+- Start the app and register or log in with your credentials.
+
+![Image](https://github.com/user-attachments/assets/5b057eed-f69a-409c-b0ae-1f5b57bc0323)
+
+#### 👤 Add Customers
+- Navigate to the Customers section and tap the **“Nieuwe klant”** button to add a new customer.
+
+![Image](https://github.com/user-attachments/assets/4691b779-d6c5-4735-857a-8c16ec2ac83e)
+
+#### 📦 Create Products
+- Go to the Products section and add the items or services you offer.
+
+#### 🧾 Generate Quotes
+- Select a customer and add one or more products to create a quote.
+
+![Image](https://github.com/user-attachments/assets/8a6e4e40-ae4a-449a-8bc8-d96da203244c)
+
+
+- Save and optionally send the quote via email or messaging apps.
+
+---
+
+## 🗺 Roadmap
+
+Planned features for future releases:
+
+- [ ] Uploading documents to a customer profile
+- [ ] Multi-language support  
+- [ ] Offline mode with local caching  
+- [ ] Personalization of quotes
+- [ ] Removing hardcoded admin ID
+- [ ] Saving documents in Firebase Storage, instead of locally or in Firestore
+
+---
+
+## 📣 Communication and Evaluation Strategy
+
+To ensure CRM Lite continues to meet user needs and maintain quality, the project follows a clear communication and evaluation approach:
+
+### 📬 Feedback & Communication
+
+- Users and developers are encouraged to share feedback via [GitHub Issues](https://github.com/AdA-Informatica/crm-lite-t-nmj-enterprise/issues).
+- For direct communication, contributors can use Discussions or Pull Request comments to coordinate efforts.
+- Major updates or changes will be announced in the repository’s **Releases** section.
+
+### ✅ Evaluation and Improvement
+
+- All features are tested manually before each release to ensure stability.
+- User feedback plays a key role in shaping upcoming improvements and feature priorities.
+- Bugs and edge cases are tracked via the issue tracker and reviewed regularly.
+- Internal testing focuses on usability, performance, and Firebase integration reliability.
+
+---
+
+Maintaining an open feedback loop and prioritizing usability helps CRM Lite remain an accessible tool for freelancers and small businesses.
+
+## 📄 License
+
+Apache-2.0 License. See the `LICENSE` file for details.
