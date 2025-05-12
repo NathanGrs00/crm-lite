@@ -8,18 +8,27 @@
     <fragment
         android:id="@+id/navigation_home"
         android:name="com.nmj_enterprise.crm_lite.ui.home.HomeFragment"
-        android:label="@string/title_home"
         tools:layout="@layout/fragment_home" />
 
     <fragment
-        android:id="@+id/navigation_dashboard"
-        android:name="com.nmj_enterprise.crm_lite.ui.dashboard.DashboardFragment"
-        android:label="@string/title_dashboard"
-        tools:layout="@layout/fragment_dashboard" />
+        android:id="@+id/navigation_customers"
+        android:name="com.nmj_enterprise.crm_lite.ui.customers.CustomersFragment"
+        tools:layout="@layout/fragment_customers"/>
 
     <fragment
-        android:id="@+id/navigation_notifications"
-        android:name="com.nmj_enterprise.crm_lite.ui.notifications.NotificationsFragment"
-        android:label="@string/title_notifications"
-        tools:layout="@layout/fragment_notifications" />
+        android:id="@+id/navigation_support"
+        android:name="com.nmj_enterprise.crm_lite.ui.support.SupportFragment"
+        tools:layout="@layout/fragment_support"/>
+
+    <fragment
+        android:id="@+id/navigation_quote"
+        android:name="com.nmj_enterprise.crm_lite.ui.quote.QuoteFragment"
+        tools:layout="@layout/fragment_quote">
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_product"
+        android:name="com.nmj_enterprise.crm_lite.ui.products.ProductsFragment"
+        tools:layout="@layout/fragment_products"/>
+
 </navigation>

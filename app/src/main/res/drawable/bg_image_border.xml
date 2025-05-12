@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/primary_white">
+    </solid>
+    <corners android:radius="500dp">
+    </corners>
+    <gradient android:type="radial"
+        android:gradientRadius="500"
+        android:endColor="@color/primary_white"
+        android:centerColor="@color/primary_white"
+        android:startColor="@color/primary_black"/>
+</shape>
