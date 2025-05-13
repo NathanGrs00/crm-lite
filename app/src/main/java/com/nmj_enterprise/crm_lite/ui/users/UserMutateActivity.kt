@@ -253,12 +253,23 @@ class UserMutateActivity : AppCompatActivity() {
             .show()
     }
 
+    // Dit wordt uitgevoerd wanneer een activiteit een resultaat teruggeeft.
+    // In dit geval is dat de afbeelding die is geselecteerd door de gebruiker.
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        // requestCode is de code die we hebben meegegeven aan de imagePickerService.
+        // resultCode is de code die aangeeft of de activiteit succesvol was of niet.
+        // data is de intent die de afbeelding bevat.
         super.onActivityResult(requestCode, resultCode, data)
+        // Controleer of de requestCode de code die we hebben meegegeven aan de imagePickerService.
+        // Controleer of de resultCode de code is die aangeeft dat de activiteit succesvol was.
         if (requestCode == 1001 && resultCode == Activity.RESULT_OK) {
+            // Stuur de data naar de imagePickerService om de afbeelding te verwerken.
             val result = imagePickerService.handleImageResult(contentResolver, data)
+            // het resultaat wat je terugkrijgt is een paar van een bitmap en een base64 string.
             result?.let { (bitmap, base64String) ->
+                // De bitmap gebruik je voor de afbeelding in de ImageView.
                 ivProfilePicture.setImageBitmap(bitmap)
+                // De base64 string geef je mee, zodat je deze kan opslaan in de database.
                 ivProfilePicture.tag = base64String
             }
         }

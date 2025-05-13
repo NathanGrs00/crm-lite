@@ -19,11 +19,11 @@
             android:background="@color/primary_blue">
 
             <TextView
-                android:id="@+id/tv_offerte_number"
+                android:id="@+id/tv_quote_number"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/montserrat_bold"
-                android:text="@string/title_quote_number"
+                android:text="@string/buttontext_newquote"
                 android:textColor="@color/primary_black"
                 android:textSize="20sp"
                 app:layout_constraintBottom_toBottomOf="parent"

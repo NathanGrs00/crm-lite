@@ -321,7 +321,7 @@
                             android:id="@+id/tv_address"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/placeholder_address"
+                            android:text="@string/placeholder_street"
                             android:textColor="@color/primary_white" />
 
                         <TextView

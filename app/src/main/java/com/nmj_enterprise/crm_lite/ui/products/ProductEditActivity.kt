@@ -81,7 +81,7 @@ class ProductEditActivity : AppCompatActivity() {
         // toDoubleOrNull() om te controleren of de invoer een geldig getal is
         val price = priceString.toDoubleOrNull() ?: 0.0
         val description = binding.etDescriptionInfo.text.toString().trim()
-        val taxString = binding.etProductTax.text.toString().trim()
+        val taxString = binding.etProductTax.text.toString().replace("%", "").trim()
         val taxDouble = taxString.toDoubleOrNull() ?: 0.0
 
         // Haal de gebruikers-ID op
