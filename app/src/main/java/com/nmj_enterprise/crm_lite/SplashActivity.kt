@@ -14,9 +14,9 @@ class SplashActivity : AppCompatActivity() {
         // Vertraging van 2 seconden voordat de gebruiker naar de MainActivity wordt gestuurd.
         Handler().postDelayed({
             // Stuur de gebruiker naar de MainActivity.
-            val intent: Intent
-            intent = Intent(this, LoginChoiceActivity::class.java)
+            val intent = Intent(this, LoginChoiceActivity::class.java)
             startActivity(intent)
+            finish()
         }, 2000)
     }
 }
