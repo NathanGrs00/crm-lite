@@ -288,29 +288,30 @@
                         android:layout_weight="2.5"
                         android:layout_marginEnd="20dp"
                         android:orientation="vertical">
+
                         <TextView
                             android:id="@+id/tv_user_address"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="20dp"
-                            android:text="@string/placeholder_address"
-                            android:textColor="@color/primary_black"
-                            android:fontFamily="@font/montserrat_bold" />
+                            android:fontFamily="@font/montserrat_bold"
+                            android:text="@string/placeholder_street"
+                            android:textColor="@color/primary_black" />
 
                         <EditText
                             android:id="@+id/et_user_address"
-                            android:inputType="textPostalAddress"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
                             android:autofillHints="Address"
                             android:background="@drawable/bg_inputfield"
-                            android:hint="@string/placeholder_address"
-                            android:padding="10dp"
                             android:fontFamily="@font/montserrat"
+                            android:hint="@string/placeholder_street"
+                            android:inputType="textPostalAddress"
+                            android:maxLines="1"
+                            android:padding="10dp"
                             android:textColor="@color/primary_black"
-                            android:textColorHint="@color/primary_black"
-                            android:layout_marginTop="10dp"
-                            android:maxLines="1"/>
+                            android:textColorHint="@color/primary_black" />
                     </LinearLayout>
 
                     <LinearLayout

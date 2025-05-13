@@ -147,7 +147,7 @@ object ValidationUtils {
                 showError(context, "Telefoonnummer is verplicht")
                 false
             }
-            sanitizedPhone.length > 15 -> {
+            phone.length > 15 -> {
                 showError(context, "Telefoonnummer is te lang")
                 false
             }
@@ -193,8 +193,9 @@ object ValidationUtils {
 
     fun validateWebsite(context: Context, website: String): Boolean {
         return when {
+            website.isEmpty() -> true
             !Patterns.WEB_URL.matcher(website).matches() -> {
-                showError(context, "Ongeldig telefoonnummerformaat")
+                showError(context, "Ongeldig websiteformaat")
                 false
             }
             else -> true
