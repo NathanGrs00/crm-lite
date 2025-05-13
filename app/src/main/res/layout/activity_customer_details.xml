@@ -220,7 +220,7 @@
                             android:id="@+id/iv_phone"
                             android:layout_width="30dp"
                             android:layout_height="30dp"
-                            android:contentDescription="Phone Icon"
+                            android:contentDescription="@string/icon_description_phone"
                             android:src="@drawable/ic_info_phone" />
 
                         <TextView
@@ -253,7 +253,7 @@
                         android:layout_marginRight="5dp"
                         android:layout_marginBottom="2dp"
                         android:layout_weight="1"
-                        android:contentDescription="@string/placeholder_address"
+                        android:contentDescription="@string/placeholder_street"
                         app:srcCompat="@drawable/ic_info_locationpin" />
 
                     <TextView
@@ -290,19 +290,19 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/montserrat_bold"
-                            android:text="Adres: "
+                            android:text="@string/label_adres"
                             android:textColor="@color/primary_white" />
 
                         <TextView
                             android:id="@+id/tv_address"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/placeholder_address"
+                            android:text="@string/placeholder_street"
                             android:textColor="@color/primary_white" />
 
                         <TextView
                             android:id="@+id/tv_address_number"
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="5dp"
                             android:layout_weight="1"
@@ -324,7 +324,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/montserrat_bold"
-                            android:text="Postcode: "
+                            android:text="@string/label_postalcode"
                             android:textColor="@color/primary_white" />
 
                         <TextView
@@ -350,7 +350,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/montserrat_bold"
-                            android:text="Plaatsnaam: "
+                            android:text="@string/label_place"
                             android:textColor="@color/primary_white" />
 
                         <TextView
@@ -376,7 +376,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/montserrat_bold"
-                            android:text="Land: "
+                            android:text="@string/label_country"
                             android:textColor="@color/primary_white" />
 
                         <TextView
@@ -445,7 +445,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
                             android:fontFamily="@font/montserrat_bold"
-                            android:text="Betalingsmanier: "
+                            android:text="@string/label_payment"
                             android:textColor="@color/primary_white" />
 
                         <TextView
@@ -469,7 +469,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
                             android:fontFamily="@font/montserrat_bold"
-                            android:text="KVK-nummer: "
+                            android:text="@string/label_kvk"
                             android:textColor="@color/primary_white" />
 
                         <TextView

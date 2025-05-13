@@ -8,6 +8,7 @@ import com.nmj_enterprise.crm_lite.model.User
 import com.nmj_enterprise.crm_lite.service.EmailSender
 import com.nmj_enterprise.crm_lite.service.HTMLBuilder
 import com.nmj_enterprise.crm_lite.service.PDFGenerator
+import com.nmj_enterprise.crm_lite.utils.ToastMakerUtils
 import java.io.File
 
 class PdfController {
@@ -39,17 +40,24 @@ class PdfController {
         // Roep de PDFGenerator aan om de PDF te genereren vanuit de HTML-inhoud
         // htmlContent is de template met ingevulde variabelen.
         // De outputFilePath is hierboven dynamisch gemaakt.
-        pdfGenerator.generatePdfFromHtml(context, htmlContent, outputFilePath)
-
-        // En wordt hier gebruikt om er een File van te maken.
-        // Dit is nodig om een bijlage te verzenden.
-        val pdfFile = File(outputFilePath)
-        // Roep in de EmailSender class, de sendQuoteTo methode aan om de mail te versturen.
-        val emailSender = EmailSender(context)
-        emailSender.sendQuoteTo(
-            customer = customer,
-            user = user,
-            pdfFile = pdfFile
-        )
+        pdfGenerator.generatePdfFromHtml(context, htmlContent, outputFilePath) { userAccepted ->
+            // Deze callback wordt aangeroepen wanneer de gebruiker wil verzenden.
+            if (userAccepted) {
+                // En wordt hier gebruikt om er een File van te maken.
+                // Dit is nodig om een bijlage te verzenden.
+                val pdfFile = File(outputFilePath)
+                // Roep in de EmailSender class, de sendQuoteTo methode aan om de mail te versturen.
+                val emailSender = EmailSender(context)
+                emailSender.sendQuoteTo(
+                    customer = customer,
+                    user = user,
+                    pdfFile = pdfFile
+                )
+            } else {
+                // Als de gebruiker de PDF niet accepteert, geef dan een melding weer.
+                ToastMakerUtils.showShortToast(context, "Geen e-mail verstuurd.")
+            }
+        }
     }
 }
+

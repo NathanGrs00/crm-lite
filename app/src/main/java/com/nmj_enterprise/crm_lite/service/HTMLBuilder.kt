@@ -88,8 +88,10 @@ class HTMLBuilder {
                     </style>
                 </head>
                 <body>
-                    $userImageHtml
-                    <h1>Offerte</h1>
+                    <div style="display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                        $userImageHtml
+                        <h1>Offerte</h1>
+                    </div>
                     <div style="display: flex; justify-content: space-between;">
                         <div>
                             <strong>${customer.fullName}</strong><br>
