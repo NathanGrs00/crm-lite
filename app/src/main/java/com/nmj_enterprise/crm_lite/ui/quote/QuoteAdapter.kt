@@ -1,6 +1,7 @@
 package com.nmj_enterprise.crm_lite.ui.quote
 
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -21,6 +22,7 @@ class QuoteAdapter(
     private val onQuoteSelected: (Quote?) -> Unit
 ) : BaseAdapter() {
     private var selectedPosition = -1
+    private var quoteName: String = ""
 
     override fun getCount(): Int = quoteList.size
     override fun getItem(position: Int): Quote = quoteList[position]
@@ -59,7 +61,7 @@ class QuoteAdapter(
                     // Pak de aanmaakdatum van de offerte
                     .format(quote.createdDate.toDate())
                 // Stel de naam van de offerte in, gebruik makend van de klantnaam en de datum
-                val quoteName = "Offerte_${customer?.fullName ?: "Onbekend"}_$formattedDate"
+                quoteName = "Offerte_${customer?.fullName ?: "Onbekend"}_$formattedDate"
 
                 // Zet de naam van de offerte in de TextView
                 view.findViewById<TextView>(R.id.tv_doc_title).text = quoteName
@@ -84,6 +86,11 @@ class QuoteAdapter(
             selectedPosition = if (position == selectedPosition) -1 else position // Deselecteer functie
             notifyDataSetChanged()
             onQuoteSelected(getSelectedQuote()) // Informeer de fragment over de (de)selectie
+
+            // Stuur de naam van de offerte naar de QuoteCreateActivity
+            val intent = Intent(context, QuoteCreateActivity::class.java)
+            intent.putExtra("QUOTE_NAME", quoteName)
+            context.startActivity(intent)
         }
         view.isActivated = position == selectedPosition
 

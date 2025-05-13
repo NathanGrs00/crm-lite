@@ -19,7 +19,7 @@
             android:background="@color/primary_blue">
 
             <TextView
-                android:id="@+id/tv_offerte_number"
+                android:id="@+id/tv_quote_number"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/montserrat_bold"

@@ -48,6 +48,11 @@ class QuoteCreateActivity : AppCompatActivity() {
         binding = ActivityQuoteCreateBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        val quoteName = intent.getStringExtra("QUOTE_NAME")
+        if (quoteName != null) {
+            binding.tvQuoteNumber.text = quoteName
+        }
+
         productsAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1)
         binding.lvProducts.adapter = productsAdapter
 

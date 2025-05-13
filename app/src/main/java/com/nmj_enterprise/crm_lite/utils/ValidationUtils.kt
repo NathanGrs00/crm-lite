@@ -140,16 +140,18 @@ object ValidationUtils {
     }
 
     fun validatePhone(context: Context, phone: String): Boolean {
+        // Zorgt ervoor dat spaties en streepjes worden verwijderd, voordat het gevalideerd wordt.
+        val sanitizedPhone = phone.replace("[-\\s]".toRegex(), "")
         return when {
             phone.isEmpty() -> {
                 showError(context, "Telefoonnummer is verplicht")
                 false
             }
-            phone.length > 15 -> {
+            sanitizedPhone.length > 15 -> {
                 showError(context, "Telefoonnummer is te lang")
                 false
             }
-            !phone.all { it.isDigit() } -> {
+            !sanitizedPhone.all { it.isDigit() } -> {
                 showError(context, "Telefoonnummer mag alleen cijfers bevatten")
                 false
             }
