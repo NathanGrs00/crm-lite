@@ -86,11 +86,6 @@ class QuoteAdapter(
             selectedPosition = if (position == selectedPosition) -1 else position // Deselecteer functie
             notifyDataSetChanged()
             onQuoteSelected(getSelectedQuote()) // Informeer de fragment over de (de)selectie
-
-            // Stuur de naam van de offerte naar de QuoteCreateActivity
-            val intent = Intent(context, QuoteCreateActivity::class.java)
-            intent.putExtra("QUOTE_NAME", quoteName)
-            context.startActivity(intent)
         }
         view.isActivated = position == selectedPosition
 

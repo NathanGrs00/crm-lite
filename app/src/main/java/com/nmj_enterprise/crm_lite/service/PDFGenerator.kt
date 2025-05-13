@@ -5,10 +5,11 @@ import android.print.PrintAttributes
 import android.print.PrintManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.appcompat.app.AlertDialog
 
 class PDFGenerator {
     // Methode om een PDF te genereren vanuit een HTML-sjabloon
-    fun generatePdfFromHtml(context: Context, html: String, fileName: String) {
+    fun generatePdfFromHtml(context: Context, html: String, fileName: String, onDialogResult: (Boolean) -> Unit) {
         // Maak een WebView aan om de HTML-inhoud te laden
         val webView = WebView(context)
         // Laad de HTML-inhoud in de WebView, met het juiste MIME-type en karaktercodering.
@@ -26,6 +27,21 @@ class PDFGenerator {
                 val printAdapter = webView.createPrintDocumentAdapter(fileName)
                 // print is de functie die het afdrukken start
                 printManager.print(fileName, printAdapter, PrintAttributes.Builder().build())
+
+                // Vraag de gebruiker om bevestiging voordat de PDF wordt verzonden
+                val dialog = AlertDialog.Builder(context)
+                    .setTitle("Bekijk de offerte")
+                    .setMessage("Wilt u deze offerte per e-mail verzenden?")
+                    .setPositiveButton("Ja") { _, _ ->
+                        // Gebruiker accepteerde het, dus roep de callback aan met 'true'
+                        onDialogResult(true)
+                    }
+                    .setNegativeButton("Nee") { _, _ ->
+                        // Gebruiker weigerde, roep de callback aan met 'false'
+                        onDialogResult(false)
+                    }
+                    .create()
+                dialog.show()
             }
         }
     }
