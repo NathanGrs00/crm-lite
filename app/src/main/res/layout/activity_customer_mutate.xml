@@ -132,7 +132,7 @@
                 android:gravity="center"
                 android:text="@string/description_changephoto"
                 android:textColor="@color/primary_white"
-                android:textSize="18sp"></TextView>
+                android:textSize="18sp"/>
 
             <LinearLayout
                 android:id="@+id/ll_customer_info"
@@ -158,6 +158,8 @@
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_inputfield"
                     android:hint="@string/placeholder_customername"
+                    android:autofillHints="name"
+                    android:inputType="text"
                     android:padding="10dp"
                     android:fontFamily="@font/montserrat"
                     android:textColor="@color/primary_black"
@@ -182,6 +184,8 @@
                     android:background="@drawable/bg_inputfield"
                     android:hint="@string/placeholder_phone"
                     android:padding="10dp"
+                    android:autofillHints="phone"
+                    android:inputType="phone"
                     android:fontFamily="@font/montserrat"
                     android:textColor="@color/primary_black"
                     android:textColorHint="@color/primary_black"
@@ -204,6 +208,8 @@
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_inputfield"
                     android:hint="@string/placeholder_email"
+                    android:autofillHints="email"
+                    android:inputType="textEmailAddress"
                     android:padding="10dp"
                     android:fontFamily="@font/montserrat"
                     android:textColor="@color/primary_black"
@@ -227,6 +233,8 @@
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_inputfield"
                     android:hint="@string/placeholder_kvk"
+                    android:autofillHints="kvk"
+                    android:inputType="number"
                     android:padding="10dp"
                     android:fontFamily="@font/montserrat"
                     android:textColor="@color/primary_black"
@@ -262,6 +270,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:autofillHints="Address"
+                            android:inputType="text"
                             android:background="@drawable/bg_inputfield"
                             android:fontFamily="@font/montserrat"
                             android:hint="@string/placeholder_street"
@@ -291,6 +300,7 @@
                             android:autofillHints="houseNumber"
                             android:background="@drawable/bg_inputfield"
                             android:hint="@string/placeholder_number"
+                            android:inputType="number"
                             android:padding="10dp"
                             android:fontFamily="@font/montserrat"
                             android:textColor="@color/primary_black"
@@ -316,6 +326,8 @@
                     android:background="@drawable/bg_inputfield"
                     android:hint="@string/placeholder_place"
                     android:padding="10dp"
+                    android:autofillHints="place"
+                    android:inputType="text"
                     android:fontFamily="@font/montserrat"
                     android:textColor="@color/primary_black"
                     android:textColorHint="@color/primary_black"
@@ -340,6 +352,8 @@
                     android:background="@drawable/bg_inputfield"
                     android:hint="@string/placeholder_postalcode"
                     android:padding="10dp"
+                    android:autofillHints="postalCode"
+                    android:inputType="textPostalAddress"
                     android:fontFamily="@font/montserrat"
                     android:textColor="@color/primary_black"
                     android:textColorHint="@color/primary_black"
@@ -363,6 +377,8 @@
                     android:background="@drawable/bg_inputfield"
                     android:hint="@string/placeholder_country"
                     android:padding="10dp"
+                    android:autofillHints="country"
+                    android:inputType="text"
                     android:fontFamily="@font/montserrat"
                     android:textColor="@color/primary_black"
                     android:textColorHint="@color/primary_black"
@@ -390,7 +406,7 @@
                     android:fontFamily="@font/montserrat"
                     android:hint="@string/placeholder_paymentmethod"
                     android:padding="10dp"
-                    android:spinnerMode="dropdown"></Spinner>
+                    android:spinnerMode="dropdown"/>
 
                 <LinearLayout
                     style="?android:attr/buttonBarStyle"
